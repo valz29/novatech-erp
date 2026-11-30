@@ -10,3 +10,5 @@ tools/
 db/esquema-fisico/
 scripts/leer-esquema.mjs
 scripts/generar-esquema-fisico.mjs
+CLAUDE.md
+respaldos/
