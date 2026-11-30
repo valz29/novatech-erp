@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finanzas · comprobantes y cobros · Esquema físico · ERP Novatech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper: #f5f6f8; --color-ink: #111827; --color-muted: #4b5563; --color-accent: #4f46e5;
+      --font-sans: 'Inter', system-ui, sans-serif; --font-serif: 'Instrument Serif', 'Noto Serif', serif; --font-mono: 'Geist Mono', ui-monospace, monospace; }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; padding: 3rem 2rem; }
+    .frame { width: 1736px; max-width: 100%; margin: 0 auto; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .nav { font-size: 0.8rem; margin-bottom: 1.25rem; color: var(--color-muted); }
+    .nav a { color: var(--color-accent); text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.5rem; }
+    .caption { font-size: 0.85rem; color: var(--color-muted); margin-bottom: 1.5rem; max-width: 72ch; }
+    svg { width: 1736px; min-width: 1736px; display: block; }
+    @media print { body { padding: 0; } .nav { display: none; } .diagram-container { overflow-x: visible; } svg { width: 100%; min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <nav class="nav"><a href="21-compras-recepcion.html">← anterior</a> · <a href="../index.html">Índice</a> · <a href="../diccionario.html">Diccionario de datos</a> · <a href="23-finanzas-operaciones.html">siguiente →</a></nav>
+    <p class="eyebrow">Esquema físico · ERP Novatech · 22 / 28</p>
+    <h1>Finanzas · comprobantes y cobros</h1>
+    <p class="caption">Subsistema de 5 de 72 tablas. Se muestran la clave primaria, las columnas de las claves foráneas y hasta 8 filas por tabla; el resto de columnas, índices, CHECK y triggers está en el <a href="../diccionario.html">diccionario de datos</a>. Otras FK de estas tablas (en otros diagramas): inventario.productos → inventario.categorias, finanzas.transacciones_pago → finanzas.operaciones_financieras, ventas.pedidos → inventario.almacenes, ventas.pedidos → crm.campanias, ventas.pedidos → crm.clientes, ventas.pedidos → crm.direcciones_cliente, ventas.pedidos → ventas.opciones_entrega.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1736 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esq-22-title esq-22-desc">
+      <title id="esq-22-title">Finanzas · comprobantes y cobros</title>
+      <desc id="esq-22-desc">Esquema físico del subsistema «Finanzas · comprobantes y cobros»: 5 tablas (inventario.productos, finanzas.detalle_comprobante, finanzas.comprobantes, finanzas.transacciones_pago, ventas.pedidos) con sus columnas, tipos SQL, restricciones y 5 claves foráneas dibujadas de columna a columna, todas con acción NO ACTION.</desc>
+      <defs><marker id="esq-22-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4b5563"/></marker></defs>
+      <rect width="100%" height="100%" fill="#f5f6f8"/>
+      <!-- Claves foráneas (antes que las tablas) -->
+      <!-- finanzas.detalle_comprobante.cod_comprobante -> finanzas.comprobantes.cod_comprobante · fk_detalle_comprobante_comprobantes_cod_comprobante · ON DELETE NO ACTION -->
+      <path d="M 752,80 H 829 Q 832,80 832,77 V 77 Q 832,74 835,74 H 928" fill="none" stroke="#4b5563" stroke-width="1" marker-end="url(#esq-22-arrow)"/>
+      <!-- finanzas.detalle_comprobante.cod_producto -> inventario.productos.cod_producto · fk_detalle_comprobante_productos_cod_producto · ON DELETE NO ACTION -->
+      <path d="M 464,200 H 392 Q 384,200 384,192 V 88 Q 384,80 376,80 H 304" fill="none" stroke="#4b5563" stroke-width="1" marker-end="url(#esq-22-arrow)"/>
+      <!-- finanzas.comprobantes.cod_pedido -> ventas.pedidos.cod_pedido · fk_comprobantes_pedidos_cod_pedido · ON DELETE NO ACTION -->
+      <path d="M 1248,200 H 1320 Q 1328,200 1328,192 V 82 Q 1328,74 1336,74 H 1424" fill="none" stroke="#4b5563" stroke-width="1" marker-end="url(#esq-22-arrow)"/>
+      <!-- finanzas.transacciones_pago.cod_pedido -> ventas.pedidos.cod_pedido · fk_transacciones_pago_pedidos_cod_pedido · ON DELETE NO ACTION -->
+      <path d="M 1208,428 H 1336 Q 1344,428 1344,420 V 94 Q 1344,86 1352,86 H 1424" fill="none" stroke="#4b5563" stroke-width="1" marker-end="url(#esq-22-arrow)"/>
+      <!-- finanzas.comprobantes.cod_comprobante_ref -> finanzas.comprobantes.cod_comprobante · fk_comprobantes_comprobantes_cod_comprobante_ref_cod_pedido · ON DELETE NO ACTION -->
+      <path d="M 928,224 H 856 Q 848,224 848,216 V 94 Q 848,86 856,86 H 928" fill="none" stroke="#4b5563" stroke-width="1" marker-end="url(#esq-22-arrow)"/>
+      <!-- Etiquetas de FK (con máscara) -->
+      <rect x="760" y="62" width="56" height="12" rx="2" fill="#f5f6f8"/>
+      <text x="788" y="71" fill="#4b5563" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO ACTION</text>
+      <rect x="400" y="182" width="56" height="12" rx="2" fill="#f5f6f8"/>
+      <text x="428" y="191" fill="#4b5563" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO ACTION</text>
+      <rect x="1256" y="182" width="56" height="12" rx="2" fill="#f5f6f8"/>
+      <text x="1284" y="191" fill="#4b5563" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO ACTION</text>
+      <rect x="864" y="206" width="56" height="12" rx="2" fill="#f5f6f8"/>
+      <text x="892" y="215" fill="#4b5563" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO ACTION</text>
+      <rect x="1216" y="410" width="56" height="12" rx="2" fill="#f5f6f8"/>
+      <text x="1244" y="419" fill="#4b5563" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO ACTION</text>
+      <!-- Tabla: inventario.productos -->
+      <rect x="40" y="40" width="264" height="220" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+      <rect x="40" y="40" width="264" height="28" rx="6" fill="rgba(17,24,39,0.04)" stroke="none"/>
+      <rect x="40" y="60" width="264" height="8" fill="rgba(17,24,39,0.04)"/>
+      <line x1="40" y1="68" x2="304" y2="68" stroke="rgba(17,24,39,0.22)" stroke-width="1"/>
+      <text x="52" y="58" fill="#111827" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">inventario.productos</text>
+      <rect x="252" y="48" width="40" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.4)" stroke-width="0.8"/>
+      <text x="272" y="57" fill="#111827" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+      <rect x="40" y="68" width="264" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="52" y="84" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_producto</text>
+      <rect x="160" y="76" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="170" y="85" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <text x="292" y="84" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="52" y="108" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">sku</text>
+      <rect x="160" y="100" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="170" y="109" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="184" y="100" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="194" y="109" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="292" y="108" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(50)</text>
+      <rect x="40" y="116" width="264" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="52" y="132" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">nombre</text>
+      <rect x="160" y="124" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="170" y="133" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="292" y="132" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(100)</text>
+      <text x="52" y="156" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">descripcion</text>
+      <text x="292" y="156" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+      <rect x="40" y="164" width="264" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="52" y="180" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">unidad_medida</text>
+      <rect x="160" y="172" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="170" y="181" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="292" y="180" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="52" y="204" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">precio_venta</text>
+      <rect x="160" y="196" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="170" y="205" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="292" y="204" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">numeric(12,2)</text>
+      <rect x="40" y="212" width="264" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="52" y="228" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">estado</text>
+      <rect x="160" y="220" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="170" y="229" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="292" y="228" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(30)</text>
+      <text x="52" y="252" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_categoria</text>
+      <rect x="160" y="244" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="170" y="253" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="184" y="244" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="194" y="253" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="292" y="252" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <!-- Tabla: finanzas.detalle_comprobante -->
+      <rect x="464" y="40" width="288" height="172" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+      <rect x="464" y="40" width="288" height="28" rx="6" fill="rgba(17,24,39,0.04)" stroke="none"/>
+      <rect x="464" y="60" width="288" height="8" fill="rgba(17,24,39,0.04)"/>
+      <line x1="464" y1="68" x2="752" y2="68" stroke="rgba(17,24,39,0.22)" stroke-width="1"/>
+      <text x="476" y="58" fill="#111827" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">finanzas.detalle_comprobante</text>
+      <rect x="700" y="48" width="40" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.4)" stroke-width="0.8"/>
+      <text x="720" y="57" fill="#111827" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+      <rect x="464" y="68" width="288" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="476" y="84" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_comprobante</text>
+      <rect x="596" y="76" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="606" y="85" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="620" y="76" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="630" y="85" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="740" y="84" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="476" y="108" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">num_linea</text>
+      <rect x="596" y="100" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="606" y="109" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <text x="740" y="108" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">integer</text>
+      <rect x="464" y="116" width="288" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="476" y="132" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cantidad</text>
+      <rect x="596" y="124" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="606" y="133" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="740" y="132" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">numeric(10,2)</text>
+      <text x="476" y="156" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">precio</text>
+      <rect x="596" y="148" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="606" y="157" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="740" y="156" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">numeric(12,2)</text>
+      <rect x="464" y="164" width="288" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="476" y="180" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">descuento</text>
+      <rect x="596" y="172" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="606" y="181" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="740" y="180" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">numeric(12,2)</text>
+      <text x="476" y="204" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_producto</text>
+      <rect x="596" y="196" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="606" y="205" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="620" y="196" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="630" y="205" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="740" y="204" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <!-- Tabla: finanzas.comprobantes -->
+      <rect x="928" y="40" width="320" height="220" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+      <rect x="928" y="40" width="320" height="28" rx="6" fill="rgba(17,24,39,0.04)" stroke="none"/>
+      <rect x="928" y="60" width="320" height="8" fill="rgba(17,24,39,0.04)"/>
+      <line x1="928" y1="68" x2="1248" y2="68" stroke="rgba(17,24,39,0.22)" stroke-width="1"/>
+      <text x="940" y="58" fill="#111827" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">finanzas.comprobantes</text>
+      <rect x="1196" y="48" width="40" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.4)" stroke-width="0.8"/>
+      <text x="1216" y="57" fill="#111827" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+      <rect x="928" y="68" width="320" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="940" y="84" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_comprobante</text>
+      <rect x="1092" y="76" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1102" y="85" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <text x="1236" y="84" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="940" y="108" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">tipo</text>
+      <rect x="1092" y="100" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1102" y="109" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="1116" y="100" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1126" y="109" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1236" y="108" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(30)</text>
+      <rect x="928" y="116" width="320" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="940" y="132" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">serie</text>
+      <rect x="1092" y="124" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1102" y="133" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="1116" y="124" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1126" y="133" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1236" y="132" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(10)</text>
+      <text x="940" y="156" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">numero</text>
+      <rect x="1092" y="148" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1102" y="157" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="1116" y="148" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1126" y="157" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1236" y="156" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <rect x="928" y="164" width="320" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="940" y="180" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">fecha</text>
+      <rect x="1092" y="172" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1102" y="181" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1236" y="180" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">timestamp</text>
+      <text x="940" y="204" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_pedido</text>
+      <rect x="1092" y="196" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1102" y="205" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="1116" y="196" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1126" y="205" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="1140" y="196" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1150" y="205" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1236" y="204" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <rect x="928" y="212" width="320" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="940" y="228" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_comprobante_ref</text>
+      <rect x="1092" y="220" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1102" y="229" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="1236" y="228" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="940" y="252" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 4 columnas más</text>
+      <!-- Tabla: finanzas.transacciones_pago -->
+      <rect x="928" y="292" width="280" height="148" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+      <rect x="928" y="292" width="280" height="28" rx="6" fill="rgba(17,24,39,0.04)" stroke="none"/>
+      <rect x="928" y="312" width="280" height="8" fill="rgba(17,24,39,0.04)"/>
+      <line x1="928" y1="320" x2="1208" y2="320" stroke="rgba(17,24,39,0.22)" stroke-width="1"/>
+      <text x="940" y="310" fill="#111827" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">finanzas.transacciones_pago</text>
+      <rect x="1156" y="300" width="40" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.4)" stroke-width="0.8"/>
+      <text x="1176" y="309" fill="#111827" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+      <rect x="928" y="320" width="280" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="940" y="336" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_operacion</text>
+      <rect x="1048" y="328" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1058" y="337" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <rect x="1072" y="328" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1082" y="337" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="1196" y="336" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="940" y="360" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">canal</text>
+      <rect x="1048" y="352" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1058" y="361" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1196" y="360" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(50)</text>
+      <rect x="928" y="368" width="280" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="940" y="384" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">id_externo</text>
+      <text x="1196" y="384" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(100)</text>
+      <text x="940" y="408" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">estado</text>
+      <rect x="1048" y="400" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1058" y="409" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1196" y="408" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(30)</text>
+      <rect x="928" y="416" width="280" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="940" y="432" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_pedido</text>
+      <rect x="1048" y="424" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1058" y="433" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="1072" y="424" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1082" y="433" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1196" y="432" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <!-- Tabla: ventas.pedidos -->
+      <rect x="1424" y="40" width="272" height="220" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+      <rect x="1424" y="40" width="272" height="28" rx="6" fill="rgba(17,24,39,0.04)" stroke="none"/>
+      <rect x="1424" y="60" width="272" height="8" fill="rgba(17,24,39,0.04)"/>
+      <line x1="1424" y1="68" x2="1696" y2="68" stroke="rgba(17,24,39,0.22)" stroke-width="1"/>
+      <text x="1436" y="58" fill="#111827" font-size="12" font-weight="600" font-family="'Inter', system-ui, sans-serif">ventas.pedidos</text>
+      <rect x="1644" y="48" width="40" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.4)" stroke-width="0.8"/>
+      <text x="1664" y="57" fill="#111827" opacity="0.8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TABLA</text>
+      <rect x="1424" y="68" width="272" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="1436" y="84" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_pedido</text>
+      <rect x="1544" y="76" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1554" y="85" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <text x="1684" y="84" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="1436" y="108" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">canal_origen</text>
+      <rect x="1544" y="100" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1554" y="109" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="1568" y="100" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1578" y="109" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1684" y="108" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(30)</text>
+      <rect x="1424" y="116" width="272" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="1436" y="132" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_cliente</text>
+      <rect x="1544" y="124" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1554" y="133" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <rect x="1568" y="124" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1578" y="133" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <rect x="1592" y="124" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1602" y="133" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="1684" y="132" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="1436" y="156" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">num_direccion</text>
+      <rect x="1544" y="148" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1554" y="157" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="1684" y="156" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">integer</text>
+      <rect x="1424" y="164" width="272" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="1436" y="180" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_opcion</text>
+      <rect x="1544" y="172" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1554" y="181" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="1684" y="180" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="1436" y="204" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_almacen</text>
+      <rect x="1544" y="196" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1554" y="205" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="1684" y="204" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <rect x="1424" y="212" width="272" height="24" fill="rgba(17,24,39,0.02)"/>
+      <text x="1436" y="228" fill="#111827" font-size="12" font-family="'Inter', system-ui, sans-serif">cod_campania</text>
+      <rect x="1544" y="220" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="1554" y="229" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="1684" y="228" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">varchar(20)</text>
+      <text x="1436" y="252" fill="#4b5563" font-size="9" font-family="'Geist Mono', ui-monospace, monospace">+ 16 columnas más</text>
+      <line x1="40" y1="480" x2="1696" y2="480" stroke="rgba(17,24,39,0.1)" stroke-width="0.8"/>
+      <text x="40" y="496" fill="#4b5563" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEYENDA</text>
+      <rect x="40" y="512" width="20" height="12" rx="2" fill="#ffffff" stroke="#111827" stroke-width="1"/>
+      <text x="68" y="520" fill="#4b5563" font-size="8.5" font-family="'Inter', system-ui, sans-serif">Tabla</text>
+      <rect x="124" y="512" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="134" y="521" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PK</text>
+      <text x="152" y="520" fill="#4b5563" font-size="8.5" font-family="'Inter', system-ui, sans-serif">clave primaria</text>
+      <rect x="244" y="512" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="254" y="521" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FK</text>
+      <text x="272" y="520" fill="#4b5563" font-size="8.5" font-family="'Inter', system-ui, sans-serif">clave foránea</text>
+      <rect x="360" y="512" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="370" y="521" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">UQ</text>
+      <text x="388" y="520" fill="#4b5563" font-size="8.5" font-family="'Inter', system-ui, sans-serif">única</text>
+      <rect x="436" y="512" width="20" height="12" rx="2" fill="none" stroke="rgba(17,24,39,0.35)" stroke-width="0.8"/>
+      <text x="446" y="521" fill="#111827" opacity="0.75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">NN</text>
+      <text x="464" y="520" fill="#4b5563" font-size="8.5" font-family="'Inter', system-ui, sans-serif">no nulo</text>
+      <line x1="528" y1="518" x2="548" y2="518" stroke="#4b5563" stroke-width="1"/>
+      <text x="556" y="520" fill="#4b5563" font-size="8.5" font-family="'Inter', system-ui, sans-serif">FK de columna a columna; NO ACTION = ON DELETE / ON UPDATE NO ACTION</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
