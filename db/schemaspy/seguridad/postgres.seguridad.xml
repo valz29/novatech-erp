@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="postgres" schema="seguridad" type="PostgreSQL - 17.11">
+   <tables>
+      <table name="auditoria" numRows="134" remarks="Bitácora de acciones de los usuarios." schema="seguridad" type="TABLE">
+         <column autoUpdated="true" defaultValue="null" digits="0" id="0" name="cod_auditoria" nullable="false" remarks="" size="19" type="int8" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha_hora" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cod_usuario" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="fk_auditoria_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="modulo" nullable="false" remarks="" size="40" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="accion" nullable="false" remarks="" size="80" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="entidad" nullable="false" remarks="" size="80" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="id_registro" nullable="true" remarks="" size="80" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="detalle" nullable="true" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <primaryKey column="cod_auditoria" sequenceNumberInPK="1"/>
+         <index name="pk_auditoria" unique="true">
+            <column ascending="true" name="cod_auditoria"/>
+         </index>
+         <index name="ix_auditoria_cod_usuario" unique="false">
+            <column ascending="true" name="cod_usuario"/>
+         </index>
+      </table>
+      <table name="credenciales" numRows="8" remarks="Hash bcrypt de la contraseña y control de intentos (RNF-042)." schema="seguridad" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_usuario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="credenciales_cod_usuario_fkey" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="hash_clave" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="2" name="intentos_fallidos" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="3" name="bloqueado_hasta" nullable="true" remarks="" size="35" type="timestamptz" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="4" name="actualizado" nullable="false" remarks="" size="35" type="timestamptz" typeCode="93"/>
+         <primaryKey column="cod_usuario" sequenceNumberInPK="1"/>
+         <index name="credenciales_pkey" unique="true">
+            <column ascending="true" name="cod_usuario"/>
+         </index>
+      </table>
+      <table name="permisos" remarks="Acciones autorizables por módulo." schema="seguridad" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_permiso" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_permiso" foreignKey="fk_rol_permisos_permisos_cod_permiso" implied="false" onDeleteCascade="false" schema="seguridad" table="rol_permisos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="modulo" nullable="false" remarks="" size="40" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="accion" nullable="false" remarks="" size="80" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="descripcion" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="cod_permiso" sequenceNumberInPK="1"/>
+         <index name="pk_permisos" unique="true">
+            <column ascending="true" name="cod_permiso"/>
+         </index>
+         <index name="uq_permisos_modulo_accion" unique="true">
+            <column ascending="true" name="modulo"/>
+            <column ascending="true" name="accion"/>
+         </index>
+      </table>
+      <table name="rol_permisos" remarks="Permisos de cada rol (N:M)." schema="seguridad" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_rol" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_rol" foreignKey="fk_rol_permisos_roles_cod_rol" implied="false" onDeleteCascade="false" schema="seguridad" table="roles"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_permiso" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_permiso" foreignKey="fk_rol_permisos_permisos_cod_permiso" implied="false" onDeleteCascade="false" schema="seguridad" table="permisos"/>
+         </column>
+         <primaryKey column="cod_rol" sequenceNumberInPK="1"/>
+         <primaryKey column="cod_permiso" sequenceNumberInPK="2"/>
+         <index name="pk_rol_permisos" unique="true">
+            <column ascending="true" name="cod_rol"/>
+            <column ascending="true" name="cod_permiso"/>
+         </index>
+         <index name="ix_rol_permisos_cod_permiso" unique="false">
+            <column ascending="true" name="cod_permiso"/>
+         </index>
+      </table>
+      <table name="roles" remarks="Roles funcionales del ERP." schema="seguridad" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_rol" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_rol" foreignKey="fk_rol_permisos_roles_cod_rol" implied="false" onDeleteCascade="false" schema="seguridad" table="rol_permisos"/>
+            <child column="cod_rol" foreignKey="fk_usuario_roles_roles_cod_rol" implied="false" onDeleteCascade="false" schema="seguridad" table="usuario_roles"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="nombre" nullable="false" remarks="" size="80" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="descripcion" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="3" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <primaryKey column="cod_rol" sequenceNumberInPK="1"/>
+         <index name="pk_roles" unique="true">
+            <column ascending="true" name="cod_rol"/>
+         </index>
+         <index name="uq_roles_nombre" unique="true">
+            <column ascending="true" name="nombre"/>
+         </index>
+      </table>
+      <table name="usuario_roles" remarks="Roles asignados a cada usuario (N:M)." schema="seguridad" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_usuario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="fk_usuario_roles_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_rol" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_rol" foreignKey="fk_usuario_roles_roles_cod_rol" implied="false" onDeleteCascade="false" schema="seguridad" table="roles"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="2" name="fecha_asignacion" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <primaryKey column="cod_usuario" sequenceNumberInPK="1"/>
+         <primaryKey column="cod_rol" sequenceNumberInPK="2"/>
+         <index name="pk_usuario_roles" unique="true">
+            <column ascending="true" name="cod_usuario"/>
+            <column ascending="true" name="cod_rol"/>
+         </index>
+         <index name="ix_usuario_roles_cod_rol" unique="false">
+            <column ascending="true" name="cod_rol"/>
+         </index>
+      </table>
+      <table name="usuarios" remarks="Usuarios internos del ERP." schema="seguridad" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_usuario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_usuario" foreignKey="fk_decisiones_aprobacion_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="compras" table="decisiones_aprobacion"/>
+            <child column="cod_usuario" foreignKey="fk_asignaciones_ticket_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="crm" table="asignaciones_ticket"/>
+            <child column="cod_usuario" foreignKey="fk_resoluciones_ticket_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="crm" table="resoluciones_ticket"/>
+            <child column="cod_usuario" foreignKey="fk_seguimientos_ticket_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="crm" table="seguimientos_ticket"/>
+            <child column="cod_usuario" foreignKey="resultados_cod_usuario_fkey" implied="false" onDeleteCascade="false" schema="ia" table="resultados"/>
+            <child column="revisado_por" foreignKey="resultados_revisado_por_fkey" implied="false" onDeleteCascade="false" schema="ia" table="resultados"/>
+            <child column="cod_usuario" foreignKey="fk_auditoria_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="seguridad" table="auditoria"/>
+            <child column="cod_usuario" foreignKey="credenciales_cod_usuario_fkey" implied="false" onDeleteCascade="false" schema="seguridad" table="credenciales"/>
+            <child column="cod_usuario" foreignKey="fk_usuario_roles_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="seguridad" table="usuario_roles"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="nombres" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="apellidos" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="correo" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="4" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="5" name="fecha_creacion" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <primaryKey column="cod_usuario" sequenceNumberInPK="1"/>
+         <index name="pk_usuarios" unique="true">
+            <column ascending="true" name="cod_usuario"/>
+         </index>
+         <index name="uq_usuarios_correo" unique="true">
+            <column ascending="true" name="correo"/>
+         </index>
+      </table>
+   </tables>
+</database>

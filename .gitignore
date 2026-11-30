@@ -6,3 +6,7 @@ node_modules/
 .claude/
 .diagram-design
 tools/
+tools/
+db/esquema-fisico/
+scripts/leer-esquema.mjs
+scripts/generar-esquema-fisico.mjs

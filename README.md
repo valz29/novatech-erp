@@ -103,7 +103,7 @@ Ver [`db/README.md`](db/README.md). Scripts principales, en orden:
 2. [`db/02_poblacion_datos.sql`](db/02_poblacion_datos.sql) — población (INSERT de todos los datos).
 3. [`db/03_procedimiento_poblacion.sql`](db/03_procedimiento_poblacion.sql) — procedimiento `poblacion.sp_poblar_novatech(clientes, pedidos)`.
 
-Esquema físico (diagramas por subsistema y diccionario de datos): [`db/esquema-fisico/`](db/esquema-fisico/).
+Documentación de la base (SchemaSpy: tablas, columnas, relaciones y diagramas): [`db/schemaspy/`](db/schemaspy/LEEME.md).
 
 ## Notas sobre el modelo
 

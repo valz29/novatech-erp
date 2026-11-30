@@ -1,0 +1,16 @@
+detalle_factura
+transacciones_pago
+pagos_proveedor
+diferencias_conciliacion
+detalle_comprobante
+conciliaciones
+abonos_reembolso
+otros_movimientos_financieros
+reembolsos
+cuentas_por_pagar
+movimientos_bancarios
+operaciones_financieras
+facturas_proveedor
+comprobantes
+importaciones_bancarias
+cuentas_bancarias

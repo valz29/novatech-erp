@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="postgres" schema="crm" type="PostgreSQL - 17.11">
+   <tables>
+      <table name="asignaciones_ticket" remarks="Historial de responsables del ticket." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_ticket" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_ticket" foreignKey="fk_asignaciones_ticket_tickets_cod_ticket" implied="false" onDeleteCascade="false" schema="crm" table="tickets"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_asignacion" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="2" name="fecha_asignacion" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="cod_usuario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="fk_asignaciones_ticket_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <primaryKey column="cod_ticket" sequenceNumberInPK="1"/>
+         <primaryKey column="num_asignacion" sequenceNumberInPK="2"/>
+         <index name="pk_asignaciones_ticket" unique="true">
+            <column ascending="true" name="cod_ticket"/>
+            <column ascending="true" name="num_asignacion"/>
+         </index>
+         <index name="ix_asignaciones_ticket_cod_usuario" unique="false">
+            <column ascending="true" name="cod_usuario"/>
+         </index>
+      </table>
+      <table name="campania_producto" remarks="Relación N:M DESTACA." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_campania" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_campania" foreignKey="fk_campania_producto_campanias_cod_campania" implied="false" onDeleteCascade="false" schema="crm" table="campanias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_producto" foreignKey="fk_campania_producto_productos_cod_producto" implied="false" onDeleteCascade="false" schema="inventario" table="productos"/>
+         </column>
+         <primaryKey column="cod_campania" sequenceNumberInPK="1"/>
+         <primaryKey column="cod_producto" sequenceNumberInPK="2"/>
+         <index name="pk_campania_producto" unique="true">
+            <column ascending="true" name="cod_campania"/>
+            <column ascending="true" name="cod_producto"/>
+         </index>
+         <index name="ix_campania_producto_cod_producto" unique="false">
+            <column ascending="true" name="cod_producto"/>
+         </index>
+      </table>
+      <table name="campanias" remarks="Acciones de marketing." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_campania" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_campania" foreignKey="fk_campania_producto_campanias_cod_campania" implied="false" onDeleteCascade="false" schema="crm" table="campania_producto"/>
+            <child column="cod_campania" foreignKey="fk_envios_campania_campanias_cod_campania" implied="false" onDeleteCascade="false" schema="crm" table="envios_campania"/>
+            <child column="cod_campania" foreignKey="fk_pedidos_campanias_cod_campania" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="nombre" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="objetivo" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="contenido" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'BORRADOR'::character varying" digits="0" id="4" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="5" name="fecha_inicio" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="6" name="fecha_fin" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="7" name="fecha_cancelacion" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="motivo_cancelacion" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="cod_canal" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_canal" foreignKey="fk_campanias_canales_comunicacion_cod_canal" implied="false" onDeleteCascade="false" schema="crm" table="canales_comunicacion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="cod_promocion" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_promocion" foreignKey="fk_campanias_promociones_cod_promocion" implied="false" onDeleteCascade="false" schema="ventas" table="promociones"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="codigo_cupon" nullable="true" remarks="" size="30" type="varchar" typeCode="12">
+            <parent column="codigo" foreignKey="fk_campanias_cupones_codigo_cupon" implied="false" onDeleteCascade="false" schema="ventas" table="cupones"/>
+         </column>
+         <primaryKey column="cod_campania" sequenceNumberInPK="1"/>
+         <index name="pk_campanias" unique="true">
+            <column ascending="true" name="cod_campania"/>
+         </index>
+         <index name="ix_campanias_cod_canal" unique="false">
+            <column ascending="true" name="cod_canal"/>
+         </index>
+         <index name="ix_campanias_cod_promocion" unique="false">
+            <column ascending="true" name="cod_promocion"/>
+         </index>
+         <index name="ix_campanias_codigo_cupon" unique="false">
+            <column ascending="true" name="codigo_cupon"/>
+         </index>
+      </table>
+      <table name="canales_comunicacion" remarks="Catálogo de canales (Correo, SMS, WhatsApp, Llamada)." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_canal" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_canal" foreignKey="fk_campanias_canales_comunicacion_cod_canal" implied="false" onDeleteCascade="false" schema="crm" table="campanias"/>
+            <child column="cod_canal_preferido" foreignKey="fk_clientes_canales_comunicacion_cod_canal_preferido" implied="false" onDeleteCascade="false" schema="crm" table="clientes"/>
+            <child column="cod_canal" foreignKey="fk_preferencias_contacto_canales_comunicacion_cod_canal" implied="false" onDeleteCascade="false" schema="crm" table="preferencias_contacto"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="nombre" nullable="false" remarks="" size="50" type="varchar" typeCode="12">
+            <child column="canal_origen" foreignKey="fk_tickets_canales_comunicacion_canal_origen" implied="false" onDeleteCascade="false" schema="crm" table="tickets"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="2" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <primaryKey column="cod_canal" sequenceNumberInPK="1"/>
+         <index name="pk_canales_comunicacion" unique="true">
+            <column ascending="true" name="cod_canal"/>
+         </index>
+         <index name="uq_canales_comunicacion_nombre" unique="true">
+            <column ascending="true" name="nombre"/>
+         </index>
+      </table>
+      <table name="clientes" remarks="Personas o empresas que compran." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_cliente" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_cliente" foreignKey="fk_direcciones_cliente_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="crm" table="direcciones_cliente"/>
+            <child column="cod_cliente" foreignKey="fk_envios_campania_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="crm" table="envios_campania"/>
+            <child column="cod_cliente" foreignKey="fk_preferencias_contacto_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="crm" table="preferencias_contacto"/>
+            <child column="cod_cliente" foreignKey="fk_tickets_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="crm" table="tickets"/>
+            <child column="cod_cliente" foreignKey="fk_pedidos_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="tipo_cliente" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="tipo_documento" nullable="false" remarks="" size="10" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="numero_documento" nullable="false" remarks="" size="15" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="nombre_razon_social" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="correo" nullable="true" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="telefono" nullable="true" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="7" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="8" name="fecha_bloqueo" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="motivo_bloqueo" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="cod_canal_preferido" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_canal" foreignKey="fk_clientes_canales_comunicacion_cod_canal_preferido" implied="false" onDeleteCascade="false" schema="crm" table="canales_comunicacion"/>
+         </column>
+         <primaryKey column="cod_cliente" sequenceNumberInPK="1"/>
+         <index name="pk_clientes" unique="true">
+            <column ascending="true" name="cod_cliente"/>
+         </index>
+         <index name="ix_clientes_cod_canal_preferido" unique="false">
+            <column ascending="true" name="cod_canal_preferido"/>
+         </index>
+         <index name="uq_clientes_correo" unique="true">
+            <column ascending="true" name="correo"/>
+         </index>
+         <index name="uq_clientes_tipo_documento_numero_documento" unique="true">
+            <column ascending="true" name="tipo_documento"/>
+            <column ascending="true" name="numero_documento"/>
+         </index>
+      </table>
+      <table name="direcciones_cliente" remarks="Direcciones registradas por el cliente." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_cliente" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_cliente" foreignKey="fk_pedidos_direcciones_cliente_cod_cliente_num_direccion" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+            <parent column="cod_cliente" foreignKey="fk_direcciones_cliente_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="crm" table="clientes"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_direccion" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <child column="num_direccion" foreignKey="fk_pedidos_direcciones_cliente_cod_cliente_num_direccion" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="calle" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="numero" nullable="false" remarks="" size="10" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="distrito" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="ciudad" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="referencia" nullable="true" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="false" digits="0" id="7" name="es_principal" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="'ACTIVA'::character varying" digits="0" id="8" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <primaryKey column="cod_cliente" sequenceNumberInPK="1"/>
+         <primaryKey column="num_direccion" sequenceNumberInPK="2"/>
+         <index name="pk_direcciones_cliente" unique="true">
+            <column ascending="true" name="cod_cliente"/>
+            <column ascending="true" name="num_direccion"/>
+         </index>
+         <index name="ux_direccion_principal" unique="true">
+            <column ascending="true" name="cod_cliente"/>
+         </index>
+      </table>
+      <table name="envios_campania" remarks="Envío de una campaña a un cliente." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_campania" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_campania" foreignKey="fk_envios_campania_campanias_cod_campania" implied="false" onDeleteCascade="false" schema="crm" table="campanias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_cliente" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_cliente" foreignKey="fk_envios_campania_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="crm" table="clientes"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="2" name="fecha_hora" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="'PENDIENTE'::character varying" digits="0" id="3" name="estado_envio" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="respuesta_canal" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <primaryKey column="cod_campania" sequenceNumberInPK="1"/>
+         <primaryKey column="cod_cliente" sequenceNumberInPK="2"/>
+         <index name="pk_envios_campania" unique="true">
+            <column ascending="true" name="cod_campania"/>
+            <column ascending="true" name="cod_cliente"/>
+         </index>
+         <index name="ix_envios_campania_cod_cliente" unique="false">
+            <column ascending="true" name="cod_cliente"/>
+         </index>
+      </table>
+      <table name="preferencias_contacto" remarks="Relación N:M AUTORIZA: consentimiento por canal." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_cliente" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_cliente" foreignKey="fk_preferencias_contacto_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="crm" table="clientes"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_canal" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_canal" foreignKey="fk_preferencias_contacto_canales_comunicacion_cod_canal" implied="false" onDeleteCascade="false" schema="crm" table="canales_comunicacion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="acepta" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="origen" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="4" name="fecha_hora" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <primaryKey column="cod_cliente" sequenceNumberInPK="1"/>
+         <primaryKey column="cod_canal" sequenceNumberInPK="2"/>
+         <index name="pk_preferencias_contacto" unique="true">
+            <column ascending="true" name="cod_cliente"/>
+            <column ascending="true" name="cod_canal"/>
+         </index>
+         <index name="ix_preferencias_contacto_cod_canal" unique="false">
+            <column ascending="true" name="cod_canal"/>
+         </index>
+      </table>
+      <table name="resoluciones_ticket" remarks="Soluciones registradas para el ticket." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_ticket" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_ticket" foreignKey="fk_resoluciones_ticket_tickets_cod_ticket" implied="false" onDeleteCascade="false" schema="crm" table="tickets"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_resolucion" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="2" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="descripcion_solucion" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="operaciones_relacionadas" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_usuario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="fk_resoluciones_ticket_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <primaryKey column="cod_ticket" sequenceNumberInPK="1"/>
+         <primaryKey column="num_resolucion" sequenceNumberInPK="2"/>
+         <index name="pk_resoluciones_ticket" unique="true">
+            <column ascending="true" name="cod_ticket"/>
+            <column ascending="true" name="num_resolucion"/>
+         </index>
+         <index name="ix_resoluciones_ticket_cod_usuario" unique="false">
+            <column ascending="true" name="cod_usuario"/>
+         </index>
+      </table>
+      <table name="seguimientos_ticket" remarks="Avances anotados en el ticket." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_ticket" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_ticket" foreignKey="fk_seguimientos_ticket_tickets_cod_ticket" implied="false" onDeleteCascade="false" schema="crm" table="tickets"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_seguimiento" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="2" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="comentario" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="accion" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="estado_nuevo" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="cod_usuario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="fk_seguimientos_ticket_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <primaryKey column="cod_ticket" sequenceNumberInPK="1"/>
+         <primaryKey column="num_seguimiento" sequenceNumberInPK="2"/>
+         <index name="pk_seguimientos_ticket" unique="true">
+            <column ascending="true" name="cod_ticket"/>
+            <column ascending="true" name="num_seguimiento"/>
+         </index>
+         <index name="ix_seguimientos_ticket_cod_usuario" unique="false">
+            <column ascending="true" name="cod_usuario"/>
+         </index>
+      </table>
+      <table name="tickets" remarks="Casos de atención al cliente." schema="crm" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_ticket" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_ticket" foreignKey="fk_asignaciones_ticket_tickets_cod_ticket" implied="false" onDeleteCascade="false" schema="crm" table="asignaciones_ticket"/>
+            <child column="cod_ticket" foreignKey="fk_resoluciones_ticket_tickets_cod_ticket" implied="false" onDeleteCascade="false" schema="crm" table="resoluciones_ticket"/>
+            <child column="cod_ticket" foreignKey="fk_seguimientos_ticket_tickets_cod_ticket" implied="false" onDeleteCascade="false" schema="crm" table="seguimientos_ticket"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="tipo" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="canal_origen" nullable="false" remarks="" size="30" type="varchar" typeCode="12">
+            <parent column="nombre" foreignKey="fk_tickets_canales_comunicacion_canal_origen" implied="false" onDeleteCascade="false" schema="crm" table="canales_comunicacion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="prioridad" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ABIERTO'::character varying" digits="0" id="4" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="5" name="fecha_creacion" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="6" name="fecha_ultima_actualizacion" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="7" name="fecha_cierre" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="asunto" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="descripcion" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="cod_cliente" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_cliente" foreignKey="fk_tickets_pedidos_cod_pedido_cod_cliente" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+            <parent column="cod_cliente" foreignKey="fk_tickets_clientes_cod_cliente" implied="false" onDeleteCascade="false" schema="crm" table="clientes"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="cod_pedido" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_pedido" foreignKey="fk_tickets_pedidos_cod_pedido_cod_cliente" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <primaryKey column="cod_ticket" sequenceNumberInPK="1"/>
+         <index name="pk_tickets" unique="true">
+            <column ascending="true" name="cod_ticket"/>
+         </index>
+         <index name="ix_tickets_canal_origen" unique="false">
+            <column ascending="true" name="canal_origen"/>
+         </index>
+         <index name="ix_tickets_cod_cliente" unique="false">
+            <column ascending="true" name="cod_cliente"/>
+         </index>
+         <index name="ix_tickets_cod_pedido_cod_cliente" unique="false">
+            <column ascending="true" name="cod_pedido"/>
+            <column ascending="true" name="cod_cliente"/>
+         </index>
+         <index name="ix_tickets_estado_prioridad" unique="false">
+            <column ascending="true" name="estado"/>
+            <column ascending="true" name="prioridad"/>
+         </index>
+      </table>
+   </tables>
+</database>

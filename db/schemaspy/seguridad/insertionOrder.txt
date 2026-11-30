@@ -1,0 +1,7 @@
+usuarios
+roles
+permisos
+auditoria
+credenciales
+rol_permisos
+usuario_roles

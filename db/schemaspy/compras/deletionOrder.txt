@@ -1,0 +1,11 @@
+asignaciones_reposicion
+incidencias_recepcion
+decisiones_aprobacion
+solicitudes_reposicion
+ofertas_proveedor
+detalle_recepcion_compra
+lineas_compra
+recepciones_compra
+ordenes_compra
+umbrales_aprobacion
+proveedores

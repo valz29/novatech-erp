@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="postgres" schema="inventario" type="PostgreSQL - 17.11">
+   <sequences>
+      <sequence increment="1" name="seq_movimientos" startValue="1"/>
+   </sequences>
+   <tables>
+      <table name="almacenes" remarks="Locales donde se guarda stock." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_almacen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_almacen" foreignKey="fk_ordenes_compra_almacenes_cod_almacen" implied="false" onDeleteCascade="false" schema="compras" table="ordenes_compra"/>
+            <child column="cod_almacen" foreignKey="fk_existencias_almacenes_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+            <child column="cod_almacen" foreignKey="fk_recepciones_devolucion_almacenes_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="recepciones_devolucion"/>
+            <child column="cod_almacen" foreignKey="fk_opciones_entrega_almacenes_cod_almacen" implied="false" onDeleteCascade="false" schema="ventas" table="opciones_entrega"/>
+            <child column="cod_almacen" foreignKey="fk_pedidos_almacenes_cod_almacen" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="nombre" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="2" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="false" digits="0" id="3" name="es_punto_retiro" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="calle" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="numero" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="distrito" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="ciudad" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="referencia" nullable="true" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="horario_retiro" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="instrucciones_retiro" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="cod_almacen" sequenceNumberInPK="1"/>
+         <index name="pk_almacenes" unique="true">
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+         <index name="uq_almacenes_nombre" unique="true">
+            <column ascending="true" name="nombre"/>
+         </index>
+      </table>
+      <table name="categorias" remarks="Clasificación de productos." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_categoria" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_categoria" foreignKey="fk_productos_categorias_cod_categoria" implied="false" onDeleteCascade="false" schema="inventario" table="productos"/>
+            <child column="cod_categoria" foreignKey="fk_cupon_categoria_categorias_cod_categoria" implied="false" onDeleteCascade="false" schema="ventas" table="cupon_categoria"/>
+            <child column="cod_categoria" foreignKey="fk_promocion_categoria_categorias_cod_categoria" implied="false" onDeleteCascade="false" schema="ventas" table="promocion_categoria"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="nombre" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="descripcion" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="3" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <primaryKey column="cod_categoria" sequenceNumberInPK="1"/>
+         <index name="pk_categorias" unique="true">
+            <column ascending="true" name="cod_categoria"/>
+         </index>
+         <index name="uq_categorias_nombre" unique="true">
+            <column ascending="true" name="nombre"/>
+         </index>
+      </table>
+      <table name="conteos_fisicos" remarks="Inventarios físicos por producto y almacén." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_conteo" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_conteo" foreignKey="fk_movimientos_inventario_conteos_fisicos_cod_conteo_cod_produc" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cantidad_contada" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="stock_registrado" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="(cantidad_contada - stock_registrado)" digits="0" id="4" name="diferencia" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="observacion" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'REGISTRADO'::character varying" digits="0" id="6" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_producto" foreignKey="fk_movimientos_inventario_conteos_fisicos_cod_conteo_cod_produc" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+            <parent column="cod_producto" foreignKey="fk_conteos_fisicos_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="cod_almacen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_almacen" foreignKey="fk_movimientos_inventario_conteos_fisicos_cod_conteo_cod_produc" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+            <parent column="cod_almacen" foreignKey="fk_conteos_fisicos_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <primaryKey column="cod_conteo" sequenceNumberInPK="1"/>
+         <index name="pk_conteos_fisicos" unique="true">
+            <column ascending="true" name="cod_conteo"/>
+         </index>
+         <index name="ix_conteos_fisicos_cod_producto_cod_almacen" unique="false">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+         <index name="uq_conteos_fisicos_cod_conteo_cod_producto_cod_almacen" unique="true">
+            <column ascending="true" name="cod_conteo"/>
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+      </table>
+      <table name="despachos" remarks="Salida física de un pedido embalado." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_despacho" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_despacho" foreignKey="fk_movimientos_inventario_despachos_cod_despacho" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="transportista" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="referencia_seguimiento" nullable="true" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="cod_pedido" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_pedido" foreignKey="fk_despachos_pedidos_cod_pedido" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <primaryKey column="cod_despacho" sequenceNumberInPK="1"/>
+         <index name="pk_despachos" unique="true">
+            <column ascending="true" name="cod_despacho"/>
+         </index>
+         <index name="uq_despachos_cod_pedido" unique="true">
+            <column ascending="true" name="cod_pedido"/>
+         </index>
+      </table>
+      <table name="existencias" numRows="12" remarks="Stock de un producto en un almacén (entidad débil)." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_producto" foreignKey="fk_solicitudes_reposicion_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="compras" table="solicitudes_reposicion"/>
+            <child column="cod_producto" foreignKey="fk_conteos_fisicos_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="conteos_fisicos"/>
+            <child column="cod_producto" foreignKey="fk_movimientos_inventario_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+            <child column="cod_producto" foreignKey="fk_reservas_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="reservas"/>
+            <child column="cod_producto" foreignKey="fk_sugerencias_transferencia_cod_producto_cod_almacen_origen" implied="false" onDeleteCascade="false" schema="inventario" table="sugerencias_transferencia"/>
+            <child column="cod_producto" foreignKey="fk_transferencias_existencias_cod_producto_cod_almacen_origen" implied="false" onDeleteCascade="false" schema="inventario" table="transferencias"/>
+            <parent column="cod_producto" foreignKey="fk_existencias_productos_cod_producto" implied="false" onDeleteCascade="false" schema="inventario" table="productos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_almacen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_almacen" foreignKey="fk_solicitudes_reposicion_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="compras" table="solicitudes_reposicion"/>
+            <child column="cod_almacen" foreignKey="fk_conteos_fisicos_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="conteos_fisicos"/>
+            <child column="cod_almacen" foreignKey="fk_movimientos_inventario_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+            <child column="cod_almacen" foreignKey="fk_reservas_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="reservas"/>
+            <child column="cod_almacen_destino" foreignKey="fk_sugerencias_transferencia_cod_producto_cod_almacen_destino" implied="false" onDeleteCascade="false" schema="inventario" table="sugerencias_transferencia"/>
+            <child column="cod_almacen_origen" foreignKey="fk_sugerencias_transferencia_cod_producto_cod_almacen_origen" implied="false" onDeleteCascade="false" schema="inventario" table="sugerencias_transferencia"/>
+            <child column="cod_almacen_destino" foreignKey="fk_transferencias_existencias_cod_producto_cod_almacen_destino" implied="false" onDeleteCascade="false" schema="inventario" table="transferencias"/>
+            <child column="cod_almacen_origen" foreignKey="fk_transferencias_existencias_cod_producto_cod_almacen_origen" implied="false" onDeleteCascade="false" schema="inventario" table="transferencias"/>
+            <parent column="cod_almacen" foreignKey="fk_existencias_almacenes_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="almacenes"/>
+         </column>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="2" name="stock_fisico" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="3" name="stock_reserva_temporal" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="4" name="stock_reserva_confirmada" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="((stock_fisico - stock_reserva_temporal) - stock_reserva_confirmada)" digits="0" id="5" name="stock_disponible" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="cod_producto" sequenceNumberInPK="1"/>
+         <primaryKey column="cod_almacen" sequenceNumberInPK="2"/>
+         <index name="pk_existencias" unique="true">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+         <index name="ix_existencias_cod_almacen" unique="false">
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+      </table>
+      <table name="movimientos_inventario" remarks="Kárdex: cada entrada o salida de stock con un solo origen." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_movimiento" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="tipo" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cantidad" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="3" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="motivo" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="referencia" nullable="true" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="observacion" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="saldo_resultante" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="origen" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_producto" foreignKey="fk_movimientos_inventario_conteos_fisicos_cod_conteo_cod_produc" implied="false" onDeleteCascade="false" schema="inventario" table="conteos_fisicos"/>
+            <parent column="cod_producto" foreignKey="fk_movimientos_inventario_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="cod_almacen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_almacen" foreignKey="fk_movimientos_inventario_conteos_fisicos_cod_conteo_cod_produc" implied="false" onDeleteCascade="false" schema="inventario" table="conteos_fisicos"/>
+            <parent column="cod_almacen" foreignKey="fk_movimientos_inventario_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="cod_transferencia" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_transferencia" foreignKey="fk_movimientos_inventario_transferencias_cod_transferencia" implied="false" onDeleteCascade="false" schema="inventario" table="transferencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="cod_conteo" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_conteo" foreignKey="fk_movimientos_inventario_conteos_fisicos_cod_conteo_cod_produc" implied="false" onDeleteCascade="false" schema="inventario" table="conteos_fisicos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="13" name="cod_despacho" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_despacho" foreignKey="fk_movimientos_inventario_despachos_cod_despacho" implied="false" onDeleteCascade="false" schema="inventario" table="despachos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="14" name="cod_recepcion_dev" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_recepcion_dev" foreignKey="fk_movimientos_inventario_recepciones_devolucion_cod_recepcion_" implied="false" onDeleteCascade="false" schema="inventario" table="recepciones_devolucion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="15" name="cod_recepcion_compra" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_recepcion" foreignKey="fk_movimientos_inventario_detalle_recepcion_compra_cod_recepcio" implied="false" onDeleteCascade="false" schema="compras" table="detalle_recepcion_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="16" name="num_linea_recepcion" nullable="true" remarks="" size="10" type="int4" typeCode="4">
+            <parent column="num_linea" foreignKey="fk_movimientos_inventario_detalle_recepcion_compra_cod_recepcio" implied="false" onDeleteCascade="false" schema="compras" table="detalle_recepcion_compra"/>
+         </column>
+         <primaryKey column="cod_movimiento" sequenceNumberInPK="1"/>
+         <index name="pk_movimientos_inventario" unique="true">
+            <column ascending="true" name="cod_movimiento"/>
+         </index>
+         <index name="ix_movimientos_inventario_cod_conteo_cod_producto_cod_almacen" unique="false">
+            <column ascending="true" name="cod_conteo"/>
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+         <index name="ix_movimientos_inventario_cod_despacho" unique="false">
+            <column ascending="true" name="cod_despacho"/>
+         </index>
+         <index name="ix_movimientos_inventario_cod_producto_cod_almacen_fecha" unique="false">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen"/>
+            <column ascending="true" name="fecha"/>
+         </index>
+         <index name="ix_movimientos_inventario_cod_transferencia" unique="false">
+            <column ascending="true" name="cod_transferencia"/>
+         </index>
+         <index name="uq_movimientos_inventario_cod_conteo" unique="true">
+            <column ascending="true" name="cod_conteo"/>
+         </index>
+         <index name="uq_movimientos_inventario_cod_recepcion_compra_num_linea_recepc" unique="true">
+            <column ascending="true" name="cod_recepcion_compra"/>
+            <column ascending="true" name="num_linea_recepcion"/>
+         </index>
+         <index name="uq_movimientos_inventario_cod_recepcion_dev" unique="true">
+            <column ascending="true" name="cod_recepcion_dev"/>
+         </index>
+         <index name="ux_movimientos_despacho_producto" unique="true">
+            <column ascending="true" name="cod_despacho"/>
+            <column ascending="true" name="cod_producto"/>
+         </index>
+         <index name="ux_movimientos_transferencia_tipo" unique="true">
+            <column ascending="true" name="cod_transferencia"/>
+            <column ascending="true" name="tipo"/>
+         </index>
+      </table>
+      <table name="productos" remarks="Artículos que se venden y compran." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_producto" foreignKey="fk_lineas_compra_productos_cod_producto" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+            <child column="cod_producto" foreignKey="fk_ofertas_proveedor_productos_cod_producto" implied="false" onDeleteCascade="false" schema="compras" table="ofertas_proveedor"/>
+            <child column="cod_producto" foreignKey="fk_campania_producto_productos_cod_producto" implied="false" onDeleteCascade="false" schema="crm" table="campania_producto"/>
+            <child column="cod_producto" foreignKey="fk_detalle_comprobante_productos_cod_producto" implied="false" onDeleteCascade="false" schema="finanzas" table="detalle_comprobante"/>
+            <child column="cod_producto" foreignKey="ventas_historicas_cod_producto_fkey" implied="false" onDeleteCascade="false" schema="ia" table="ventas_historicas"/>
+            <child column="cod_producto" foreignKey="fk_existencias_productos_cod_producto" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+            <child column="cod_producto" foreignKey="fk_cupon_producto_productos_cod_producto" implied="false" onDeleteCascade="false" schema="ventas" table="cupon_producto"/>
+            <child column="cod_producto" foreignKey="fk_detalle_pedido_productos_cod_producto" implied="false" onDeleteCascade="false" schema="ventas" table="detalle_pedido"/>
+            <child column="cod_producto" foreignKey="fk_promocion_producto_productos_cod_producto" implied="false" onDeleteCascade="false" schema="ventas" table="promocion_producto"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="sku" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="nombre" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="descripcion" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="unidad_medida" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="5" name="precio_venta" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="6" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_categoria" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_categoria" foreignKey="fk_productos_categorias_cod_categoria" implied="false" onDeleteCascade="false" schema="inventario" table="categorias"/>
+         </column>
+         <primaryKey column="cod_producto" sequenceNumberInPK="1"/>
+         <index name="pk_productos" unique="true">
+            <column ascending="true" name="cod_producto"/>
+         </index>
+         <index name="ix_productos_cod_categoria" unique="false">
+            <column ascending="true" name="cod_categoria"/>
+         </index>
+         <index name="uq_productos_sku" unique="true">
+            <column ascending="true" name="sku"/>
+         </index>
+      </table>
+      <table name="recepciones_devolucion" remarks="Recepción física de unidades devueltas." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_recepcion_dev" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_recepcion_dev" foreignKey="fk_movimientos_inventario_recepciones_devolucion_cod_recepcion_" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cantidad_recibida" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="condicion" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="cod_devolucion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_devolucion" foreignKey="fk_recepciones_devolucion_detalle_devolucion_cod_devolucion_num" implied="false" onDeleteCascade="false" schema="ventas" table="detalle_devolucion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="num_linea" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent column="num_linea" foreignKey="fk_recepciones_devolucion_detalle_devolucion_cod_devolucion_num" implied="false" onDeleteCascade="false" schema="ventas" table="detalle_devolucion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="cod_almacen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_almacen" foreignKey="fk_recepciones_devolucion_almacenes_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="almacenes"/>
+         </column>
+         <primaryKey column="cod_recepcion_dev" sequenceNumberInPK="1"/>
+         <index name="pk_recepciones_devolucion" unique="true">
+            <column ascending="true" name="cod_recepcion_dev"/>
+         </index>
+         <index name="ix_recepciones_devolucion_cod_almacen" unique="false">
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+         <index name="ix_recepciones_devolucion_cod_devolucion_num_linea" unique="false">
+            <column ascending="true" name="cod_devolucion"/>
+            <column ascending="true" name="num_linea"/>
+         </index>
+      </table>
+      <table name="reservas" numRows="40" remarks="Unidades apartadas para una línea de pedido." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_reserva" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="tipo" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cantidad" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="3" name="fecha_creacion" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="4" name="fecha_vencimiento" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="'VIGENTE'::character varying" digits="0" id="5" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_producto" foreignKey="fk_reservas_detalle_pedido_cod_pedido_num_linea_cod_producto" implied="false" onDeleteCascade="false" schema="ventas" table="detalle_pedido"/>
+            <parent column="cod_producto" foreignKey="fk_reservas_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_almacen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_almacen" foreignKey="fk_reservas_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="cod_pedido" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_pedido" foreignKey="fk_reservas_detalle_pedido_cod_pedido_num_linea_cod_producto" implied="false" onDeleteCascade="false" schema="ventas" table="detalle_pedido"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="num_linea" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent column="num_linea" foreignKey="fk_reservas_detalle_pedido_cod_pedido_num_linea_cod_producto" implied="false" onDeleteCascade="false" schema="ventas" table="detalle_pedido"/>
+         </column>
+         <primaryKey column="cod_reserva" sequenceNumberInPK="1"/>
+         <index name="pk_reservas" unique="true">
+            <column ascending="true" name="cod_reserva"/>
+         </index>
+         <index name="ix_reservas_cod_pedido_num_linea_cod_producto" unique="false">
+            <column ascending="true" name="cod_pedido"/>
+            <column ascending="true" name="num_linea"/>
+            <column ascending="true" name="cod_producto"/>
+         </index>
+         <index name="ix_reservas_cod_producto_cod_almacen" unique="false">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+      </table>
+      <table name="sugerencias_transferencia" remarks="Propuestas de la IA para mover stock (opcional)." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_sugerencia" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_sugerencia" foreignKey="fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_" implied="false" onDeleteCascade="false" schema="inventario" table="transferencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cantidad_sugerida" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="motivo" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'PENDIENTE'::character varying" digits="0" id="3" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_producto" foreignKey="fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_" implied="false" onDeleteCascade="false" schema="inventario" table="transferencias"/>
+            <parent column="cod_producto" foreignKey="fk_sugerencias_transferencia_cod_producto_cod_almacen_origen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_almacen_origen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_almacen_origen" foreignKey="fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_" implied="false" onDeleteCascade="false" schema="inventario" table="transferencias"/>
+            <parent column="cod_almacen" foreignKey="fk_sugerencias_transferencia_cod_producto_cod_almacen_origen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="cod_almacen_destino" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_almacen_destino" foreignKey="fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_" implied="false" onDeleteCascade="false" schema="inventario" table="transferencias"/>
+            <parent column="cod_almacen" foreignKey="fk_sugerencias_transferencia_cod_producto_cod_almacen_destino" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <primaryKey column="cod_sugerencia" sequenceNumberInPK="1"/>
+         <index name="pk_sugerencias_transferencia" unique="true">
+            <column ascending="true" name="cod_sugerencia"/>
+         </index>
+         <index name="ix_sugerencias_transferencia_cod_producto_cod_almacen_destino" unique="false">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen_destino"/>
+         </index>
+         <index name="ix_sugerencias_transferencia_cod_producto_cod_almacen_origen" unique="false">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen_origen"/>
+         </index>
+         <index name="uq_sugerencias_transferencia_cod_sugerencia_cod_producto_cod_al" unique="true">
+            <column ascending="true" name="cod_sugerencia"/>
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen_origen"/>
+            <column ascending="true" name="cod_almacen_destino"/>
+         </index>
+      </table>
+      <table name="transferencias" remarks="Traslados de stock entre almacenes." schema="inventario" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_transferencia" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_transferencia" foreignKey="fk_movimientos_inventario_transferencias_cod_transferencia" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cantidad" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="2" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="referencia" nullable="true" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="motivo" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'BORRADOR'::character varying" digits="0" id="5" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_producto" foreignKey="fk_transferencias_existencias_cod_producto_cod_almacen_origen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+            <parent column="cod_producto" foreignKey="fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_" implied="false" onDeleteCascade="false" schema="inventario" table="sugerencias_transferencia"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_almacen_origen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_almacen_origen" foreignKey="fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_" implied="false" onDeleteCascade="false" schema="inventario" table="sugerencias_transferencia"/>
+            <parent column="cod_almacen" foreignKey="fk_transferencias_existencias_cod_producto_cod_almacen_origen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="cod_almacen_destino" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_almacen" foreignKey="fk_transferencias_existencias_cod_producto_cod_almacen_destino" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+            <parent column="cod_almacen_destino" foreignKey="fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_" implied="false" onDeleteCascade="false" schema="inventario" table="sugerencias_transferencia"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="cod_sugerencia" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_sugerencia" foreignKey="fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_" implied="false" onDeleteCascade="false" schema="inventario" table="sugerencias_transferencia"/>
+         </column>
+         <primaryKey column="cod_transferencia" sequenceNumberInPK="1"/>
+         <index name="pk_transferencias" unique="true">
+            <column ascending="true" name="cod_transferencia"/>
+         </index>
+         <index name="ix_transferencias_cod_producto_cod_almacen_destino" unique="false">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen_destino"/>
+         </index>
+         <index name="ix_transferencias_cod_producto_cod_almacen_origen" unique="false">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen_origen"/>
+         </index>
+         <index name="ix_transferencias_cod_sugerencia_cod_producto_cod_almacen_orige" unique="false">
+            <column ascending="true" name="cod_sugerencia"/>
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen_origen"/>
+            <column ascending="true" name="cod_almacen_destino"/>
+         </index>
+         <index name="uq_transferencias_cod_sugerencia" unique="true">
+            <column ascending="true" name="cod_sugerencia"/>
+         </index>
+      </table>
+   </tables>
+</database>

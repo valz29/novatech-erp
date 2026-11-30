@@ -1,0 +1,11 @@
+seguimientos_ticket
+resoluciones_ticket
+preferencias_contacto
+envios_campania
+campania_producto
+asignaciones_ticket
+tickets
+campanias
+direcciones_cliente
+clientes
+canales_comunicacion

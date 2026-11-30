@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="postgres" schema="ia" type="PostgreSQL - 17.11">
+   <tables>
+      <table name="flujo_historico" remarks="Histórico semanal de ingresos y egresos (DEMOSTRACIÓN) para el pronóstico financiero." schema="ia" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="semana" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="1" name="ingresos" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="2" name="egresos" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <primaryKey column="semana" sequenceNumberInPK="1"/>
+         <index name="flujo_historico_pkey" unique="true">
+            <column ascending="true" name="semana"/>
+         </index>
+      </table>
+      <table name="resultados" remarks="Registro de cada resultado de IA con modelo, versión, datos de entrada y revisión humana (RNF-063, RNF-064)." schema="ia" type="TABLE">
+         <column autoUpdated="true" defaultValue="null" digits="0" id="0" name="cod_resultado" nullable="false" remarks="" size="19" type="int8" typeCode="-5"/>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="funcion" nullable="false" remarks="" size="60" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="modelo" nullable="false" remarks="" size="80" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="version" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="entrada" nullable="true" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="salida" nullable="true" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_usuario" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="resultados_cod_usuario_fkey" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'PENDIENTE'::character varying" digits="0" id="8" name="revision" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="comentario_revision" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="revisado_por" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="resultados_revisado_por_fkey" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <primaryKey column="cod_resultado" sequenceNumberInPK="1"/>
+         <index name="resultados_pkey" unique="true">
+            <column ascending="true" name="cod_resultado"/>
+         </index>
+      </table>
+      <table name="ventas_historicas" numRows="80" remarks="Histórico semanal de unidades vendidas (DEMOSTRACIÓN) para entrenar los pronósticos base." schema="ia" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="semana" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_producto" foreignKey="ventas_historicas_cod_producto_fkey" implied="false" onDeleteCascade="false" schema="inventario" table="productos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cantidad" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="semana" sequenceNumberInPK="1"/>
+         <primaryKey column="cod_producto" sequenceNumberInPK="2"/>
+         <index name="ventas_historicas_pkey" unique="true">
+            <column ascending="true" name="semana"/>
+            <column ascending="true" name="cod_producto"/>
+         </index>
+      </table>
+   </tables>
+</database>

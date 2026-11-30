@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="postgres" schema="finanzas" type="PostgreSQL - 17.11">
+   <tables>
+      <table name="abonos_reembolso" remarks="Subentidad: devolución de dinero ejecutada." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_operacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_operacion" foreignKey="fk_abonos_reembolso_operaciones_financieras_cod_operacion" implied="false" onDeleteCascade="false" schema="finanzas" table="operaciones_financieras"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_reembolso" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_reembolso" foreignKey="fk_abonos_reembolso_reembolsos_cod_reembolso" implied="false" onDeleteCascade="false" schema="finanzas" table="reembolsos"/>
+         </column>
+         <primaryKey column="cod_operacion" sequenceNumberInPK="1"/>
+         <index name="pk_abonos_reembolso" unique="true">
+            <column ascending="true" name="cod_operacion"/>
+         </index>
+         <index name="ix_abonos_reembolso_cod_reembolso" unique="false">
+            <column ascending="true" name="cod_reembolso"/>
+         </index>
+      </table>
+      <table name="comprobantes" remarks="Boletas, facturas y notas de crédito de venta." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_comprobante" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_comprobante_ref" foreignKey="fk_comprobantes_comprobantes_cod_comprobante_ref_cod_pedido" implied="false" onDeleteCascade="false" schema="finanzas" table="comprobantes"/>
+            <child column="cod_comprobante" foreignKey="fk_detalle_comprobante_comprobantes_cod_comprobante" implied="false" onDeleteCascade="false" schema="finanzas" table="detalle_comprobante"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="tipo" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="serie" nullable="false" remarks="" size="10" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="numero" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="4" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="5" name="subtotal" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="0" digits="2" id="6" name="descuentos" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="0" digits="2" id="7" name="impuestos" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="8" name="total" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="cod_pedido" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_pedido" foreignKey="fk_comprobantes_comprobantes_cod_comprobante_ref_cod_pedido" implied="false" onDeleteCascade="false" schema="finanzas" table="comprobantes"/>
+            <parent column="cod_pedido" foreignKey="fk_comprobantes_comprobantes_cod_comprobante_ref_cod_pedido" implied="false" onDeleteCascade="false" schema="finanzas" table="comprobantes"/>
+            <parent column="cod_pedido" foreignKey="fk_comprobantes_pedidos_cod_pedido" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="cod_comprobante_ref" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_comprobante" foreignKey="fk_comprobantes_comprobantes_cod_comprobante_ref_cod_pedido" implied="false" onDeleteCascade="false" schema="finanzas" table="comprobantes"/>
+         </column>
+         <primaryKey column="cod_comprobante" sequenceNumberInPK="1"/>
+         <index name="pk_comprobantes" unique="true">
+            <column ascending="true" name="cod_comprobante"/>
+         </index>
+         <index name="ix_comprobantes_cod_comprobante_ref_cod_pedido" unique="false">
+            <column ascending="true" name="cod_comprobante_ref"/>
+            <column ascending="true" name="cod_pedido"/>
+         </index>
+         <index name="ix_comprobantes_cod_pedido" unique="false">
+            <column ascending="true" name="cod_pedido"/>
+         </index>
+         <index name="uq_comprobantes_cod_comprobante_cod_pedido" unique="true">
+            <column ascending="true" name="cod_comprobante"/>
+            <column ascending="true" name="cod_pedido"/>
+         </index>
+         <index name="uq_comprobantes_tipo_serie_numero" unique="true">
+            <column ascending="true" name="tipo"/>
+            <column ascending="true" name="serie"/>
+            <column ascending="true" name="numero"/>
+         </index>
+      </table>
+      <table name="conciliaciones" remarks="Entidad asociativa CONCILIA con historial." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_conciliacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="1" name="importe_conciliado" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="2" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="'VIGENTE'::character varying" digits="0" id="3" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="motivo_reversion" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_movimiento_bancario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_movimiento_bancario" foreignKey="fk_conciliaciones_movimientos_bancarios_cod_movimiento_bancario" implied="false" onDeleteCascade="false" schema="finanzas" table="movimientos_bancarios"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="cod_operacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_operacion" foreignKey="fk_conciliaciones_operaciones_financieras_cod_operacion" implied="false" onDeleteCascade="false" schema="finanzas" table="operaciones_financieras"/>
+         </column>
+         <primaryKey column="cod_conciliacion" sequenceNumberInPK="1"/>
+         <index name="pk_conciliaciones" unique="true">
+            <column ascending="true" name="cod_conciliacion"/>
+         </index>
+         <index name="ix_conciliaciones_cod_movimiento_bancario" unique="false">
+            <column ascending="true" name="cod_movimiento_bancario"/>
+         </index>
+         <index name="ix_conciliaciones_cod_operacion" unique="false">
+            <column ascending="true" name="cod_operacion"/>
+         </index>
+      </table>
+      <table name="cuentas_bancarias" remarks="Cuentas bancarias de la empresa." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_cuenta_bancaria" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_cuenta_bancaria" foreignKey="fk_importaciones_bancarias_cuentas_bancarias_cod_cuenta_bancari" implied="false" onDeleteCascade="false" schema="finanzas" table="importaciones_bancarias"/>
+            <child column="cod_cuenta_bancaria" foreignKey="fk_operaciones_financieras_cuentas_bancarias_cod_cuenta_bancari" implied="false" onDeleteCascade="false" schema="finanzas" table="operaciones_financieras"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="banco" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="numero" nullable="false" remarks="" size="34" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="tipo" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="nombre_identificador" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ACTIVA'::character varying" digits="0" id="5" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <primaryKey column="cod_cuenta_bancaria" sequenceNumberInPK="1"/>
+         <index name="pk_cuentas_bancarias" unique="true">
+            <column ascending="true" name="cod_cuenta_bancaria"/>
+         </index>
+         <index name="uq_cuentas_bancarias_banco_numero" unique="true">
+            <column ascending="true" name="banco"/>
+            <column ascending="true" name="numero"/>
+         </index>
+      </table>
+      <table name="cuentas_por_pagar" remarks="Deudas con proveedores." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_cuenta_pagar" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_cuenta_pagar" foreignKey="fk_pagos_proveedor_cuentas_por_pagar_cod_cuenta_pagar" implied="false" onDeleteCascade="false" schema="finanzas" table="pagos_proveedor"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="1" name="importe" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="vencimiento" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="3" name="saldo_pendiente" nullable="false" remarks="Derivado: importe menos pagos." size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="'PENDIENTE'::character varying" digits="0" id="4" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_factura_proveedor" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_factura_proveedor" foreignKey="fk_cuentas_por_pagar_facturas_proveedor_cod_factura_proveedor" implied="false" onDeleteCascade="false" schema="finanzas" table="facturas_proveedor"/>
+         </column>
+         <primaryKey column="cod_cuenta_pagar" sequenceNumberInPK="1"/>
+         <index name="pk_cuentas_por_pagar" unique="true">
+            <column ascending="true" name="cod_cuenta_pagar"/>
+         </index>
+         <index name="uq_cuentas_por_pagar_cod_factura_proveedor" unique="true">
+            <column ascending="true" name="cod_factura_proveedor"/>
+         </index>
+      </table>
+      <table name="detalle_comprobante" remarks="Productos facturados en el comprobante." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_comprobante" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_comprobante" foreignKey="fk_detalle_comprobante_comprobantes_cod_comprobante" implied="false" onDeleteCascade="false" schema="finanzas" table="comprobantes"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_linea" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="2" name="cantidad" nullable="false" remarks="" size="10" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="3" name="precio" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="0" digits="2" id="4" name="descuento" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_producto" foreignKey="fk_detalle_comprobante_productos_cod_producto" implied="false" onDeleteCascade="false" schema="inventario" table="productos"/>
+         </column>
+         <primaryKey column="cod_comprobante" sequenceNumberInPK="1"/>
+         <primaryKey column="num_linea" sequenceNumberInPK="2"/>
+         <index name="pk_detalle_comprobante" unique="true">
+            <column ascending="true" name="cod_comprobante"/>
+            <column ascending="true" name="num_linea"/>
+         </index>
+         <index name="ix_detalle_comprobante_cod_producto" unique="false">
+            <column ascending="true" name="cod_producto"/>
+         </index>
+      </table>
+      <table name="detalle_factura" remarks="Líneas facturadas por el proveedor." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_factura_proveedor" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_factura_proveedor" foreignKey="fk_detalle_factura_facturas_proveedor_cod_factura_proveedor_cod" implied="false" onDeleteCascade="false" schema="finanzas" table="facturas_proveedor"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_linea" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="2" name="cantidad" nullable="false" remarks="" size="10" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="3" name="precio" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="cod_orden" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_orden" foreignKey="fk_detalle_factura_lineas_compra_cod_orden_num_linea_compra" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+            <parent column="cod_orden" foreignKey="fk_detalle_factura_facturas_proveedor_cod_factura_proveedor_cod" implied="false" onDeleteCascade="false" schema="finanzas" table="facturas_proveedor"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="num_linea_compra" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent column="num_linea" foreignKey="fk_detalle_factura_lineas_compra_cod_orden_num_linea_compra" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+         </column>
+         <primaryKey column="cod_factura_proveedor" sequenceNumberInPK="1"/>
+         <primaryKey column="num_linea" sequenceNumberInPK="2"/>
+         <index name="pk_detalle_factura" unique="true">
+            <column ascending="true" name="cod_factura_proveedor"/>
+            <column ascending="true" name="num_linea"/>
+         </index>
+         <index name="ix_detalle_factura_cod_factura_proveedor_cod_orden" unique="false">
+            <column ascending="true" name="cod_factura_proveedor"/>
+            <column ascending="true" name="cod_orden"/>
+         </index>
+         <index name="ix_detalle_factura_cod_orden_num_linea_compra" unique="false">
+            <column ascending="true" name="cod_orden"/>
+            <column ascending="true" name="num_linea_compra"/>
+         </index>
+      </table>
+      <table name="diferencias_conciliacion" remarks="Descuadres detectados al conciliar." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_diferencia" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="tipo" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="2" name="saldo_diferencia" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="'ABIERTA'::character varying" digits="0" id="3" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="forma_resolucion" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="motivo_resolucion" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="6" name="fecha_resolucion" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_movimiento_bancario" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_movimiento_bancario" foreignKey="fk_diferencias_conciliacion_movimientos_bancarios_cod_movimient" implied="false" onDeleteCascade="false" schema="finanzas" table="movimientos_bancarios"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="cod_operacion" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_operacion" foreignKey="fk_diferencias_conciliacion_operaciones_financieras_cod_operaci" implied="false" onDeleteCascade="false" schema="finanzas" table="operaciones_financieras"/>
+         </column>
+         <primaryKey column="cod_diferencia" sequenceNumberInPK="1"/>
+         <index name="pk_diferencias_conciliacion" unique="true">
+            <column ascending="true" name="cod_diferencia"/>
+         </index>
+         <index name="ix_diferencias_conciliacion_cod_movimiento_bancario" unique="false">
+            <column ascending="true" name="cod_movimiento_bancario"/>
+         </index>
+         <index name="ix_diferencias_conciliacion_cod_operacion" unique="false">
+            <column ascending="true" name="cod_operacion"/>
+         </index>
+      </table>
+      <table name="facturas_proveedor" remarks="Facturas recibidas de proveedores." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_factura_proveedor" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_factura_proveedor" foreignKey="fk_cuentas_por_pagar_facturas_proveedor_cod_factura_proveedor" implied="false" onDeleteCascade="false" schema="finanzas" table="cuentas_por_pagar"/>
+            <child column="cod_factura_proveedor" foreignKey="fk_detalle_factura_facturas_proveedor_cod_factura_proveedor_cod" implied="false" onDeleteCascade="false" schema="finanzas" table="detalle_factura"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="archivo" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="numero" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="fecha_emision" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="fecha_vencimiento" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="5" name="subtotal" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="0" digits="2" id="6" name="impuestos" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="7" name="total" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="'REGISTRADA'::character varying" digits="0" id="8" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="diferencias" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="motivo_rechazo" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="ruc" nullable="false" remarks="" size="11" type="bpchar" typeCode="1">
+            <parent column="ruc" foreignKey="fk_facturas_proveedor_proveedores_ruc" implied="false" onDeleteCascade="false" schema="compras" table="proveedores"/>
+            <parent column="ruc" foreignKey="fk_facturas_proveedor_ordenes_compra_cod_orden_ruc" implied="false" onDeleteCascade="false" schema="compras" table="ordenes_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="cod_orden" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_orden" foreignKey="fk_detalle_factura_facturas_proveedor_cod_factura_proveedor_cod" implied="false" onDeleteCascade="false" schema="finanzas" table="detalle_factura"/>
+            <parent column="cod_orden" foreignKey="fk_facturas_proveedor_ordenes_compra_cod_orden_ruc" implied="false" onDeleteCascade="false" schema="compras" table="ordenes_compra"/>
+         </column>
+         <primaryKey column="cod_factura_proveedor" sequenceNumberInPK="1"/>
+         <index name="pk_facturas_proveedor" unique="true">
+            <column ascending="true" name="cod_factura_proveedor"/>
+         </index>
+         <index name="ix_facturas_proveedor_cod_orden_ruc" unique="false">
+            <column ascending="true" name="cod_orden"/>
+            <column ascending="true" name="ruc"/>
+         </index>
+         <index name="ix_facturas_proveedor_ruc" unique="false">
+            <column ascending="true" name="ruc"/>
+         </index>
+         <index name="uq_facturas_proveedor_cod_factura_proveedor_cod_orden" unique="true">
+            <column ascending="true" name="cod_factura_proveedor"/>
+            <column ascending="true" name="cod_orden"/>
+         </index>
+         <index name="uq_facturas_proveedor_ruc_numero" unique="true">
+            <column ascending="true" name="ruc"/>
+            <column ascending="true" name="numero"/>
+         </index>
+      </table>
+      <table name="importaciones_bancarias" remarks="Cargas de extractos bancarios." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_importacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_importacion" foreignKey="fk_movimientos_bancarios_importaciones_bancarias_cod_importacio" implied="false" onDeleteCascade="false" schema="finanzas" table="movimientos_bancarios"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="fecha_desde" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="fecha_hasta" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="3" name="fecha_carga" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="resultado_validacion" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_cuenta_bancaria" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_cuenta_bancaria" foreignKey="fk_importaciones_bancarias_cuentas_bancarias_cod_cuenta_bancari" implied="false" onDeleteCascade="false" schema="finanzas" table="cuentas_bancarias"/>
+         </column>
+         <primaryKey column="cod_importacion" sequenceNumberInPK="1"/>
+         <index name="pk_importaciones_bancarias" unique="true">
+            <column ascending="true" name="cod_importacion"/>
+         </index>
+         <index name="ix_importaciones_bancarias_cod_cuenta_bancaria" unique="false">
+            <column ascending="true" name="cod_cuenta_bancaria"/>
+         </index>
+      </table>
+      <table name="movimientos_bancarios" remarks="Líneas del extracto bancario." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_movimiento_bancario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_movimiento_bancario" foreignKey="fk_conciliaciones_movimientos_bancarios_cod_movimiento_bancario" implied="false" onDeleteCascade="false" schema="finanzas" table="conciliaciones"/>
+            <child column="cod_movimiento_bancario" foreignKey="fk_diferencias_conciliacion_movimientos_bancarios_cod_movimient" implied="false" onDeleteCascade="false" schema="finanzas" table="diferencias_conciliacion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="concepto" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="3" name="importe" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="sentido" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="referencia" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'PENDIENTE'::character varying" digits="0" id="6" name="estado_conciliacion" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_importacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_importacion" foreignKey="fk_movimientos_bancarios_importaciones_bancarias_cod_importacio" implied="false" onDeleteCascade="false" schema="finanzas" table="importaciones_bancarias"/>
+         </column>
+         <primaryKey column="cod_movimiento_bancario" sequenceNumberInPK="1"/>
+         <index name="pk_movimientos_bancarios" unique="true">
+            <column ascending="true" name="cod_movimiento_bancario"/>
+         </index>
+         <index name="ix_movimientos_bancarios_cod_importacion" unique="false">
+            <column ascending="true" name="cod_importacion"/>
+         </index>
+         <index name="ix_movimientos_bancarios_estado_conciliacion_fecha" unique="false">
+            <column ascending="true" name="estado_conciliacion"/>
+            <column ascending="true" name="fecha"/>
+         </index>
+      </table>
+      <table name="operaciones_financieras" remarks="Superentidad de todo dinero que entra o sale." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_operacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_operacion" foreignKey="fk_abonos_reembolso_operaciones_financieras_cod_operacion" implied="false" onDeleteCascade="false" schema="finanzas" table="abonos_reembolso"/>
+            <child column="cod_operacion" foreignKey="fk_conciliaciones_operaciones_financieras_cod_operacion" implied="false" onDeleteCascade="false" schema="finanzas" table="conciliaciones"/>
+            <child column="cod_operacion" foreignKey="fk_diferencias_conciliacion_operaciones_financieras_cod_operaci" implied="false" onDeleteCascade="false" schema="finanzas" table="diferencias_conciliacion"/>
+            <child column="cod_operacion" foreignKey="fk_otros_movimientos_financieros_operaciones_financieras_cod_op" implied="false" onDeleteCascade="false" schema="finanzas" table="otros_movimientos_financieros"/>
+            <child column="cod_operacion" foreignKey="fk_pagos_proveedor_operaciones_financieras_cod_operacion" implied="false" onDeleteCascade="false" schema="finanzas" table="pagos_proveedor"/>
+            <child column="cod_operacion" foreignKey="fk_transacciones_pago_operaciones_financieras_cod_operacion" implied="false" onDeleteCascade="false" schema="finanzas" table="transacciones_pago"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="2" name="importe" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="sentido" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="metodo" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="referencia" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="tipo_operacion" nullable="false" remarks="Discriminador de la jerarquía (t,e)." size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_cuenta_bancaria" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_cuenta_bancaria" foreignKey="fk_operaciones_financieras_cuentas_bancarias_cod_cuenta_bancari" implied="false" onDeleteCascade="false" schema="finanzas" table="cuentas_bancarias"/>
+         </column>
+         <primaryKey column="cod_operacion" sequenceNumberInPK="1"/>
+         <index name="pk_operaciones_financieras" unique="true">
+            <column ascending="true" name="cod_operacion"/>
+         </index>
+         <index name="ix_operaciones_financieras_cod_cuenta_bancaria" unique="false">
+            <column ascending="true" name="cod_cuenta_bancaria"/>
+         </index>
+      </table>
+      <table name="otros_movimientos_financieros" remarks="Subentidad: ingresos y egresos de otros conceptos." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_operacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_operacion" foreignKey="fk_otros_movimientos_financieros_operaciones_financieras_cod_op" implied="false" onDeleteCascade="false" schema="finanzas" table="operaciones_financieras"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="categoria" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="concepto" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="observacion" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="cod_operacion" sequenceNumberInPK="1"/>
+         <index name="pk_otros_movimientos_financieros" unique="true">
+            <column ascending="true" name="cod_operacion"/>
+         </index>
+      </table>
+      <table name="pagos_proveedor" remarks="Subentidad: pago de una cuenta por pagar." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_operacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_operacion" foreignKey="fk_pagos_proveedor_operaciones_financieras_cod_operacion" implied="false" onDeleteCascade="false" schema="finanzas" table="operaciones_financieras"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="cod_cuenta_pagar" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_cuenta_pagar" foreignKey="fk_pagos_proveedor_cuentas_por_pagar_cod_cuenta_pagar" implied="false" onDeleteCascade="false" schema="finanzas" table="cuentas_por_pagar"/>
+         </column>
+         <primaryKey column="cod_operacion" sequenceNumberInPK="1"/>
+         <index name="pk_pagos_proveedor" unique="true">
+            <column ascending="true" name="cod_operacion"/>
+         </index>
+         <index name="ix_pagos_proveedor_cod_cuenta_pagar" unique="false">
+            <column ascending="true" name="cod_cuenta_pagar"/>
+         </index>
+      </table>
+      <table name="reembolsos" remarks="Deuda de dinero con el cliente." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_reembolso" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_reembolso" foreignKey="fk_abonos_reembolso_reembolsos_cod_reembolso" implied="false" onDeleteCascade="false" schema="finanzas" table="abonos_reembolso"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="origen" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="2" name="importe_original" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="0" digits="2" id="3" name="importe_reembolsado" nullable="false" remarks="Derivado." size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="(importe_original - importe_reembolsado)" digits="2" id="4" name="saldo_pendiente" nullable="true" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="'PENDIENTE'::character varying" digits="0" id="5" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="cod_pedido" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_pedido" foreignKey="fk_reembolsos_solicitudes_devolucion_cod_devolucion_cod_pedido" implied="false" onDeleteCascade="false" schema="ventas" table="solicitudes_devolucion"/>
+            <parent column="cod_pedido" foreignKey="fk_reembolsos_pedidos_cod_pedido" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="cod_devolucion" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_devolucion" foreignKey="fk_reembolsos_solicitudes_devolucion_cod_devolucion_cod_pedido" implied="false" onDeleteCascade="false" schema="ventas" table="solicitudes_devolucion"/>
+         </column>
+         <primaryKey column="cod_reembolso" sequenceNumberInPK="1"/>
+         <index name="pk_reembolsos" unique="true">
+            <column ascending="true" name="cod_reembolso"/>
+         </index>
+         <index name="ix_reembolsos_cod_devolucion_cod_pedido" unique="false">
+            <column ascending="true" name="cod_devolucion"/>
+            <column ascending="true" name="cod_pedido"/>
+         </index>
+         <index name="ix_reembolsos_cod_pedido" unique="false">
+            <column ascending="true" name="cod_pedido"/>
+         </index>
+         <index name="uq_reembolsos_cod_devolucion" unique="true">
+            <column ascending="true" name="cod_devolucion"/>
+         </index>
+      </table>
+      <table name="transacciones_pago" remarks="Subentidad: cobro de un pedido." schema="finanzas" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_operacion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_operacion" foreignKey="fk_transacciones_pago_operaciones_financieras_cod_operacion" implied="false" onDeleteCascade="false" schema="finanzas" table="operaciones_financieras"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="canal" nullable="false" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id_externo" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'PENDIENTE'::character varying" digits="0" id="3" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="cod_pedido" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_pedido" foreignKey="fk_transacciones_pago_pedidos_cod_pedido" implied="false" onDeleteCascade="false" schema="ventas" table="pedidos"/>
+         </column>
+         <primaryKey column="cod_operacion" sequenceNumberInPK="1"/>
+         <index name="pk_transacciones_pago" unique="true">
+            <column ascending="true" name="cod_operacion"/>
+         </index>
+         <index name="ix_transacciones_pago_cod_pedido" unique="false">
+            <column ascending="true" name="cod_pedido"/>
+         </index>
+      </table>
+   </tables>
+</database>

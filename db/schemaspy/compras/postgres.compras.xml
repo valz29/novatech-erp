@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="postgres" schema="compras" type="PostgreSQL - 17.11">
+   <tables>
+      <table name="asignaciones_reposicion" remarks="Relación N:M ASIGNA con la cantidad comprometida." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_orden" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_orden" foreignKey="fk_asignaciones_reposicion_lineas_compra_cod_orden_num_linea_co" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_linea_compra" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent column="num_linea" foreignKey="fk_asignaciones_reposicion_lineas_compra_cod_orden_num_linea_co" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cod_solicitud" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_solicitud" foreignKey="fk_asignaciones_reposicion_solicitudes_reposicion_cod_solicitud" implied="false" onDeleteCascade="false" schema="compras" table="solicitudes_reposicion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="cantidad_comprometida" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <primaryKey column="cod_orden" sequenceNumberInPK="1"/>
+         <primaryKey column="num_linea_compra" sequenceNumberInPK="2"/>
+         <primaryKey column="cod_solicitud" sequenceNumberInPK="3"/>
+         <index name="pk_asignaciones_reposicion" unique="true">
+            <column ascending="true" name="cod_orden"/>
+            <column ascending="true" name="num_linea_compra"/>
+            <column ascending="true" name="cod_solicitud"/>
+         </index>
+         <index name="ix_asignaciones_reposicion_cod_solicitud" unique="false">
+            <column ascending="true" name="cod_solicitud"/>
+         </index>
+      </table>
+      <table name="decisiones_aprobacion" remarks="Aprobaciones o rechazos de órdenes." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_decision" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="resultado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="motivo" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="cod_orden" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_orden" foreignKey="fk_decisiones_aprobacion_ordenes_compra_cod_orden" implied="false" onDeleteCascade="false" schema="compras" table="ordenes_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_usuario" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_usuario" foreignKey="fk_decisiones_aprobacion_usuarios_cod_usuario" implied="false" onDeleteCascade="false" schema="seguridad" table="usuarios"/>
+         </column>
+         <primaryKey column="cod_decision" sequenceNumberInPK="1"/>
+         <index name="pk_decisiones_aprobacion" unique="true">
+            <column ascending="true" name="cod_decision"/>
+         </index>
+         <index name="ix_decisiones_aprobacion_cod_orden" unique="false">
+            <column ascending="true" name="cod_orden"/>
+         </index>
+         <index name="ix_decisiones_aprobacion_cod_usuario" unique="false">
+            <column ascending="true" name="cod_usuario"/>
+         </index>
+      </table>
+      <table name="detalle_recepcion_compra" remarks="Cantidades recibidas por línea." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_recepcion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_recepcion" foreignKey="fk_incidencias_recepcion_detalle_recepcion_compra_cod_recepcion" implied="false" onDeleteCascade="false" schema="compras" table="incidencias_recepcion"/>
+            <child column="cod_recepcion_compra" foreignKey="fk_movimientos_inventario_detalle_recepcion_compra_cod_recepcio" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+            <parent column="cod_recepcion" foreignKey="fk_detalle_recepcion_compra_recepciones_compra_cod_recepcion_co" implied="false" onDeleteCascade="false" schema="compras" table="recepciones_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_linea" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <child column="num_linea_recepcion" foreignKey="fk_incidencias_recepcion_detalle_recepcion_compra_cod_recepcion" implied="false" onDeleteCascade="false" schema="compras" table="incidencias_recepcion"/>
+            <child column="num_linea_recepcion" foreignKey="fk_movimientos_inventario_detalle_recepcion_compra_cod_recepcio" implied="false" onDeleteCascade="false" schema="inventario" table="movimientos_inventario"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cantidad_recibida" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="cantidad_conforme" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="cantidad_defectuosa" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_orden" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_orden" foreignKey="fk_detalle_recepcion_compra_lineas_compra_cod_orden_num_linea_c" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+            <parent column="cod_orden" foreignKey="fk_detalle_recepcion_compra_recepciones_compra_cod_recepcion_co" implied="false" onDeleteCascade="false" schema="compras" table="recepciones_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="num_linea_compra" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent column="num_linea" foreignKey="fk_detalle_recepcion_compra_lineas_compra_cod_orden_num_linea_c" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+         </column>
+         <primaryKey column="cod_recepcion" sequenceNumberInPK="1"/>
+         <primaryKey column="num_linea" sequenceNumberInPK="2"/>
+         <index name="pk_detalle_recepcion_compra" unique="true">
+            <column ascending="true" name="cod_recepcion"/>
+            <column ascending="true" name="num_linea"/>
+         </index>
+         <index name="ix_detalle_recepcion_compra_cod_orden_num_linea_compra" unique="false">
+            <column ascending="true" name="cod_orden"/>
+            <column ascending="true" name="num_linea_compra"/>
+         </index>
+         <index name="ix_detalle_recepcion_compra_cod_recepcion_cod_orden" unique="false">
+            <column ascending="true" name="cod_recepcion"/>
+            <column ascending="true" name="cod_orden"/>
+         </index>
+      </table>
+      <table name="incidencias_recepcion" remarks="Mercadería defectuosa reportada (sin stock)." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_incidencia" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="descripcion" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="2" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="cod_recepcion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_recepcion" foreignKey="fk_incidencias_recepcion_detalle_recepcion_compra_cod_recepcion" implied="false" onDeleteCascade="false" schema="compras" table="detalle_recepcion_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="num_linea_recepcion" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <parent column="num_linea" foreignKey="fk_incidencias_recepcion_detalle_recepcion_compra_cod_recepcion" implied="false" onDeleteCascade="false" schema="compras" table="detalle_recepcion_compra"/>
+         </column>
+         <primaryKey column="cod_incidencia" sequenceNumberInPK="1"/>
+         <index name="pk_incidencias_recepcion" unique="true">
+            <column ascending="true" name="cod_incidencia"/>
+         </index>
+         <index name="uq_incidencias_recepcion_cod_recepcion_num_linea_recepcion" unique="true">
+            <column ascending="true" name="cod_recepcion"/>
+            <column ascending="true" name="num_linea_recepcion"/>
+         </index>
+      </table>
+      <table name="lineas_compra" remarks="Productos de una orden de compra." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_orden" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_orden" foreignKey="fk_asignaciones_reposicion_lineas_compra_cod_orden_num_linea_co" implied="false" onDeleteCascade="false" schema="compras" table="asignaciones_reposicion"/>
+            <child column="cod_orden" foreignKey="fk_detalle_recepcion_compra_lineas_compra_cod_orden_num_linea_c" implied="false" onDeleteCascade="false" schema="compras" table="detalle_recepcion_compra"/>
+            <child column="cod_orden" foreignKey="fk_detalle_factura_lineas_compra_cod_orden_num_linea_compra" implied="false" onDeleteCascade="false" schema="finanzas" table="detalle_factura"/>
+            <parent column="cod_orden" foreignKey="fk_lineas_compra_ordenes_compra_cod_orden" implied="false" onDeleteCascade="false" schema="compras" table="ordenes_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="num_linea" nullable="false" remarks="" size="10" type="int4" typeCode="4">
+            <child column="num_linea_compra" foreignKey="fk_asignaciones_reposicion_lineas_compra_cod_orden_num_linea_co" implied="false" onDeleteCascade="false" schema="compras" table="asignaciones_reposicion"/>
+            <child column="num_linea_compra" foreignKey="fk_detalle_recepcion_compra_lineas_compra_cod_orden_num_linea_c" implied="false" onDeleteCascade="false" schema="compras" table="detalle_recepcion_compra"/>
+            <child column="num_linea_compra" foreignKey="fk_detalle_factura_lineas_compra_cod_orden_num_linea_compra" implied="false" onDeleteCascade="false" schema="finanzas" table="detalle_factura"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cantidad" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="3" name="precio_unitario" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="4" name="cantidad_recibida_conforme" nullable="false" remarks="Derivado: suma de cantidades conformes recibidas." size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_producto" foreignKey="fk_lineas_compra_ofertas_proveedor_cod_oferta_cod_producto" implied="false" onDeleteCascade="false" schema="compras" table="ofertas_proveedor"/>
+            <parent column="cod_producto" foreignKey="fk_lineas_compra_productos_cod_producto" implied="false" onDeleteCascade="false" schema="inventario" table="productos"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="cod_oferta" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_oferta" foreignKey="fk_lineas_compra_ofertas_proveedor_cod_oferta_cod_producto" implied="false" onDeleteCascade="false" schema="compras" table="ofertas_proveedor"/>
+         </column>
+         <primaryKey column="cod_orden" sequenceNumberInPK="1"/>
+         <primaryKey column="num_linea" sequenceNumberInPK="2"/>
+         <index name="pk_lineas_compra" unique="true">
+            <column ascending="true" name="cod_orden"/>
+            <column ascending="true" name="num_linea"/>
+         </index>
+         <index name="ix_lineas_compra_cod_oferta_cod_producto" unique="false">
+            <column ascending="true" name="cod_oferta"/>
+            <column ascending="true" name="cod_producto"/>
+         </index>
+         <index name="ix_lineas_compra_cod_producto" unique="false">
+            <column ascending="true" name="cod_producto"/>
+         </index>
+      </table>
+      <table name="ofertas_proveedor" remarks="Condiciones con que un proveedor vende un producto." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_oferta" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_oferta" foreignKey="fk_lineas_compra_ofertas_proveedor_cod_oferta_cod_producto" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="1" name="precio_unitario" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="2" name="cantidad_minima" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="plazo_entrega_dias" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="cond_pago" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="5" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="fecha_inicio" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="fecha_fin" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="ruc" nullable="false" remarks="" size="11" type="bpchar" typeCode="1">
+            <parent column="ruc" foreignKey="fk_ofertas_proveedor_proveedores_ruc" implied="false" onDeleteCascade="false" schema="compras" table="proveedores"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_producto" foreignKey="fk_lineas_compra_ofertas_proveedor_cod_oferta_cod_producto" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+            <parent column="cod_producto" foreignKey="fk_ofertas_proveedor_productos_cod_producto" implied="false" onDeleteCascade="false" schema="inventario" table="productos"/>
+         </column>
+         <primaryKey column="cod_oferta" sequenceNumberInPK="1"/>
+         <index name="pk_ofertas_proveedor" unique="true">
+            <column ascending="true" name="cod_oferta"/>
+         </index>
+         <index name="ix_ofertas_proveedor_cod_producto" unique="false">
+            <column ascending="true" name="cod_producto"/>
+         </index>
+         <index name="ix_ofertas_proveedor_ruc" unique="false">
+            <column ascending="true" name="ruc"/>
+         </index>
+         <index name="uq_ofertas_proveedor_cod_oferta_cod_producto" unique="true">
+            <column ascending="true" name="cod_oferta"/>
+            <column ascending="true" name="cod_producto"/>
+         </index>
+      </table>
+      <table name="ordenes_compra" remarks="Pedido formal a un proveedor para un almacén." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_orden" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_orden" foreignKey="fk_decisiones_aprobacion_ordenes_compra_cod_orden" implied="false" onDeleteCascade="false" schema="compras" table="decisiones_aprobacion"/>
+            <child column="cod_orden" foreignKey="fk_lineas_compra_ordenes_compra_cod_orden" implied="false" onDeleteCascade="false" schema="compras" table="lineas_compra"/>
+            <child column="cod_orden" foreignKey="fk_recepciones_compra_ordenes_compra_cod_orden" implied="false" onDeleteCascade="false" schema="compras" table="recepciones_compra"/>
+            <child column="cod_orden" foreignKey="fk_facturas_proveedor_ordenes_compra_cod_orden_ruc" implied="false" onDeleteCascade="false" schema="finanzas" table="facturas_proveedor"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="entrega_prevista" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="cond_pago" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="4" name="importe_total" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="'BORRADOR'::character varying" digits="0" id="5" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="6" name="fecha_envio" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="referencia_envio" nullable="true" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="8" name="fecha_cancelacion" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="motivo_cancelacion" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="ruc" nullable="false" remarks="" size="11" type="bpchar" typeCode="1">
+            <child column="ruc" foreignKey="fk_facturas_proveedor_ordenes_compra_cod_orden_ruc" implied="false" onDeleteCascade="false" schema="finanzas" table="facturas_proveedor"/>
+            <parent column="ruc" foreignKey="fk_ordenes_compra_proveedores_ruc" implied="false" onDeleteCascade="false" schema="compras" table="proveedores"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="cod_almacen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_almacen" foreignKey="fk_ordenes_compra_almacenes_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="almacenes"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="cod_umbral" nullable="true" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_umbral" foreignKey="fk_ordenes_compra_umbrales_aprobacion_cod_umbral" implied="false" onDeleteCascade="false" schema="compras" table="umbrales_aprobacion"/>
+         </column>
+         <primaryKey column="cod_orden" sequenceNumberInPK="1"/>
+         <index name="pk_ordenes_compra" unique="true">
+            <column ascending="true" name="cod_orden"/>
+         </index>
+         <index name="ix_ordenes_compra_cod_almacen" unique="false">
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+         <index name="ix_ordenes_compra_cod_umbral" unique="false">
+            <column ascending="true" name="cod_umbral"/>
+         </index>
+         <index name="ix_ordenes_compra_estado_fecha" unique="false">
+            <column ascending="true" name="estado"/>
+            <column ascending="true" name="fecha"/>
+         </index>
+         <index name="ix_ordenes_compra_ruc" unique="false">
+            <column ascending="true" name="ruc"/>
+         </index>
+         <index name="uq_ordenes_compra_cod_orden_ruc" unique="true">
+            <column ascending="true" name="cod_orden"/>
+            <column ascending="true" name="ruc"/>
+         </index>
+      </table>
+      <table name="proveedores" remarks="Empresas a las que se compra." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="ruc" nullable="false" remarks="" size="11" type="bpchar" typeCode="1">
+            <child column="ruc" foreignKey="fk_ofertas_proveedor_proveedores_ruc" implied="false" onDeleteCascade="false" schema="compras" table="ofertas_proveedor"/>
+            <child column="ruc" foreignKey="fk_ordenes_compra_proveedores_ruc" implied="false" onDeleteCascade="false" schema="compras" table="ordenes_compra"/>
+            <child column="ruc" foreignKey="fk_facturas_proveedor_proveedores_ruc" implied="false" onDeleteCascade="false" schema="finanzas" table="facturas_proveedor"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="razon_social" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'ACTIVO'::character varying" digits="0" id="2" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="nombre_contacto" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="correo" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="telefono" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="calle" nullable="false" remarks="" size="150" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="numero" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="distrito" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="ciudad" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="cond_pago" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="cond_entrega" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <primaryKey column="ruc" sequenceNumberInPK="1"/>
+         <index name="pk_proveedores" unique="true">
+            <column ascending="true" name="ruc"/>
+         </index>
+      </table>
+      <table name="recepciones_compra" remarks="Llegada total o parcial de mercadería." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_recepcion" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_recepcion" foreignKey="fk_detalle_recepcion_compra_recepciones_compra_cod_recepcion_co" implied="false" onDeleteCascade="false" schema="compras" table="detalle_recepcion_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="cod_orden" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_orden" foreignKey="fk_detalle_recepcion_compra_recepciones_compra_cod_recepcion_co" implied="false" onDeleteCascade="false" schema="compras" table="detalle_recepcion_compra"/>
+            <parent column="cod_orden" foreignKey="fk_recepciones_compra_ordenes_compra_cod_orden" implied="false" onDeleteCascade="false" schema="compras" table="ordenes_compra"/>
+         </column>
+         <primaryKey column="cod_recepcion" sequenceNumberInPK="1"/>
+         <index name="pk_recepciones_compra" unique="true">
+            <column ascending="true" name="cod_recepcion"/>
+         </index>
+         <index name="ix_recepciones_compra_cod_orden" unique="false">
+            <column ascending="true" name="cod_orden"/>
+         </index>
+         <index name="uq_recepciones_compra_cod_recepcion_cod_orden" unique="true">
+            <column ascending="true" name="cod_recepcion"/>
+            <column ascending="true" name="cod_orden"/>
+         </index>
+      </table>
+      <table name="solicitudes_reposicion" remarks="Necesidad de reabastecer una existencia." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_solicitud" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_solicitud" foreignKey="fk_asignaciones_reposicion_solicitudes_reposicion_cod_solicitud" implied="false" onDeleteCascade="false" schema="compras" table="asignaciones_reposicion"/>
+         </column>
+         <column autoUpdated="false" defaultValue="CURRENT_TIMESTAMP" digits="6" id="1" name="fecha" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="motivo" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="'PENDIENTE'::character varying" digits="0" id="3" name="estado" nullable="false" remarks="" size="30" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="motivo_descarte" nullable="true" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cantidad_solicitada" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="6" name="cantidad_comprometida" nullable="false" remarks="Derivado: suma de asignaciones." size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="0" digits="0" id="7" name="cantidad_recibida" nullable="false" remarks="Derivado." size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="(cantidad_solicitada - cantidad_recibida)" digits="0" id="8" name="cantidad_pendiente" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="cod_producto" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_producto" foreignKey="fk_solicitudes_reposicion_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="cod_almacen" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <parent column="cod_almacen" foreignKey="fk_solicitudes_reposicion_existencias_cod_producto_cod_almacen" implied="false" onDeleteCascade="false" schema="inventario" table="existencias"/>
+         </column>
+         <primaryKey column="cod_solicitud" sequenceNumberInPK="1"/>
+         <index name="pk_solicitudes_reposicion" unique="true">
+            <column ascending="true" name="cod_solicitud"/>
+         </index>
+         <index name="ix_solicitudes_reposicion_cod_producto_cod_almacen" unique="false">
+            <column ascending="true" name="cod_producto"/>
+            <column ascending="true" name="cod_almacen"/>
+         </index>
+      </table>
+      <table name="umbrales_aprobacion" remarks="Importe a partir del cual una orden requiere aprobación." schema="compras" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="cod_umbral" nullable="false" remarks="" size="20" type="varchar" typeCode="12">
+            <child column="cod_umbral" foreignKey="fk_ordenes_compra_umbrales_aprobacion_cod_umbral" implied="false" onDeleteCascade="false" schema="compras" table="ordenes_compra"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="2" id="1" name="importe" nullable="false" remarks="" size="12" type="numeric" typeCode="2"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="fecha_vigencia" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <primaryKey column="cod_umbral" sequenceNumberInPK="1"/>
+         <index name="pk_umbrales_aprobacion" unique="true">
+            <column ascending="true" name="cod_umbral"/>
+         </index>
+      </table>
+   </tables>
+</database>

@@ -1,0 +1,13 @@
+cupones
+promociones
+detalle_pedido
+solicitudes_devolucion
+detalle_devolucion
+opciones_entrega
+pedidos
+cupon_categoria
+cupon_producto
+pedido_cupon
+pedido_promocion
+promocion_categoria
+promocion_producto

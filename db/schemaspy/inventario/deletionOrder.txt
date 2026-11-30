@@ -1,0 +1,11 @@
+movimientos_inventario
+reservas
+transferencias
+recepciones_devolucion
+despachos
+conteos_fisicos
+sugerencias_transferencia
+existencias
+productos
+categorias
+almacenes

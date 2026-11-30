@@ -26,6 +26,6 @@ Notas:
 
 Otras carpetas:
 
-- [`esquema-fisico/`](esquema-fisico/): **esquema físico** de la base: 28 diagramas por subsistema (PNG y HTML) y el diccionario de datos de las 72 tablas.
+- [`schemaspy/`](schemaspy/LEEME.md): documentación de la base generada con SchemaSpy (tablas, columnas, relaciones y diagramas). Abrir `schemaspy/index.html` en el navegador.
 - [`referencia/esquema_documento.sql`](referencia/esquema_documento.sql): scripts 00–06 tal como aparecen en el documento del proyecto (con los títulos de cada integrante).
 - [`migraciones-prototipo/`](migraciones-prototipo/): cambios que el prototipo aplicó sobre la base del grupo (credenciales, permisos por módulo, esquema `ia`, datos iniciales).
