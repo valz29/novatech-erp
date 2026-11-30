@@ -55,7 +55,7 @@ Este orden se probó sobre una base PostgreSQL vacía: los cinco scripts termina
 
 ### 4. Respaldo y recuperación
 - **Respaldo:** `node scripts/respaldar.mjs` genera un archivo comprimido (`.dump`) con estructura y datos, comprueba que contenga las 72 tablas y conserva los últimos 7. Sale en `respaldos/`, carpeta ignorada por Git. Con `RESPALDO_DIR` se puede apuntar a otra carpeta.
-- **Copia fuera del equipo:** el respaldo se copia a **Google Drive** (cuenta del equipo, carpeta privada, sin compartir). La subida se hace **con aprobación del responsable** cada vez, porque el archivo contiene datos personales.
+- **Copia fuera del equipo:** el respaldo se copia a **Google Drive** (carpeta privada «Novatech ERP · Respaldos BD», sin compartir). La primera copia se hizo el 30 de noviembre de 2026. La subida se hace **con aprobación del responsable** cada vez, porque el archivo contiene datos personales.
 - **Restauración:**
 
   ```bash
@@ -114,7 +114,7 @@ Estado real al 30 de noviembre de 2026.
 | ✅ | Usuarios y permisos | `erp_api` con mínimo privilegio, documentado en `04_seguridad_roles.sql` |
 | ✅ | Conexiones protegidas | TLS del pooler de Supabase |
 | ✅ | Restauración probada | Los scripts 01 a 04 sobre una base vacía, y un respaldo restaurado en otra base; el 05 da OK en ambos casos |
-| ⚠️ | Backups | El script de respaldo existe y está probado. Falta la copia a Drive (requiere aprobación) y programarlo; hoy el respaldo se hace a mano y no hay automáticos |
+| ⚠️ | Backups | Script de respaldo probado y primera copia en Google Drive (carpeta privada, 30 de noviembre). Sigue siendo manual: falta programarlo, y no hay respaldos automáticos de Supabase |
 | ⚠️ | Datos de prueba | Los datos de demostración siguen dentro; no hay un script que cargue solo los datos de referencia |
 | ⚠️ | Migraciones y rollback | Convención propuesta; pendiente de probar |
 | ❌ | Pruebas de carga y rendimiento | No se hicieron (RNF-003 y RNF-004 sin medir) |
