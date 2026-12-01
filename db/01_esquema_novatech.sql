@@ -1,6 +1,6 @@
 -- =====================================================================
 -- ERP Novatech · Script de la base de datos (estructura)
--- Sistemas de Información Integrados · UPAO 2026-20 · generado el 2026-11-30
+-- Sistemas de Información Integrados · UPAO 2026-20 · generado el 2026-12-01
 -- Esquemas: seguridad, ventas, inventario, compras, finanzas, crm, ia, poblacion
 -- Tablas, claves, restricciones, índices, secuencias, funciones y triggers
 -- del modelo relacional desplegado en Supabase (PostgreSQL 17).
