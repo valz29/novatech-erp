@@ -1,25 +1,15 @@
--- =====================================================================
 -- ERP Novatech · Script de la base de datos (estructura)
 -- Sistemas de Información Integrados · UPAO 2026-20 · generado el 2026-12-01
 -- Esquemas: seguridad, ventas, inventario, compras, finanzas, crm, ia, poblacion
 -- Tablas, claves, restricciones, índices, secuencias, funciones y triggers
 -- del modelo relacional desplegado en Supabase (PostgreSQL 17).
 -- Ejecutar sobre una base PostgreSQL vacía. Después: 02_poblacion_datos.sql.
--- =====================================================================
 
 -- Rol que usa la API del prototipo (la política de seguridad de credenciales lo nombra).
 -- Se crea sin contraseña ni inicio de sesión; en producción se le asignan aparte.
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'erp_api') THEN CREATE ROLE erp_api NOLOGIN; END IF;
 END $$;
---
--- PostgreSQL database dump
---
-
-
-
--- Dumped from database version 17.11
--- Dumped by pg_dump version 18.4
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -33,79 +23,25 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
---
--- Name: compras; Type: SCHEMA; Schema: -; Owner: -
---
-
 CREATE SCHEMA compras;
-
-
---
--- Name: crm; Type: SCHEMA; Schema: -; Owner: -
---
 
 CREATE SCHEMA crm;
 
-
---
--- Name: finanzas; Type: SCHEMA; Schema: -; Owner: -
---
-
 CREATE SCHEMA finanzas;
-
-
---
--- Name: ia; Type: SCHEMA; Schema: -; Owner: -
---
 
 CREATE SCHEMA ia;
 
-
---
--- Name: SCHEMA ia; Type: COMMENT; Schema: -; Owner: -
---
-
 COMMENT ON SCHEMA ia IS 'Funciones de IA del prototipo: datos históricos de demostración y registro de resultados.';
-
-
---
--- Name: inventario; Type: SCHEMA; Schema: -; Owner: -
---
 
 CREATE SCHEMA inventario;
 
-
---
--- Name: poblacion; Type: SCHEMA; Schema: -; Owner: -
---
-
 CREATE SCHEMA poblacion;
-
-
---
--- Name: SCHEMA poblacion; Type: COMMENT; Schema: -; Owner: -
---
 
 COMMENT ON SCHEMA poblacion IS 'Procedimientos para poblar la base de datos del ERP con datos de prueba coherentes.';
 
-
---
--- Name: seguridad; Type: SCHEMA; Schema: -; Owner: -
---
-
 CREATE SCHEMA seguridad;
 
-
---
--- Name: ventas; Type: SCHEMA; Schema: -; Owner: -
---
-
 CREATE SCHEMA ventas;
-
-
---
--- Name: fn_asignaciones_propagar(); Type: FUNCTION; Schema: compras; Owner: -
---
 
 CREATE FUNCTION compras.fn_asignaciones_propagar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -119,11 +55,6 @@ RETURN NULL;
 END;
 $$;
 
-
---
--- Name: fn_decisiones_aplicar(); Type: FUNCTION; Schema: compras; Owner: -
---
-
 CREATE FUNCTION compras.fn_decisiones_aplicar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -134,11 +65,6 @@ WHERE cod_orden = NEW.cod_orden;
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_decisiones_reglas(); Type: FUNCTION; Schema: compras; Owner: -
---
 
 CREATE FUNCTION compras.fn_decisiones_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -155,11 +81,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_detalle_recepcion_propagar(); Type: FUNCTION; Schema: compras; Owner: -
---
-
 CREATE FUNCTION compras.fn_detalle_recepcion_propagar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -170,11 +91,6 @@ WHERE cod_orden = NEW.cod_orden AND num_linea = NEW.num_linea_compra;
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_detalle_recepcion_reglas(); Type: FUNCTION; Schema: compras; Owner: -
---
 
 CREATE FUNCTION compras.fn_detalle_recepcion_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -192,11 +108,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_incidencias_reglas(); Type: FUNCTION; Schema: compras; Owner: -
---
-
 CREATE FUNCTION compras.fn_incidencias_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -209,11 +120,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_lineas_propagar(); Type: FUNCTION; Schema: compras; Owner: -
---
 
 CREATE FUNCTION compras.fn_lineas_propagar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -230,11 +136,6 @@ AND a.num_linea_compra = CASE WHEN TG_OP = 'DELETE' THEN OLD.num_linea ELSE NEW.
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_lineas_reglas(); Type: FUNCTION; Schema: compras; Owner: -
---
 
 CREATE FUNCTION compras.fn_lineas_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -258,11 +159,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_ofertas_reglas(); Type: FUNCTION; Schema: compras; Owner: -
---
-
 CREATE FUNCTION compras.fn_ofertas_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -275,11 +171,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_ordenes_reglas(); Type: FUNCTION; Schema: compras; Owner: -
---
 
 CREATE FUNCTION compras.fn_ordenes_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -310,11 +201,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_solicitudes_reglas(); Type: FUNCTION; Schema: compras; Owner: -
---
 
 CREATE FUNCTION compras.fn_solicitudes_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -348,11 +234,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_validar_asignacion(); Type: FUNCTION; Schema: compras; Owner: -
---
-
 CREATE FUNCTION compras.fn_validar_asignacion() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -380,11 +261,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_validar_oferta_linea(); Type: FUNCTION; Schema: compras; Owner: -
---
-
 CREATE FUNCTION compras.fn_validar_oferta_linea() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -401,11 +277,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_clientes_reglas(); Type: FUNCTION; Schema: crm; Owner: -
---
-
 CREATE FUNCTION crm.fn_clientes_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -421,11 +292,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_envios_campania_reglas(); Type: FUNCTION; Schema: crm; Owner: -
---
 
 CREATE FUNCTION crm.fn_envios_campania_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -445,11 +311,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_preferencias_reglas(); Type: FUNCTION; Schema: crm; Owner: -
---
-
 CREATE FUNCTION crm.fn_preferencias_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -462,11 +323,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_seguimientos_propagar(); Type: FUNCTION; Schema: crm; Owner: -
---
-
 CREATE FUNCTION crm.fn_seguimientos_propagar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -476,11 +332,6 @@ UPDATE crm.tickets SET fecha_ultima_actualizacion = NEW.fecha WHERE cod_ticket =
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_tickets_estado(); Type: FUNCTION; Schema: crm; Owner: -
---
 
 CREATE FUNCTION crm.fn_tickets_estado() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -502,11 +353,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_abonos_reembolso_propagar(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_abonos_reembolso_propagar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -518,11 +364,6 @@ CASE WHEN TG_OP = 'INSERT' THEN NEW.cod_reembolso ELSE OLD.cod_reembolso END);
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_abonos_reembolso_subtipo(); Type: FUNCTION; Schema: finanzas; Owner: -
---
 
 CREATE FUNCTION finanzas.fn_abonos_reembolso_subtipo() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -536,11 +377,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_comprobantes_reglas(); Type: FUNCTION; Schema: finanzas; Owner: -
---
 
 CREATE FUNCTION finanzas.fn_comprobantes_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -571,11 +407,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_conciliacion_propagar(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_conciliacion_propagar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -587,11 +418,6 @@ CASE WHEN TG_OP = 'INSERT' THEN NEW.cod_movimiento_bancario ELSE OLD.cod_movimie
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_conciliaciones_reglas(); Type: FUNCTION; Schema: finanzas; Owner: -
---
 
 CREATE FUNCTION finanzas.fn_conciliaciones_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -622,11 +448,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_cuentas_por_pagar_reglas(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_cuentas_por_pagar_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -645,11 +466,6 @@ NEW.estado := CASE WHEN v_pag = 0 THEN 'PENDIENTE' WHEN NEW.saldo_pendiente > 0 
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_detalle_comprobante_reglas(); Type: FUNCTION; Schema: finanzas; Owner: -
---
 
 CREATE FUNCTION finanzas.fn_detalle_comprobante_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -677,11 +493,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_detalle_factura_reglas(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_detalle_factura_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -706,11 +517,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_movimientos_bancarios_estado(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_movimientos_bancarios_estado() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -727,11 +533,6 @@ WHEN v_conc = 0 THEN 'PENDIENTE' WHEN v_conc < NEW.importe THEN 'PARCIAL' ELSE '
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_operaciones_reglas(); Type: FUNCTION; Schema: finanzas; Owner: -
---
 
 CREATE FUNCTION finanzas.fn_operaciones_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -751,11 +552,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_otros_movimientos_financieros_subtipo(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_otros_movimientos_financieros_subtipo() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -769,11 +565,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_pagos_proveedor_propagar(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_pagos_proveedor_propagar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -785,11 +576,6 @@ CASE WHEN TG_OP = 'INSERT' THEN NEW.cod_cuenta_pagar ELSE OLD.cod_cuenta_pagar E
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_pagos_proveedor_subtipo(); Type: FUNCTION; Schema: finanzas; Owner: -
---
 
 CREATE FUNCTION finanzas.fn_pagos_proveedor_subtipo() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -803,11 +589,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_reembolsos_reglas(); Type: FUNCTION; Schema: finanzas; Owner: -
---
 
 CREATE FUNCTION finanzas.fn_reembolsos_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -825,11 +606,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_transacciones_pago_propagar(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_transacciones_pago_propagar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -841,11 +617,6 @@ CASE WHEN TG_OP = 'INSERT' THEN NEW.cod_pedido ELSE OLD.cod_pedido END);
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_transacciones_pago_reglas(); Type: FUNCTION; Schema: finanzas; Owner: -
---
 
 CREATE FUNCTION finanzas.fn_transacciones_pago_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -868,11 +639,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_transacciones_pago_subtipo(); Type: FUNCTION; Schema: finanzas; Owner: -
---
-
 CREATE FUNCTION finanzas.fn_transacciones_pago_subtipo() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -885,11 +651,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_conteos_generar(); Type: FUNCTION; Schema: inventario; Owner: -
---
 
 CREATE FUNCTION inventario.fn_conteos_generar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -905,11 +666,6 @@ END IF;
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_conteos_reglas(); Type: FUNCTION; Schema: inventario; Owner: -
---
 
 CREATE FUNCTION inventario.fn_conteos_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -927,11 +683,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_despachos_generar(); Type: FUNCTION; Schema: inventario; Owner: -
---
 
 CREATE FUNCTION inventario.fn_despachos_generar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -952,11 +703,6 @@ RETURN NULL;
 END;
 $$;
 
-
---
--- Name: fn_despachos_validar(); Type: FUNCTION; Schema: inventario; Owner: -
---
-
 CREATE FUNCTION inventario.fn_despachos_validar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -969,11 +715,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_existencias_derivados(); Type: FUNCTION; Schema: inventario; Owner: -
---
 
 CREATE FUNCTION inventario.fn_existencias_derivados() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -994,11 +735,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_movimientos_inmutables(); Type: FUNCTION; Schema: inventario; Owner: -
---
-
 CREATE FUNCTION inventario.fn_movimientos_inmutables() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1007,11 +743,6 @@ BEGIN
 RAISE EXCEPTION 'El kárdex no se modifica ni se borra: registre un movimiento de corrección';
 END;
 $$;
-
-
---
--- Name: fn_recepciones_devolucion_generar(); Type: FUNCTION; Schema: inventario; Owner: -
---
 
 CREATE FUNCTION inventario.fn_recepciones_devolucion_generar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -1034,11 +765,6 @@ RETURN NULL;
 END;
 $$;
 
-
---
--- Name: fn_recepciones_devolucion_validar(); Type: FUNCTION; Schema: inventario; Owner: -
---
-
 CREATE FUNCTION inventario.fn_recepciones_devolucion_validar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1060,11 +786,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_reservas_existencias(); Type: FUNCTION; Schema: inventario; Owner: -
---
-
 CREATE FUNCTION inventario.fn_reservas_existencias() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1079,11 +800,6 @@ END IF;
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_reservas_reglas(); Type: FUNCTION; Schema: inventario; Owner: -
---
 
 CREATE FUNCTION inventario.fn_reservas_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -1114,11 +830,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_transferencias_generar(); Type: FUNCTION; Schema: inventario; Owner: -
---
-
 CREATE FUNCTION inventario.fn_transferencias_generar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1140,11 +851,6 @@ RETURN NULL;
 END;
 $$;
 
-
---
--- Name: fn_transferencias_reglas(); Type: FUNCTION; Schema: inventario; Owner: -
---
-
 CREATE FUNCTION inventario.fn_transferencias_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1158,11 +864,6 @@ END IF;
 RETURN NEW;
 END;
 $$;
-
-
---
--- Name: fn_validar_movimiento(); Type: FUNCTION; Schema: inventario; Owner: -
---
 
 CREATE FUNCTION inventario.fn_validar_movimiento() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -1239,11 +940,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_siguiente(text, text, text, integer); Type: FUNCTION; Schema: poblacion; Owner: -
---
-
 CREATE FUNCTION poblacion.fn_siguiente(p_tabla text, p_columna text, p_prefijo text, p_ancho integer DEFAULT 4) RETURNS text
     LANGUAGE plpgsql
     AS $_$
@@ -1254,11 +950,6 @@ BEGIN
      INTO v_n USING p_prefijo || '-%';
   RETURN p_prefijo || '-' || lpad(v_n::text, p_ancho, '0');
 END $_$;
-
-
---
--- Name: sp_asegurar_stock(text, text, integer); Type: PROCEDURE; Schema: poblacion; Owner: -
---
 
 CREATE PROCEDURE poblacion.sp_asegurar_stock(IN p_producto text, IN p_almacen text, IN p_necesario integer)
     LANGUAGE plpgsql
@@ -1276,11 +967,6 @@ BEGIN
             'Reposición automática del procedimiento de población', 'MANUAL', p_producto, p_almacen);
   END IF;
 END $$;
-
-
---
--- Name: sp_poblar_novatech(integer, integer); Type: PROCEDURE; Schema: poblacion; Owner: -
---
 
 CREATE PROCEDURE poblacion.sp_poblar_novatech(IN p_clientes integer DEFAULT 10, IN p_pedidos integer DEFAULT 30)
     LANGUAGE plpgsql
@@ -1374,17 +1060,7 @@ BEGIN
   RAISE NOTICE 'Población terminada: % clientes, % pedidos (% entregados).', c_clientes, c_pedidos, c_entregados;
 END $$;
 
-
---
--- Name: PROCEDURE sp_poblar_novatech(IN p_clientes integer, IN p_pedidos integer); Type: COMMENT; Schema: poblacion; Owner: -
---
-
 COMMENT ON PROCEDURE poblacion.sp_poblar_novatech(IN p_clientes integer, IN p_pedidos integer) IS 'Genera clientes y pedidos de prueba recorriendo el flujo real (borrador, pago, confirmación, despacho, entrega) bajo las reglas del modelo.';
-
-
---
--- Name: fn_auditoria_solo_insercion(); Type: FUNCTION; Schema: seguridad; Owner: -
---
 
 CREATE FUNCTION seguridad.fn_auditoria_solo_insercion() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -1394,11 +1070,6 @@ BEGIN
 RAISE EXCEPTION 'La auditoría es de solo inserción: no se modifica ni se borra';
 END;
 $$;
-
-
---
--- Name: fn_cupones_derivados(); Type: FUNCTION; Schema: ventas; Owner: -
---
 
 CREATE FUNCTION ventas.fn_cupones_derivados() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -1415,11 +1086,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_detalle_devolucion_estado(); Type: FUNCTION; Schema: ventas; Owner: -
---
-
 CREATE FUNCTION ventas.fn_detalle_devolucion_estado() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1430,11 +1096,6 @@ WHERE cod_devolucion = CASE WHEN TG_OP = 'DELETE' THEN OLD.cod_devolucion ELSE N
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_detalle_devolucion_reglas(); Type: FUNCTION; Schema: ventas; Owner: -
---
 
 CREATE FUNCTION ventas.fn_detalle_devolucion_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -1457,11 +1118,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_pedido_cupon_contar(); Type: FUNCTION; Schema: ventas; Owner: -
---
-
 CREATE FUNCTION ventas.fn_pedido_cupon_contar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1471,11 +1127,6 @@ UPDATE ventas.cupones SET usos_contabilizados = usos_contabilizados WHERE codigo
 RETURN NULL;
 END;
 $$;
-
-
---
--- Name: fn_pedido_cupon_validar(); Type: FUNCTION; Schema: ventas; Owner: -
---
 
 CREATE FUNCTION ventas.fn_pedido_cupon_validar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
@@ -1537,11 +1188,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_pedido_promocion_validar(); Type: FUNCTION; Schema: ventas; Owner: -
---
-
 CREATE FUNCTION ventas.fn_pedido_promocion_validar() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1590,11 +1236,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_pedidos_reglas(); Type: FUNCTION; Schema: ventas; Owner: -
---
-
 CREATE FUNCTION ventas.fn_pedidos_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1626,11 +1267,6 @@ RETURN NEW;
 END;
 $$;
 
-
---
--- Name: fn_solicitudes_devolucion_reglas(); Type: FUNCTION; Schema: ventas; Owner: -
---
-
 CREATE FUNCTION ventas.fn_solicitudes_devolucion_reglas() RETURNS trigger
     LANGUAGE plpgsql SECURITY DEFINER
     SET search_path TO 'pg_catalog', 'pg_temp'
@@ -1649,14 +1285,9 @@ RETURN NEW;
 END;
 $$;
 
-
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
-
---
--- Name: asignaciones_reposicion; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.asignaciones_reposicion (
     cod_orden character varying(20) NOT NULL,
@@ -1666,17 +1297,7 @@ CREATE TABLE compras.asignaciones_reposicion (
     CONSTRAINT ck_asignaciones_reposicion_cantidad_comprometida CHECK ((cantidad_comprometida > 0))
 );
 
-
---
--- Name: TABLE asignaciones_reposicion; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.asignaciones_reposicion IS 'Relación N:M ASIGNA con la cantidad comprometida.';
-
-
---
--- Name: decisiones_aprobacion; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.decisiones_aprobacion (
     cod_decision character varying(20) NOT NULL,
@@ -1689,17 +1310,7 @@ CREATE TABLE compras.decisiones_aprobacion (
     CONSTRAINT ck_decisiones_aprobacion_resultado CHECK (((resultado)::text = ANY ((ARRAY['APROBADA'::character varying, 'RECHAZADA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE decisiones_aprobacion; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.decisiones_aprobacion IS 'Aprobaciones o rechazos de órdenes.';
-
-
---
--- Name: detalle_recepcion_compra; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.detalle_recepcion_compra (
     cod_recepcion character varying(20) NOT NULL,
@@ -1715,17 +1326,7 @@ CREATE TABLE compras.detalle_recepcion_compra (
     CONSTRAINT ck_detalle_recepcion_compra_regla1 CHECK ((cantidad_recibida = (cantidad_conforme + cantidad_defectuosa)))
 );
 
-
---
--- Name: TABLE detalle_recepcion_compra; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.detalle_recepcion_compra IS 'Cantidades recibidas por línea.';
-
-
---
--- Name: incidencias_recepcion; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.incidencias_recepcion (
     cod_incidencia character varying(20) NOT NULL,
@@ -1735,17 +1336,7 @@ CREATE TABLE compras.incidencias_recepcion (
     num_linea_recepcion integer NOT NULL
 );
 
-
---
--- Name: TABLE incidencias_recepcion; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.incidencias_recepcion IS 'Mercadería defectuosa reportada (sin stock).';
-
-
---
--- Name: lineas_compra; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.lineas_compra (
     cod_orden character varying(20) NOT NULL,
@@ -1760,24 +1351,9 @@ CREATE TABLE compras.lineas_compra (
     CONSTRAINT ck_lineas_compra_regla1 CHECK (((cantidad_recibida_conforme >= 0) AND (cantidad_recibida_conforme <= cantidad)))
 );
 
-
---
--- Name: TABLE lineas_compra; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.lineas_compra IS 'Productos de una orden de compra.';
 
-
---
--- Name: COLUMN lineas_compra.cantidad_recibida_conforme; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON COLUMN compras.lineas_compra.cantidad_recibida_conforme IS 'Derivado: suma de cantidades conformes recibidas.';
-
-
---
--- Name: ofertas_proveedor; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.ofertas_proveedor (
     cod_oferta character varying(20) NOT NULL,
@@ -1797,17 +1373,7 @@ CREATE TABLE compras.ofertas_proveedor (
     CONSTRAINT ck_ofertas_proveedor_regla1 CHECK ((fecha_fin >= fecha_inicio))
 );
 
-
---
--- Name: TABLE ofertas_proveedor; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.ofertas_proveedor IS 'Condiciones con que un proveedor vende un producto.';
-
-
---
--- Name: ordenes_compra; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.ordenes_compra (
     cod_orden character varying(20) NOT NULL,
@@ -1829,17 +1395,7 @@ CREATE TABLE compras.ordenes_compra (
     CONSTRAINT ck_ordenes_compra_regla2 CHECK ((((estado)::text <> 'CANCELADA'::text) OR ((fecha_cancelacion IS NOT NULL) AND (motivo_cancelacion IS NOT NULL))))
 );
 
-
---
--- Name: TABLE ordenes_compra; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.ordenes_compra IS 'Pedido formal a un proveedor para un almacén.';
-
-
---
--- Name: proveedores; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.proveedores (
     ruc character(11) NOT NULL,
@@ -1858,17 +1414,7 @@ CREATE TABLE compras.proveedores (
     CONSTRAINT ck_proveedores_ruc CHECK ((ruc ~ '^[0-9]{11}$'::text))
 );
 
-
---
--- Name: TABLE proveedores; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.proveedores IS 'Empresas a las que se compra.';
-
-
---
--- Name: recepciones_compra; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.recepciones_compra (
     cod_recepcion character varying(20) NOT NULL,
@@ -1876,17 +1422,7 @@ CREATE TABLE compras.recepciones_compra (
     cod_orden character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE recepciones_compra; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.recepciones_compra IS 'Llegada total o parcial de mercadería.';
-
-
---
--- Name: solicitudes_reposicion; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.solicitudes_reposicion (
     cod_solicitud character varying(20) NOT NULL,
@@ -1906,31 +1442,11 @@ CREATE TABLE compras.solicitudes_reposicion (
     CONSTRAINT ck_solicitudes_reposicion_regla2 CHECK (((cantidad_recibida >= 0) AND (cantidad_recibida <= cantidad_solicitada)))
 );
 
-
---
--- Name: TABLE solicitudes_reposicion; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.solicitudes_reposicion IS 'Necesidad de reabastecer una existencia.';
-
-
---
--- Name: COLUMN solicitudes_reposicion.cantidad_comprometida; Type: COMMENT; Schema: compras; Owner: -
---
 
 COMMENT ON COLUMN compras.solicitudes_reposicion.cantidad_comprometida IS 'Derivado: suma de asignaciones.';
 
-
---
--- Name: COLUMN solicitudes_reposicion.cantidad_recibida; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON COLUMN compras.solicitudes_reposicion.cantidad_recibida IS 'Derivado.';
-
-
---
--- Name: umbrales_aprobacion; Type: TABLE; Schema: compras; Owner: -
---
 
 CREATE TABLE compras.umbrales_aprobacion (
     cod_umbral character varying(20) NOT NULL,
@@ -1939,17 +1455,7 @@ CREATE TABLE compras.umbrales_aprobacion (
     CONSTRAINT ck_umbrales_aprobacion_importe CHECK ((importe > (0)::numeric))
 );
 
-
---
--- Name: TABLE umbrales_aprobacion; Type: COMMENT; Schema: compras; Owner: -
---
-
 COMMENT ON TABLE compras.umbrales_aprobacion IS 'Importe a partir del cual una orden requiere aprobación.';
-
-
---
--- Name: asignaciones_ticket; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.asignaciones_ticket (
     cod_ticket character varying(20) NOT NULL,
@@ -1958,34 +1464,14 @@ CREATE TABLE crm.asignaciones_ticket (
     cod_usuario character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE asignaciones_ticket; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.asignaciones_ticket IS 'Historial de responsables del ticket.';
-
-
---
--- Name: campania_producto; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.campania_producto (
     cod_campania character varying(20) NOT NULL,
     cod_producto character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE campania_producto; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.campania_producto IS 'Relación N:M DESTACA.';
-
-
---
--- Name: campanias; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.campanias (
     cod_campania character varying(20) NOT NULL,
@@ -2005,17 +1491,7 @@ CREATE TABLE crm.campanias (
     CONSTRAINT ck_campanias_regla2 CHECK ((((estado)::text <> 'CANCELADA'::text) OR (motivo_cancelacion IS NOT NULL)))
 );
 
-
---
--- Name: TABLE campanias; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.campanias IS 'Acciones de marketing.';
-
-
---
--- Name: canales_comunicacion; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.canales_comunicacion (
     cod_canal character varying(20) NOT NULL,
@@ -2024,17 +1500,7 @@ CREATE TABLE crm.canales_comunicacion (
     CONSTRAINT ck_canales_comunicacion_estado CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE canales_comunicacion; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.canales_comunicacion IS 'Catálogo de canales (Correo, SMS, WhatsApp, Llamada).';
-
-
---
--- Name: clientes; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.clientes (
     cod_cliente character varying(20) NOT NULL,
@@ -2054,17 +1520,7 @@ CREATE TABLE crm.clientes (
     CONSTRAINT ck_clientes_tipo_documento CHECK (((tipo_documento)::text = ANY ((ARRAY['DNI'::character varying, 'RUC'::character varying, 'CE'::character varying, 'PASAPORTE'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE clientes; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.clientes IS 'Personas o empresas que compran.';
-
-
---
--- Name: direcciones_cliente; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.direcciones_cliente (
     cod_cliente character varying(20) NOT NULL,
@@ -2079,17 +1535,7 @@ CREATE TABLE crm.direcciones_cliente (
     CONSTRAINT ck_direcciones_cliente_estado CHECK (((estado)::text = ANY ((ARRAY['ACTIVA'::character varying, 'INACTIVA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE direcciones_cliente; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.direcciones_cliente IS 'Direcciones registradas por el cliente.';
-
-
---
--- Name: envios_campania; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.envios_campania (
     cod_campania character varying(20) NOT NULL,
@@ -2100,17 +1546,7 @@ CREATE TABLE crm.envios_campania (
     CONSTRAINT ck_envios_campania_estado_envio CHECK (((estado_envio)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'ENVIADO'::character varying, 'FALLIDO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE envios_campania; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.envios_campania IS 'Envío de una campaña a un cliente.';
-
-
---
--- Name: preferencias_contacto; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.preferencias_contacto (
     cod_cliente character varying(20) NOT NULL,
@@ -2120,17 +1556,7 @@ CREATE TABLE crm.preferencias_contacto (
     fecha_hora timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
-
---
--- Name: TABLE preferencias_contacto; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.preferencias_contacto IS 'Relación N:M AUTORIZA: consentimiento por canal.';
-
-
---
--- Name: resoluciones_ticket; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.resoluciones_ticket (
     cod_ticket character varying(20) NOT NULL,
@@ -2141,17 +1567,7 @@ CREATE TABLE crm.resoluciones_ticket (
     cod_usuario character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE resoluciones_ticket; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.resoluciones_ticket IS 'Soluciones registradas para el ticket.';
-
-
---
--- Name: seguimientos_ticket; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.seguimientos_ticket (
     cod_ticket character varying(20) NOT NULL,
@@ -2164,17 +1580,7 @@ CREATE TABLE crm.seguimientos_ticket (
     CONSTRAINT ck_seguimientos_ticket_regla1 CHECK (((estado_nuevo)::text = ANY ((ARRAY['ABIERTO'::character varying, 'EN_ATENCION'::character varying, 'EN_ESPERA'::character varying, 'RESUELTO'::character varying, 'CERRADO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE seguimientos_ticket; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.seguimientos_ticket IS 'Avances anotados en el ticket.';
-
-
---
--- Name: tickets; Type: TABLE; Schema: crm; Owner: -
---
 
 CREATE TABLE crm.tickets (
     cod_ticket character varying(20) NOT NULL,
@@ -2193,34 +1599,14 @@ CREATE TABLE crm.tickets (
     CONSTRAINT ck_tickets_prioridad CHECK (((prioridad)::text = ANY ((ARRAY['BAJA'::character varying, 'MEDIA'::character varying, 'ALTA'::character varying, 'CRITICA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE tickets; Type: COMMENT; Schema: crm; Owner: -
---
-
 COMMENT ON TABLE crm.tickets IS 'Casos de atención al cliente.';
-
-
---
--- Name: abonos_reembolso; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.abonos_reembolso (
     cod_operacion character varying(20) NOT NULL,
     cod_reembolso character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE abonos_reembolso; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.abonos_reembolso IS 'Subentidad: devolución de dinero ejecutada.';
-
-
---
--- Name: comprobantes; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.comprobantes (
     cod_comprobante character varying(20) NOT NULL,
@@ -2242,17 +1628,7 @@ CREATE TABLE finanzas.comprobantes (
     CONSTRAINT ck_comprobantes_total CHECK ((total >= (0)::numeric))
 );
 
-
---
--- Name: TABLE comprobantes; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.comprobantes IS 'Boletas, facturas y notas de crédito de venta.';
-
-
---
--- Name: conciliaciones; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.conciliaciones (
     cod_conciliacion character varying(20) NOT NULL,
@@ -2267,17 +1643,7 @@ CREATE TABLE finanzas.conciliaciones (
     CONSTRAINT ck_conciliaciones_regla1 CHECK ((((estado)::text <> 'REVERTIDA'::text) OR (motivo_reversion IS NOT NULL)))
 );
 
-
---
--- Name: TABLE conciliaciones; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.conciliaciones IS 'Entidad asociativa CONCILIA con historial.';
-
-
---
--- Name: cuentas_bancarias; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.cuentas_bancarias (
     cod_cuenta_bancaria character varying(20) NOT NULL,
@@ -2289,17 +1655,7 @@ CREATE TABLE finanzas.cuentas_bancarias (
     CONSTRAINT ck_cuentas_bancarias_estado CHECK (((estado)::text = ANY ((ARRAY['ACTIVA'::character varying, 'INACTIVA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE cuentas_bancarias; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.cuentas_bancarias IS 'Cuentas bancarias de la empresa.';
-
-
---
--- Name: cuentas_por_pagar; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.cuentas_por_pagar (
     cod_cuenta_pagar character varying(20) NOT NULL,
@@ -2313,24 +1669,9 @@ CREATE TABLE finanzas.cuentas_por_pagar (
     CONSTRAINT ck_cuentas_por_pagar_regla1 CHECK (((saldo_pendiente >= (0)::numeric) AND (saldo_pendiente <= importe)))
 );
 
-
---
--- Name: TABLE cuentas_por_pagar; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.cuentas_por_pagar IS 'Deudas con proveedores.';
 
-
---
--- Name: COLUMN cuentas_por_pagar.saldo_pendiente; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON COLUMN finanzas.cuentas_por_pagar.saldo_pendiente IS 'Derivado: importe menos pagos.';
-
-
---
--- Name: detalle_comprobante; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.detalle_comprobante (
     cod_comprobante character varying(20) NOT NULL,
@@ -2343,17 +1684,7 @@ CREATE TABLE finanzas.detalle_comprobante (
     CONSTRAINT ck_detalle_comprobante_precio CHECK ((precio >= (0)::numeric))
 );
 
-
---
--- Name: TABLE detalle_comprobante; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.detalle_comprobante IS 'Productos facturados en el comprobante.';
-
-
---
--- Name: detalle_factura; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.detalle_factura (
     cod_factura_proveedor character varying(20) NOT NULL,
@@ -2366,17 +1697,7 @@ CREATE TABLE finanzas.detalle_factura (
     CONSTRAINT ck_detalle_factura_precio CHECK ((precio >= (0)::numeric))
 );
 
-
---
--- Name: TABLE detalle_factura; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.detalle_factura IS 'Líneas facturadas por el proveedor.';
-
-
---
--- Name: diferencias_conciliacion; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.diferencias_conciliacion (
     cod_diferencia character varying(20) NOT NULL,
@@ -2393,17 +1714,7 @@ CREATE TABLE finanzas.diferencias_conciliacion (
     CONSTRAINT ck_diferencias_conciliacion_tipo CHECK (((tipo)::text = ANY ((ARRAY['SOLO_BANCO'::character varying, 'SOLO_ERP'::character varying, 'DIFERENCIA_IMPORTE'::character varying, 'DIFERENCIA_CUENTA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE diferencias_conciliacion; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.diferencias_conciliacion IS 'Descuadres detectados al conciliar.';
-
-
---
--- Name: facturas_proveedor; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.facturas_proveedor (
     cod_factura_proveedor character varying(20) NOT NULL,
@@ -2426,17 +1737,7 @@ CREATE TABLE finanzas.facturas_proveedor (
     CONSTRAINT ck_facturas_proveedor_total CHECK ((total >= (0)::numeric))
 );
 
-
---
--- Name: TABLE facturas_proveedor; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.facturas_proveedor IS 'Facturas recibidas de proveedores.';
-
-
---
--- Name: importaciones_bancarias; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.importaciones_bancarias (
     cod_importacion character varying(20) NOT NULL,
@@ -2448,17 +1749,7 @@ CREATE TABLE finanzas.importaciones_bancarias (
     CONSTRAINT ck_importaciones_bancarias_regla1 CHECK ((fecha_hasta >= fecha_desde))
 );
 
-
---
--- Name: TABLE importaciones_bancarias; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.importaciones_bancarias IS 'Cargas de extractos bancarios.';
-
-
---
--- Name: movimientos_bancarios; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.movimientos_bancarios (
     cod_movimiento_bancario character varying(20) NOT NULL,
@@ -2474,17 +1765,7 @@ CREATE TABLE finanzas.movimientos_bancarios (
     CONSTRAINT ck_movimientos_bancarios_sentido CHECK (((sentido)::text = ANY ((ARRAY['INGRESO'::character varying, 'EGRESO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE movimientos_bancarios; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.movimientos_bancarios IS 'Líneas del extracto bancario.';
-
-
---
--- Name: operaciones_financieras; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.operaciones_financieras (
     cod_operacion character varying(20) NOT NULL,
@@ -2500,24 +1781,9 @@ CREATE TABLE finanzas.operaciones_financieras (
     CONSTRAINT ck_operaciones_financieras_tipo_operacion CHECK (((tipo_operacion)::text = ANY ((ARRAY['TRANSACCION_PAGO'::character varying, 'ABONO_REEMBOLSO'::character varying, 'PAGO_PROVEEDOR'::character varying, 'OTRO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE operaciones_financieras; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.operaciones_financieras IS 'Superentidad de todo dinero que entra o sale.';
 
-
---
--- Name: COLUMN operaciones_financieras.tipo_operacion; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON COLUMN finanzas.operaciones_financieras.tipo_operacion IS 'Discriminador de la jerarquía (t,e).';
-
-
---
--- Name: otros_movimientos_financieros; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.otros_movimientos_financieros (
     cod_operacion character varying(20) NOT NULL,
@@ -2526,34 +1792,14 @@ CREATE TABLE finanzas.otros_movimientos_financieros (
     observacion text
 );
 
-
---
--- Name: TABLE otros_movimientos_financieros; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.otros_movimientos_financieros IS 'Subentidad: ingresos y egresos de otros conceptos.';
-
-
---
--- Name: pagos_proveedor; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.pagos_proveedor (
     cod_operacion character varying(20) NOT NULL,
     cod_cuenta_pagar character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE pagos_proveedor; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.pagos_proveedor IS 'Subentidad: pago de una cuenta por pagar.';
-
-
---
--- Name: reembolsos; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.reembolsos (
     cod_reembolso character varying(20) NOT NULL,
@@ -2571,24 +1817,9 @@ CREATE TABLE finanzas.reembolsos (
     CONSTRAINT ck_reembolsos_regla2 CHECK ((((origen)::text = 'DEVOLUCION'::text) = (cod_devolucion IS NOT NULL)))
 );
 
-
---
--- Name: TABLE reembolsos; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.reembolsos IS 'Deuda de dinero con el cliente.';
 
-
---
--- Name: COLUMN reembolsos.importe_reembolsado; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON COLUMN finanzas.reembolsos.importe_reembolsado IS 'Derivado.';
-
-
---
--- Name: transacciones_pago; Type: TABLE; Schema: finanzas; Owner: -
---
 
 CREATE TABLE finanzas.transacciones_pago (
     cod_operacion character varying(20) NOT NULL,
@@ -2599,17 +1830,7 @@ CREATE TABLE finanzas.transacciones_pago (
     CONSTRAINT ck_transacciones_pago_estado CHECK (((estado)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'PAGADO'::character varying, 'RECHAZADO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE transacciones_pago; Type: COMMENT; Schema: finanzas; Owner: -
---
-
 COMMENT ON TABLE finanzas.transacciones_pago IS 'Subentidad: cobro de un pedido.';
-
-
---
--- Name: flujo_historico; Type: TABLE; Schema: ia; Owner: -
---
 
 CREATE TABLE ia.flujo_historico (
     semana date NOT NULL,
@@ -2617,17 +1838,7 @@ CREATE TABLE ia.flujo_historico (
     egresos numeric(12,2) NOT NULL
 );
 
-
---
--- Name: TABLE flujo_historico; Type: COMMENT; Schema: ia; Owner: -
---
-
 COMMENT ON TABLE ia.flujo_historico IS 'Histórico semanal de ingresos y egresos (DEMOSTRACIÓN) para el pronóstico financiero.';
-
-
---
--- Name: resultados; Type: TABLE; Schema: ia; Owner: -
---
 
 CREATE TABLE ia.resultados (
     cod_resultado bigint NOT NULL,
@@ -2644,17 +1855,7 @@ CREATE TABLE ia.resultados (
     CONSTRAINT resultados_revision_check CHECK (((revision)::text = ANY ((ARRAY['PENDIENTE'::character varying, 'ACEPTADA'::character varying, 'DESCARTADA'::character varying, 'INFORMATIVA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE resultados; Type: COMMENT; Schema: ia; Owner: -
---
-
 COMMENT ON TABLE ia.resultados IS 'Registro de cada resultado de IA con modelo, versión, datos de entrada y revisión humana (RNF-063, RNF-064).';
-
-
---
--- Name: resultados_cod_resultado_seq; Type: SEQUENCE; Schema: ia; Owner: -
---
 
 ALTER TABLE ia.resultados ALTER COLUMN cod_resultado ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME ia.resultados_cod_resultado_seq
@@ -2665,11 +1866,6 @@ ALTER TABLE ia.resultados ALTER COLUMN cod_resultado ADD GENERATED ALWAYS AS IDE
     CACHE 1
 );
 
-
---
--- Name: ventas_historicas; Type: TABLE; Schema: ia; Owner: -
---
-
 CREATE TABLE ia.ventas_historicas (
     semana date NOT NULL,
     cod_producto character varying(20) NOT NULL,
@@ -2677,17 +1873,7 @@ CREATE TABLE ia.ventas_historicas (
     CONSTRAINT ventas_historicas_cantidad_check CHECK ((cantidad >= 0))
 );
 
-
---
--- Name: TABLE ventas_historicas; Type: COMMENT; Schema: ia; Owner: -
---
-
 COMMENT ON TABLE ia.ventas_historicas IS 'Histórico semanal de unidades vendidas (DEMOSTRACIÓN) para entrenar los pronósticos base.';
-
-
---
--- Name: almacenes; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.almacenes (
     cod_almacen character varying(20) NOT NULL,
@@ -2705,17 +1891,7 @@ CREATE TABLE inventario.almacenes (
     CONSTRAINT ck_almacenes_regla1 CHECK (((NOT es_punto_retiro) OR (horario_retiro IS NOT NULL)))
 );
 
-
---
--- Name: TABLE almacenes; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.almacenes IS 'Locales donde se guarda stock.';
-
-
---
--- Name: categorias; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.categorias (
     cod_categoria character varying(20) NOT NULL,
@@ -2725,17 +1901,7 @@ CREATE TABLE inventario.categorias (
     CONSTRAINT ck_categorias_estado CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE categorias; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.categorias IS 'Clasificación de productos.';
-
-
---
--- Name: conteos_fisicos; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.conteos_fisicos (
     cod_conteo character varying(20) NOT NULL,
@@ -2751,17 +1917,7 @@ CREATE TABLE inventario.conteos_fisicos (
     CONSTRAINT ck_conteos_fisicos_estado CHECK (((estado)::text = ANY ((ARRAY['REGISTRADO'::character varying, 'CONFIRMADO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE conteos_fisicos; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.conteos_fisicos IS 'Inventarios físicos por producto y almacén.';
-
-
---
--- Name: despachos; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.despachos (
     cod_despacho character varying(20) NOT NULL,
@@ -2771,17 +1927,7 @@ CREATE TABLE inventario.despachos (
     cod_pedido character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE despachos; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.despachos IS 'Salida física de un pedido embalado.';
-
-
---
--- Name: existencias; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.existencias (
     cod_producto character varying(20) NOT NULL,
@@ -2796,17 +1942,7 @@ CREATE TABLE inventario.existencias (
     CONSTRAINT ck_existencias_stock_reserva_temporal CHECK ((stock_reserva_temporal >= 0))
 );
 
-
---
--- Name: TABLE existencias; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.existencias IS 'Stock de un producto en un almacén (entidad débil).';
-
-
---
--- Name: movimientos_inventario; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.movimientos_inventario (
     cod_movimiento character varying(20) NOT NULL,
@@ -2836,17 +1972,7 @@ CREATE TABLE inventario.movimientos_inventario (
     CONSTRAINT ck_movimientos_inventario_tipo CHECK (((tipo)::text = ANY ((ARRAY['ENTRADA'::character varying, 'SALIDA'::character varying, 'MERMA'::character varying, 'SOBRANTE'::character varying, 'AJUSTE'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE movimientos_inventario; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.movimientos_inventario IS 'Kárdex: cada entrada o salida de stock con un solo origen.';
-
-
---
--- Name: productos; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.productos (
     cod_producto character varying(20) NOT NULL,
@@ -2861,17 +1987,7 @@ CREATE TABLE inventario.productos (
     CONSTRAINT ck_productos_precio_venta CHECK ((precio_venta > (0)::numeric))
 );
 
-
---
--- Name: TABLE productos; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.productos IS 'Artículos que se venden y compran.';
-
-
---
--- Name: recepciones_devolucion; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.recepciones_devolucion (
     cod_recepcion_dev character varying(20) NOT NULL,
@@ -2885,17 +2001,7 @@ CREATE TABLE inventario.recepciones_devolucion (
     CONSTRAINT ck_recepciones_devolucion_condicion CHECK (((condicion)::text = ANY ((ARRAY['REINTEGRABLE'::character varying, 'MERMA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE recepciones_devolucion; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.recepciones_devolucion IS 'Recepción física de unidades devueltas.';
-
-
---
--- Name: reservas; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.reservas (
     cod_reserva character varying(20) NOT NULL,
@@ -2914,17 +2020,7 @@ CREATE TABLE inventario.reservas (
     CONSTRAINT ck_reservas_tipo CHECK (((tipo)::text = ANY ((ARRAY['TEMPORAL'::character varying, 'CONFIRMADA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE reservas; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.reservas IS 'Unidades apartadas para una línea de pedido.';
-
-
---
--- Name: seq_movimientos; Type: SEQUENCE; Schema: inventario; Owner: -
---
 
 CREATE SEQUENCE inventario.seq_movimientos
     START WITH 1
@@ -2932,11 +2028,6 @@ CREATE SEQUENCE inventario.seq_movimientos
     NO MINVALUE
     NO MAXVALUE
     CACHE 1;
-
-
---
--- Name: sugerencias_transferencia; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.sugerencias_transferencia (
     cod_sugerencia character varying(20) NOT NULL,
@@ -2951,17 +2042,7 @@ CREATE TABLE inventario.sugerencias_transferencia (
     CONSTRAINT ck_sugerencias_transferencia_regla1 CHECK (((cod_almacen_origen)::text <> (cod_almacen_destino)::text))
 );
 
-
---
--- Name: TABLE sugerencias_transferencia; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.sugerencias_transferencia IS 'Propuestas de la IA para mover stock (opcional).';
-
-
---
--- Name: transferencias; Type: TABLE; Schema: inventario; Owner: -
---
 
 CREATE TABLE inventario.transferencias (
     cod_transferencia character varying(20) NOT NULL,
@@ -2979,17 +2060,7 @@ CREATE TABLE inventario.transferencias (
     CONSTRAINT ck_transferencias_regla1 CHECK (((cod_almacen_origen)::text <> (cod_almacen_destino)::text))
 );
 
-
---
--- Name: TABLE transferencias; Type: COMMENT; Schema: inventario; Owner: -
---
-
 COMMENT ON TABLE inventario.transferencias IS 'Traslados de stock entre almacenes.';
-
-
---
--- Name: auditoria; Type: TABLE; Schema: seguridad; Owner: -
---
 
 CREATE TABLE seguridad.auditoria (
     cod_auditoria bigint NOT NULL,
@@ -3002,17 +2073,7 @@ CREATE TABLE seguridad.auditoria (
     detalle jsonb
 );
 
-
---
--- Name: TABLE auditoria; Type: COMMENT; Schema: seguridad; Owner: -
---
-
 COMMENT ON TABLE seguridad.auditoria IS 'Bitácora de acciones de los usuarios.';
-
-
---
--- Name: auditoria_cod_auditoria_seq; Type: SEQUENCE; Schema: seguridad; Owner: -
---
 
 ALTER TABLE seguridad.auditoria ALTER COLUMN cod_auditoria ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME seguridad.auditoria_cod_auditoria_seq
@@ -3023,11 +2084,6 @@ ALTER TABLE seguridad.auditoria ALTER COLUMN cod_auditoria ADD GENERATED ALWAYS 
     CACHE 1
 );
 
-
---
--- Name: credenciales; Type: TABLE; Schema: seguridad; Owner: -
---
-
 CREATE TABLE seguridad.credenciales (
     cod_usuario character varying(20) NOT NULL,
     hash_clave text NOT NULL,
@@ -3036,17 +2092,7 @@ CREATE TABLE seguridad.credenciales (
     actualizado timestamp with time zone DEFAULT now() NOT NULL
 );
 
-
---
--- Name: TABLE credenciales; Type: COMMENT; Schema: seguridad; Owner: -
---
-
 COMMENT ON TABLE seguridad.credenciales IS 'Hash bcrypt de la contraseña y control de intentos (RNF-042).';
-
-
---
--- Name: permisos; Type: TABLE; Schema: seguridad; Owner: -
---
 
 CREATE TABLE seguridad.permisos (
     cod_permiso character varying(20) NOT NULL,
@@ -3055,34 +2101,14 @@ CREATE TABLE seguridad.permisos (
     descripcion text
 );
 
-
---
--- Name: TABLE permisos; Type: COMMENT; Schema: seguridad; Owner: -
---
-
 COMMENT ON TABLE seguridad.permisos IS 'Acciones autorizables por módulo.';
-
-
---
--- Name: rol_permisos; Type: TABLE; Schema: seguridad; Owner: -
---
 
 CREATE TABLE seguridad.rol_permisos (
     cod_rol character varying(20) NOT NULL,
     cod_permiso character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE rol_permisos; Type: COMMENT; Schema: seguridad; Owner: -
---
-
 COMMENT ON TABLE seguridad.rol_permisos IS 'Permisos de cada rol (N:M).';
-
-
---
--- Name: roles; Type: TABLE; Schema: seguridad; Owner: -
---
 
 CREATE TABLE seguridad.roles (
     cod_rol character varying(20) NOT NULL,
@@ -3092,17 +2118,7 @@ CREATE TABLE seguridad.roles (
     CONSTRAINT ck_roles_estado CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE roles; Type: COMMENT; Schema: seguridad; Owner: -
---
-
 COMMENT ON TABLE seguridad.roles IS 'Roles funcionales del ERP.';
-
-
---
--- Name: usuario_roles; Type: TABLE; Schema: seguridad; Owner: -
---
 
 CREATE TABLE seguridad.usuario_roles (
     cod_usuario character varying(20) NOT NULL,
@@ -3110,17 +2126,7 @@ CREATE TABLE seguridad.usuario_roles (
     fecha_asignacion timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
-
---
--- Name: TABLE usuario_roles; Type: COMMENT; Schema: seguridad; Owner: -
---
-
 COMMENT ON TABLE seguridad.usuario_roles IS 'Roles asignados a cada usuario (N:M).';
-
-
---
--- Name: usuarios; Type: TABLE; Schema: seguridad; Owner: -
---
 
 CREATE TABLE seguridad.usuarios (
     cod_usuario character varying(20) NOT NULL,
@@ -3132,51 +2138,21 @@ CREATE TABLE seguridad.usuarios (
     CONSTRAINT ck_usuarios_estado CHECK (((estado)::text = ANY ((ARRAY['ACTIVO'::character varying, 'INACTIVO'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE usuarios; Type: COMMENT; Schema: seguridad; Owner: -
---
-
 COMMENT ON TABLE seguridad.usuarios IS 'Usuarios internos del ERP.';
-
-
---
--- Name: cupon_categoria; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.cupon_categoria (
     codigo character varying(30) NOT NULL,
     cod_categoria character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE cupon_categoria; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.cupon_categoria IS 'Relación N:M LIMITA.';
-
-
---
--- Name: cupon_producto; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.cupon_producto (
     codigo character varying(30) NOT NULL,
     cod_producto character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE cupon_producto; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.cupon_producto IS 'Relación N:M RESTRINGE.';
-
-
---
--- Name: cupones; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.cupones (
     codigo character varying(30) NOT NULL,
@@ -3199,24 +2175,9 @@ CREATE TABLE ventas.cupones (
     CONSTRAINT ck_cupones_valor_beneficio CHECK ((valor_beneficio >= (0)::numeric))
 );
 
-
---
--- Name: TABLE cupones; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.cupones IS 'Descuentos activados con código.';
 
-
---
--- Name: COLUMN cupones.usos_contabilizados; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON COLUMN ventas.cupones.usos_contabilizados IS 'Derivado: conteo de usos en pedido_cupon.';
-
-
---
--- Name: detalle_devolucion; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.detalle_devolucion (
     cod_devolucion character varying(20) NOT NULL,
@@ -3229,17 +2190,7 @@ CREATE TABLE ventas.detalle_devolucion (
     CONSTRAINT ck_detalle_devolucion_regla1 CHECK (((cantidad_recibida >= 0) AND (cantidad_recibida <= cantidad_solicitada)))
 );
 
-
---
--- Name: TABLE detalle_devolucion; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.detalle_devolucion IS 'Productos y cantidades a devolver.';
-
-
---
--- Name: detalle_pedido; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.detalle_pedido (
     cod_pedido character varying(20) NOT NULL,
@@ -3253,17 +2204,7 @@ CREATE TABLE ventas.detalle_pedido (
     CONSTRAINT ck_detalle_pedido_regla1 CHECK (((cantidad_preparada >= 0) AND (cantidad_preparada <= cantidad_solicitada)))
 );
 
-
---
--- Name: TABLE detalle_pedido; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.detalle_pedido IS 'Líneas de producto de un pedido.';
-
-
---
--- Name: opciones_entrega; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.opciones_entrega (
     cod_opcion character varying(20) NOT NULL,
@@ -3280,17 +2221,7 @@ CREATE TABLE ventas.opciones_entrega (
     CONSTRAINT ck_opciones_entrega_regla1 CHECK ((((modalidad)::text <> 'RETIRO'::text) OR (cod_almacen IS NOT NULL)))
 );
 
-
---
--- Name: TABLE opciones_entrega; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.opciones_entrega IS 'Catálogo de formas de entrega y tarifas.';
-
-
---
--- Name: pedido_cupon; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.pedido_cupon (
     cod_pedido character varying(20) NOT NULL,
@@ -3301,17 +2232,7 @@ CREATE TABLE ventas.pedido_cupon (
     CONSTRAINT ck_pedido_cupon_monto_descuento CHECK ((monto_descuento >= (0)::numeric))
 );
 
-
---
--- Name: TABLE pedido_cupon; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.pedido_cupon IS 'Relación N:M USA.';
-
-
---
--- Name: pedido_promocion; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.pedido_promocion (
     cod_pedido character varying(20) NOT NULL,
@@ -3320,17 +2241,7 @@ CREATE TABLE ventas.pedido_promocion (
     CONSTRAINT ck_pedido_promocion_monto_descuento CHECK ((monto_descuento >= (0)::numeric))
 );
 
-
---
--- Name: TABLE pedido_promocion; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.pedido_promocion IS 'Relación N:M APLICA.';
-
-
---
--- Name: pedidos; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.pedidos (
     cod_pedido character varying(20) NOT NULL,
@@ -3366,58 +2277,23 @@ CREATE TABLE ventas.pedidos (
     CONSTRAINT ck_pedidos_total CHECK ((total >= (0)::numeric))
 );
 
-
---
--- Name: TABLE pedidos; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.pedidos IS 'Venta a un cliente y su ciclo de vida.';
 
-
---
--- Name: COLUMN pedidos.estado_pago; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON COLUMN ventas.pedidos.estado_pago IS 'Derivado de finanzas.transacciones_pago.';
-
-
---
--- Name: promocion_categoria; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.promocion_categoria (
     cod_promocion character varying(20) NOT NULL,
     cod_categoria character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE promocion_categoria; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.promocion_categoria IS 'Relación N:M ABARCA.';
-
-
---
--- Name: promocion_producto; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.promocion_producto (
     cod_promocion character varying(20) NOT NULL,
     cod_producto character varying(20) NOT NULL
 );
 
-
---
--- Name: TABLE promocion_producto; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.promocion_producto IS 'Relación N:M ALCANZA.';
-
-
---
--- Name: promociones; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.promociones (
     cod_promocion character varying(20) NOT NULL,
@@ -3438,17 +2314,7 @@ CREATE TABLE ventas.promociones (
     CONSTRAINT ck_promociones_valor_beneficio CHECK ((valor_beneficio >= (0)::numeric))
 );
 
-
---
--- Name: TABLE promociones; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.promociones IS 'Beneficios comerciales automáticos.';
-
-
---
--- Name: solicitudes_devolucion; Type: TABLE; Schema: ventas; Owner: -
---
 
 CREATE TABLE ventas.solicitudes_devolucion (
     cod_devolucion character varying(20) NOT NULL,
@@ -3460,2795 +2326,953 @@ CREATE TABLE ventas.solicitudes_devolucion (
     CONSTRAINT ck_solicitudes_devolucion_estado CHECK (((estado)::text = ANY ((ARRAY['SOLICITADA'::character varying, 'PARCIALMENTE_RECIBIDA'::character varying, 'PROCESADA'::character varying])::text[])))
 );
 
-
---
--- Name: TABLE solicitudes_devolucion; Type: COMMENT; Schema: ventas; Owner: -
---
-
 COMMENT ON TABLE ventas.solicitudes_devolucion IS 'Solicitudes de devolución de un pedido entregado.';
-
-
---
--- Name: asignaciones_reposicion pk_asignaciones_reposicion; Type: CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.asignaciones_reposicion
     ADD CONSTRAINT pk_asignaciones_reposicion PRIMARY KEY (cod_orden, num_linea_compra, cod_solicitud);
 
-
---
--- Name: decisiones_aprobacion pk_decisiones_aprobacion; Type: CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.decisiones_aprobacion
     ADD CONSTRAINT pk_decisiones_aprobacion PRIMARY KEY (cod_decision);
-
-
---
--- Name: detalle_recepcion_compra pk_detalle_recepcion_compra; Type: CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.detalle_recepcion_compra
     ADD CONSTRAINT pk_detalle_recepcion_compra PRIMARY KEY (cod_recepcion, num_linea);
 
-
---
--- Name: incidencias_recepcion pk_incidencias_recepcion; Type: CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.incidencias_recepcion
     ADD CONSTRAINT pk_incidencias_recepcion PRIMARY KEY (cod_incidencia);
-
-
---
--- Name: lineas_compra pk_lineas_compra; Type: CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.lineas_compra
     ADD CONSTRAINT pk_lineas_compra PRIMARY KEY (cod_orden, num_linea);
 
-
---
--- Name: ofertas_proveedor pk_ofertas_proveedor; Type: CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.ofertas_proveedor
     ADD CONSTRAINT pk_ofertas_proveedor PRIMARY KEY (cod_oferta);
-
-
---
--- Name: ordenes_compra pk_ordenes_compra; Type: CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.ordenes_compra
     ADD CONSTRAINT pk_ordenes_compra PRIMARY KEY (cod_orden);
 
-
---
--- Name: proveedores pk_proveedores; Type: CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.proveedores
     ADD CONSTRAINT pk_proveedores PRIMARY KEY (ruc);
-
-
---
--- Name: recepciones_compra pk_recepciones_compra; Type: CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.recepciones_compra
     ADD CONSTRAINT pk_recepciones_compra PRIMARY KEY (cod_recepcion);
 
-
---
--- Name: solicitudes_reposicion pk_solicitudes_reposicion; Type: CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.solicitudes_reposicion
     ADD CONSTRAINT pk_solicitudes_reposicion PRIMARY KEY (cod_solicitud);
-
-
---
--- Name: umbrales_aprobacion pk_umbrales_aprobacion; Type: CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.umbrales_aprobacion
     ADD CONSTRAINT pk_umbrales_aprobacion PRIMARY KEY (cod_umbral);
 
-
---
--- Name: incidencias_recepcion uq_incidencias_recepcion_cod_recepcion_num_linea_recepcion; Type: CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.incidencias_recepcion
     ADD CONSTRAINT uq_incidencias_recepcion_cod_recepcion_num_linea_recepcion UNIQUE (cod_recepcion, num_linea_recepcion);
-
-
---
--- Name: ofertas_proveedor uq_ofertas_proveedor_cod_oferta_cod_producto; Type: CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.ofertas_proveedor
     ADD CONSTRAINT uq_ofertas_proveedor_cod_oferta_cod_producto UNIQUE (cod_oferta, cod_producto);
 
-
---
--- Name: ordenes_compra uq_ordenes_compra_cod_orden_ruc; Type: CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.ordenes_compra
     ADD CONSTRAINT uq_ordenes_compra_cod_orden_ruc UNIQUE (cod_orden, ruc);
-
-
---
--- Name: recepciones_compra uq_recepciones_compra_cod_recepcion_cod_orden; Type: CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.recepciones_compra
     ADD CONSTRAINT uq_recepciones_compra_cod_recepcion_cod_orden UNIQUE (cod_recepcion, cod_orden);
 
-
---
--- Name: asignaciones_ticket pk_asignaciones_ticket; Type: CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.asignaciones_ticket
     ADD CONSTRAINT pk_asignaciones_ticket PRIMARY KEY (cod_ticket, num_asignacion);
-
-
---
--- Name: campania_producto pk_campania_producto; Type: CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.campania_producto
     ADD CONSTRAINT pk_campania_producto PRIMARY KEY (cod_campania, cod_producto);
 
-
---
--- Name: campanias pk_campanias; Type: CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.campanias
     ADD CONSTRAINT pk_campanias PRIMARY KEY (cod_campania);
-
-
---
--- Name: canales_comunicacion pk_canales_comunicacion; Type: CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.canales_comunicacion
     ADD CONSTRAINT pk_canales_comunicacion PRIMARY KEY (cod_canal);
 
-
---
--- Name: clientes pk_clientes; Type: CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.clientes
     ADD CONSTRAINT pk_clientes PRIMARY KEY (cod_cliente);
-
-
---
--- Name: direcciones_cliente pk_direcciones_cliente; Type: CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.direcciones_cliente
     ADD CONSTRAINT pk_direcciones_cliente PRIMARY KEY (cod_cliente, num_direccion);
 
-
---
--- Name: envios_campania pk_envios_campania; Type: CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.envios_campania
     ADD CONSTRAINT pk_envios_campania PRIMARY KEY (cod_campania, cod_cliente);
-
-
---
--- Name: preferencias_contacto pk_preferencias_contacto; Type: CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.preferencias_contacto
     ADD CONSTRAINT pk_preferencias_contacto PRIMARY KEY (cod_cliente, cod_canal);
 
-
---
--- Name: resoluciones_ticket pk_resoluciones_ticket; Type: CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.resoluciones_ticket
     ADD CONSTRAINT pk_resoluciones_ticket PRIMARY KEY (cod_ticket, num_resolucion);
-
-
---
--- Name: seguimientos_ticket pk_seguimientos_ticket; Type: CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.seguimientos_ticket
     ADD CONSTRAINT pk_seguimientos_ticket PRIMARY KEY (cod_ticket, num_seguimiento);
 
-
---
--- Name: tickets pk_tickets; Type: CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.tickets
     ADD CONSTRAINT pk_tickets PRIMARY KEY (cod_ticket);
-
-
---
--- Name: canales_comunicacion uq_canales_comunicacion_nombre; Type: CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.canales_comunicacion
     ADD CONSTRAINT uq_canales_comunicacion_nombre UNIQUE (nombre);
 
-
---
--- Name: clientes uq_clientes_correo; Type: CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.clientes
     ADD CONSTRAINT uq_clientes_correo UNIQUE (correo);
-
-
---
--- Name: clientes uq_clientes_tipo_documento_numero_documento; Type: CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.clientes
     ADD CONSTRAINT uq_clientes_tipo_documento_numero_documento UNIQUE (tipo_documento, numero_documento);
 
-
---
--- Name: abonos_reembolso pk_abonos_reembolso; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.abonos_reembolso
     ADD CONSTRAINT pk_abonos_reembolso PRIMARY KEY (cod_operacion);
-
-
---
--- Name: comprobantes pk_comprobantes; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.comprobantes
     ADD CONSTRAINT pk_comprobantes PRIMARY KEY (cod_comprobante);
 
-
---
--- Name: conciliaciones pk_conciliaciones; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.conciliaciones
     ADD CONSTRAINT pk_conciliaciones PRIMARY KEY (cod_conciliacion);
-
-
---
--- Name: cuentas_bancarias pk_cuentas_bancarias; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.cuentas_bancarias
     ADD CONSTRAINT pk_cuentas_bancarias PRIMARY KEY (cod_cuenta_bancaria);
 
-
---
--- Name: cuentas_por_pagar pk_cuentas_por_pagar; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.cuentas_por_pagar
     ADD CONSTRAINT pk_cuentas_por_pagar PRIMARY KEY (cod_cuenta_pagar);
-
-
---
--- Name: detalle_comprobante pk_detalle_comprobante; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.detalle_comprobante
     ADD CONSTRAINT pk_detalle_comprobante PRIMARY KEY (cod_comprobante, num_linea);
 
-
---
--- Name: detalle_factura pk_detalle_factura; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.detalle_factura
     ADD CONSTRAINT pk_detalle_factura PRIMARY KEY (cod_factura_proveedor, num_linea);
-
-
---
--- Name: diferencias_conciliacion pk_diferencias_conciliacion; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.diferencias_conciliacion
     ADD CONSTRAINT pk_diferencias_conciliacion PRIMARY KEY (cod_diferencia);
 
-
---
--- Name: facturas_proveedor pk_facturas_proveedor; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.facturas_proveedor
     ADD CONSTRAINT pk_facturas_proveedor PRIMARY KEY (cod_factura_proveedor);
-
-
---
--- Name: importaciones_bancarias pk_importaciones_bancarias; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.importaciones_bancarias
     ADD CONSTRAINT pk_importaciones_bancarias PRIMARY KEY (cod_importacion);
 
-
---
--- Name: movimientos_bancarios pk_movimientos_bancarios; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.movimientos_bancarios
     ADD CONSTRAINT pk_movimientos_bancarios PRIMARY KEY (cod_movimiento_bancario);
-
-
---
--- Name: operaciones_financieras pk_operaciones_financieras; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.operaciones_financieras
     ADD CONSTRAINT pk_operaciones_financieras PRIMARY KEY (cod_operacion);
 
-
---
--- Name: otros_movimientos_financieros pk_otros_movimientos_financieros; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.otros_movimientos_financieros
     ADD CONSTRAINT pk_otros_movimientos_financieros PRIMARY KEY (cod_operacion);
-
-
---
--- Name: pagos_proveedor pk_pagos_proveedor; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.pagos_proveedor
     ADD CONSTRAINT pk_pagos_proveedor PRIMARY KEY (cod_operacion);
 
-
---
--- Name: reembolsos pk_reembolsos; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.reembolsos
     ADD CONSTRAINT pk_reembolsos PRIMARY KEY (cod_reembolso);
-
-
---
--- Name: transacciones_pago pk_transacciones_pago; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.transacciones_pago
     ADD CONSTRAINT pk_transacciones_pago PRIMARY KEY (cod_operacion);
 
-
---
--- Name: comprobantes uq_comprobantes_cod_comprobante_cod_pedido; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.comprobantes
     ADD CONSTRAINT uq_comprobantes_cod_comprobante_cod_pedido UNIQUE (cod_comprobante, cod_pedido);
-
-
---
--- Name: comprobantes uq_comprobantes_tipo_serie_numero; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.comprobantes
     ADD CONSTRAINT uq_comprobantes_tipo_serie_numero UNIQUE (tipo, serie, numero);
 
-
---
--- Name: cuentas_bancarias uq_cuentas_bancarias_banco_numero; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.cuentas_bancarias
     ADD CONSTRAINT uq_cuentas_bancarias_banco_numero UNIQUE (banco, numero);
-
-
---
--- Name: cuentas_por_pagar uq_cuentas_por_pagar_cod_factura_proveedor; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.cuentas_por_pagar
     ADD CONSTRAINT uq_cuentas_por_pagar_cod_factura_proveedor UNIQUE (cod_factura_proveedor);
 
-
---
--- Name: facturas_proveedor uq_facturas_proveedor_cod_factura_proveedor_cod_orden; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.facturas_proveedor
     ADD CONSTRAINT uq_facturas_proveedor_cod_factura_proveedor_cod_orden UNIQUE (cod_factura_proveedor, cod_orden);
-
-
---
--- Name: facturas_proveedor uq_facturas_proveedor_ruc_numero; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.facturas_proveedor
     ADD CONSTRAINT uq_facturas_proveedor_ruc_numero UNIQUE (ruc, numero);
 
-
---
--- Name: reembolsos uq_reembolsos_cod_devolucion; Type: CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.reembolsos
     ADD CONSTRAINT uq_reembolsos_cod_devolucion UNIQUE (cod_devolucion);
-
-
---
--- Name: flujo_historico flujo_historico_pkey; Type: CONSTRAINT; Schema: ia; Owner: -
---
 
 ALTER TABLE ONLY ia.flujo_historico
     ADD CONSTRAINT flujo_historico_pkey PRIMARY KEY (semana);
 
-
---
--- Name: resultados resultados_pkey; Type: CONSTRAINT; Schema: ia; Owner: -
---
-
 ALTER TABLE ONLY ia.resultados
     ADD CONSTRAINT resultados_pkey PRIMARY KEY (cod_resultado);
-
-
---
--- Name: ventas_historicas ventas_historicas_pkey; Type: CONSTRAINT; Schema: ia; Owner: -
---
 
 ALTER TABLE ONLY ia.ventas_historicas
     ADD CONSTRAINT ventas_historicas_pkey PRIMARY KEY (semana, cod_producto);
 
-
---
--- Name: almacenes pk_almacenes; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.almacenes
     ADD CONSTRAINT pk_almacenes PRIMARY KEY (cod_almacen);
-
-
---
--- Name: categorias pk_categorias; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.categorias
     ADD CONSTRAINT pk_categorias PRIMARY KEY (cod_categoria);
 
-
---
--- Name: conteos_fisicos pk_conteos_fisicos; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.conteos_fisicos
     ADD CONSTRAINT pk_conteos_fisicos PRIMARY KEY (cod_conteo);
-
-
---
--- Name: despachos pk_despachos; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.despachos
     ADD CONSTRAINT pk_despachos PRIMARY KEY (cod_despacho);
 
-
---
--- Name: existencias pk_existencias; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.existencias
     ADD CONSTRAINT pk_existencias PRIMARY KEY (cod_producto, cod_almacen);
-
-
---
--- Name: movimientos_inventario pk_movimientos_inventario; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT pk_movimientos_inventario PRIMARY KEY (cod_movimiento);
 
-
---
--- Name: productos pk_productos; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.productos
     ADD CONSTRAINT pk_productos PRIMARY KEY (cod_producto);
-
-
---
--- Name: recepciones_devolucion pk_recepciones_devolucion; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.recepciones_devolucion
     ADD CONSTRAINT pk_recepciones_devolucion PRIMARY KEY (cod_recepcion_dev);
 
-
---
--- Name: reservas pk_reservas; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.reservas
     ADD CONSTRAINT pk_reservas PRIMARY KEY (cod_reserva);
-
-
---
--- Name: sugerencias_transferencia pk_sugerencias_transferencia; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.sugerencias_transferencia
     ADD CONSTRAINT pk_sugerencias_transferencia PRIMARY KEY (cod_sugerencia);
 
-
---
--- Name: transferencias pk_transferencias; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.transferencias
     ADD CONSTRAINT pk_transferencias PRIMARY KEY (cod_transferencia);
-
-
---
--- Name: almacenes uq_almacenes_nombre; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.almacenes
     ADD CONSTRAINT uq_almacenes_nombre UNIQUE (nombre);
 
-
---
--- Name: categorias uq_categorias_nombre; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.categorias
     ADD CONSTRAINT uq_categorias_nombre UNIQUE (nombre);
-
-
---
--- Name: conteos_fisicos uq_conteos_fisicos_cod_conteo_cod_producto_cod_almacen; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.conteos_fisicos
     ADD CONSTRAINT uq_conteos_fisicos_cod_conteo_cod_producto_cod_almacen UNIQUE (cod_conteo, cod_producto, cod_almacen);
 
-
---
--- Name: despachos uq_despachos_cod_pedido; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.despachos
     ADD CONSTRAINT uq_despachos_cod_pedido UNIQUE (cod_pedido);
-
-
---
--- Name: movimientos_inventario uq_movimientos_inventario_cod_conteo; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT uq_movimientos_inventario_cod_conteo UNIQUE (cod_conteo);
 
-
---
--- Name: movimientos_inventario uq_movimientos_inventario_cod_recepcion_compra_num_linea_recepc; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT uq_movimientos_inventario_cod_recepcion_compra_num_linea_recepc UNIQUE (cod_recepcion_compra, num_linea_recepcion);
-
-
---
--- Name: movimientos_inventario uq_movimientos_inventario_cod_recepcion_dev; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT uq_movimientos_inventario_cod_recepcion_dev UNIQUE (cod_recepcion_dev);
 
-
---
--- Name: productos uq_productos_sku; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.productos
     ADD CONSTRAINT uq_productos_sku UNIQUE (sku);
-
-
---
--- Name: sugerencias_transferencia uq_sugerencias_transferencia_cod_sugerencia_cod_producto_cod_al; Type: CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.sugerencias_transferencia
     ADD CONSTRAINT uq_sugerencias_transferencia_cod_sugerencia_cod_producto_cod_al UNIQUE (cod_sugerencia, cod_producto, cod_almacen_origen, cod_almacen_destino);
 
-
---
--- Name: transferencias uq_transferencias_cod_sugerencia; Type: CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.transferencias
     ADD CONSTRAINT uq_transferencias_cod_sugerencia UNIQUE (cod_sugerencia);
-
-
---
--- Name: credenciales credenciales_pkey; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
 
 ALTER TABLE ONLY seguridad.credenciales
     ADD CONSTRAINT credenciales_pkey PRIMARY KEY (cod_usuario);
 
-
---
--- Name: auditoria pk_auditoria; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
-
 ALTER TABLE ONLY seguridad.auditoria
     ADD CONSTRAINT pk_auditoria PRIMARY KEY (cod_auditoria);
-
-
---
--- Name: permisos pk_permisos; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
 
 ALTER TABLE ONLY seguridad.permisos
     ADD CONSTRAINT pk_permisos PRIMARY KEY (cod_permiso);
 
-
---
--- Name: rol_permisos pk_rol_permisos; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
-
 ALTER TABLE ONLY seguridad.rol_permisos
     ADD CONSTRAINT pk_rol_permisos PRIMARY KEY (cod_rol, cod_permiso);
-
-
---
--- Name: roles pk_roles; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
 
 ALTER TABLE ONLY seguridad.roles
     ADD CONSTRAINT pk_roles PRIMARY KEY (cod_rol);
 
-
---
--- Name: usuario_roles pk_usuario_roles; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
-
 ALTER TABLE ONLY seguridad.usuario_roles
     ADD CONSTRAINT pk_usuario_roles PRIMARY KEY (cod_usuario, cod_rol);
-
-
---
--- Name: usuarios pk_usuarios; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
 
 ALTER TABLE ONLY seguridad.usuarios
     ADD CONSTRAINT pk_usuarios PRIMARY KEY (cod_usuario);
 
-
---
--- Name: permisos uq_permisos_modulo_accion; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
-
 ALTER TABLE ONLY seguridad.permisos
     ADD CONSTRAINT uq_permisos_modulo_accion UNIQUE (modulo, accion);
-
-
---
--- Name: roles uq_roles_nombre; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
 
 ALTER TABLE ONLY seguridad.roles
     ADD CONSTRAINT uq_roles_nombre UNIQUE (nombre);
 
-
---
--- Name: usuarios uq_usuarios_correo; Type: CONSTRAINT; Schema: seguridad; Owner: -
---
-
 ALTER TABLE ONLY seguridad.usuarios
     ADD CONSTRAINT uq_usuarios_correo UNIQUE (correo);
-
-
---
--- Name: cupon_categoria pk_cupon_categoria; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.cupon_categoria
     ADD CONSTRAINT pk_cupon_categoria PRIMARY KEY (codigo, cod_categoria);
 
-
---
--- Name: cupon_producto pk_cupon_producto; Type: CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.cupon_producto
     ADD CONSTRAINT pk_cupon_producto PRIMARY KEY (codigo, cod_producto);
-
-
---
--- Name: cupones pk_cupones; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.cupones
     ADD CONSTRAINT pk_cupones PRIMARY KEY (codigo);
 
-
---
--- Name: detalle_devolucion pk_detalle_devolucion; Type: CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.detalle_devolucion
     ADD CONSTRAINT pk_detalle_devolucion PRIMARY KEY (cod_devolucion, num_linea);
-
-
---
--- Name: detalle_pedido pk_detalle_pedido; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.detalle_pedido
     ADD CONSTRAINT pk_detalle_pedido PRIMARY KEY (cod_pedido, num_linea);
 
-
---
--- Name: opciones_entrega pk_opciones_entrega; Type: CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.opciones_entrega
     ADD CONSTRAINT pk_opciones_entrega PRIMARY KEY (cod_opcion);
-
-
---
--- Name: pedido_cupon pk_pedido_cupon; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.pedido_cupon
     ADD CONSTRAINT pk_pedido_cupon PRIMARY KEY (cod_pedido, codigo);
 
-
---
--- Name: pedido_promocion pk_pedido_promocion; Type: CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.pedido_promocion
     ADD CONSTRAINT pk_pedido_promocion PRIMARY KEY (cod_pedido, cod_promocion);
-
-
---
--- Name: pedidos pk_pedidos; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.pedidos
     ADD CONSTRAINT pk_pedidos PRIMARY KEY (cod_pedido);
 
-
---
--- Name: promocion_categoria pk_promocion_categoria; Type: CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.promocion_categoria
     ADD CONSTRAINT pk_promocion_categoria PRIMARY KEY (cod_promocion, cod_categoria);
-
-
---
--- Name: promocion_producto pk_promocion_producto; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.promocion_producto
     ADD CONSTRAINT pk_promocion_producto PRIMARY KEY (cod_promocion, cod_producto);
 
-
---
--- Name: promociones pk_promociones; Type: CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.promociones
     ADD CONSTRAINT pk_promociones PRIMARY KEY (cod_promocion);
-
-
---
--- Name: solicitudes_devolucion pk_solicitudes_devolucion; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.solicitudes_devolucion
     ADD CONSTRAINT pk_solicitudes_devolucion PRIMARY KEY (cod_devolucion);
 
-
---
--- Name: detalle_pedido uq_detalle_pedido_cod_pedido_num_linea_cod_producto; Type: CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.detalle_pedido
     ADD CONSTRAINT uq_detalle_pedido_cod_pedido_num_linea_cod_producto UNIQUE (cod_pedido, num_linea, cod_producto);
-
-
---
--- Name: pedidos uq_pedidos_canal_origen_id_externo; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.pedidos
     ADD CONSTRAINT uq_pedidos_canal_origen_id_externo UNIQUE (canal_origen, id_externo);
 
-
---
--- Name: pedidos uq_pedidos_cod_pedido_cod_cliente; Type: CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.pedidos
     ADD CONSTRAINT uq_pedidos_cod_pedido_cod_cliente UNIQUE (cod_pedido, cod_cliente);
-
-
---
--- Name: solicitudes_devolucion uq_solicitudes_devolucion_cod_devolucion_cod_pedido; Type: CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.solicitudes_devolucion
     ADD CONSTRAINT uq_solicitudes_devolucion_cod_devolucion_cod_pedido UNIQUE (cod_devolucion, cod_pedido);
 
-
---
--- Name: ix_asignaciones_reposicion_cod_solicitud; Type: INDEX; Schema: compras; Owner: -
---
-
 CREATE INDEX ix_asignaciones_reposicion_cod_solicitud ON compras.asignaciones_reposicion USING btree (cod_solicitud);
-
-
---
--- Name: ix_decisiones_aprobacion_cod_orden; Type: INDEX; Schema: compras; Owner: -
---
 
 CREATE INDEX ix_decisiones_aprobacion_cod_orden ON compras.decisiones_aprobacion USING btree (cod_orden);
 
-
---
--- Name: ix_decisiones_aprobacion_cod_usuario; Type: INDEX; Schema: compras; Owner: -
---
-
 CREATE INDEX ix_decisiones_aprobacion_cod_usuario ON compras.decisiones_aprobacion USING btree (cod_usuario);
-
-
---
--- Name: ix_detalle_recepcion_compra_cod_orden_num_linea_compra; Type: INDEX; Schema: compras; Owner: -
---
 
 CREATE INDEX ix_detalle_recepcion_compra_cod_orden_num_linea_compra ON compras.detalle_recepcion_compra USING btree (cod_orden, num_linea_compra);
 
-
---
--- Name: ix_detalle_recepcion_compra_cod_recepcion_cod_orden; Type: INDEX; Schema: compras; Owner: -
---
-
 CREATE INDEX ix_detalle_recepcion_compra_cod_recepcion_cod_orden ON compras.detalle_recepcion_compra USING btree (cod_recepcion, cod_orden);
-
-
---
--- Name: ix_lineas_compra_cod_oferta_cod_producto; Type: INDEX; Schema: compras; Owner: -
---
 
 CREATE INDEX ix_lineas_compra_cod_oferta_cod_producto ON compras.lineas_compra USING btree (cod_oferta, cod_producto);
 
-
---
--- Name: ix_lineas_compra_cod_producto; Type: INDEX; Schema: compras; Owner: -
---
-
 CREATE INDEX ix_lineas_compra_cod_producto ON compras.lineas_compra USING btree (cod_producto);
-
-
---
--- Name: ix_ofertas_proveedor_cod_producto; Type: INDEX; Schema: compras; Owner: -
---
 
 CREATE INDEX ix_ofertas_proveedor_cod_producto ON compras.ofertas_proveedor USING btree (cod_producto);
 
-
---
--- Name: ix_ofertas_proveedor_ruc; Type: INDEX; Schema: compras; Owner: -
---
-
 CREATE INDEX ix_ofertas_proveedor_ruc ON compras.ofertas_proveedor USING btree (ruc);
-
-
---
--- Name: ix_ordenes_compra_cod_almacen; Type: INDEX; Schema: compras; Owner: -
---
 
 CREATE INDEX ix_ordenes_compra_cod_almacen ON compras.ordenes_compra USING btree (cod_almacen);
 
-
---
--- Name: ix_ordenes_compra_cod_umbral; Type: INDEX; Schema: compras; Owner: -
---
-
 CREATE INDEX ix_ordenes_compra_cod_umbral ON compras.ordenes_compra USING btree (cod_umbral);
-
-
---
--- Name: ix_ordenes_compra_estado_fecha; Type: INDEX; Schema: compras; Owner: -
---
 
 CREATE INDEX ix_ordenes_compra_estado_fecha ON compras.ordenes_compra USING btree (estado, fecha);
 
-
---
--- Name: ix_ordenes_compra_ruc; Type: INDEX; Schema: compras; Owner: -
---
-
 CREATE INDEX ix_ordenes_compra_ruc ON compras.ordenes_compra USING btree (ruc);
-
-
---
--- Name: ix_recepciones_compra_cod_orden; Type: INDEX; Schema: compras; Owner: -
---
 
 CREATE INDEX ix_recepciones_compra_cod_orden ON compras.recepciones_compra USING btree (cod_orden);
 
-
---
--- Name: ix_solicitudes_reposicion_cod_producto_cod_almacen; Type: INDEX; Schema: compras; Owner: -
---
-
 CREATE INDEX ix_solicitudes_reposicion_cod_producto_cod_almacen ON compras.solicitudes_reposicion USING btree (cod_producto, cod_almacen);
-
-
---
--- Name: ix_asignaciones_ticket_cod_usuario; Type: INDEX; Schema: crm; Owner: -
---
 
 CREATE INDEX ix_asignaciones_ticket_cod_usuario ON crm.asignaciones_ticket USING btree (cod_usuario);
 
-
---
--- Name: ix_campania_producto_cod_producto; Type: INDEX; Schema: crm; Owner: -
---
-
 CREATE INDEX ix_campania_producto_cod_producto ON crm.campania_producto USING btree (cod_producto);
-
-
---
--- Name: ix_campanias_cod_canal; Type: INDEX; Schema: crm; Owner: -
---
 
 CREATE INDEX ix_campanias_cod_canal ON crm.campanias USING btree (cod_canal);
 
-
---
--- Name: ix_campanias_cod_promocion; Type: INDEX; Schema: crm; Owner: -
---
-
 CREATE INDEX ix_campanias_cod_promocion ON crm.campanias USING btree (cod_promocion);
-
-
---
--- Name: ix_campanias_codigo_cupon; Type: INDEX; Schema: crm; Owner: -
---
 
 CREATE INDEX ix_campanias_codigo_cupon ON crm.campanias USING btree (codigo_cupon);
 
-
---
--- Name: ix_clientes_cod_canal_preferido; Type: INDEX; Schema: crm; Owner: -
---
-
 CREATE INDEX ix_clientes_cod_canal_preferido ON crm.clientes USING btree (cod_canal_preferido);
-
-
---
--- Name: ix_envios_campania_cod_cliente; Type: INDEX; Schema: crm; Owner: -
---
 
 CREATE INDEX ix_envios_campania_cod_cliente ON crm.envios_campania USING btree (cod_cliente);
 
-
---
--- Name: ix_preferencias_contacto_cod_canal; Type: INDEX; Schema: crm; Owner: -
---
-
 CREATE INDEX ix_preferencias_contacto_cod_canal ON crm.preferencias_contacto USING btree (cod_canal);
-
-
---
--- Name: ix_resoluciones_ticket_cod_usuario; Type: INDEX; Schema: crm; Owner: -
---
 
 CREATE INDEX ix_resoluciones_ticket_cod_usuario ON crm.resoluciones_ticket USING btree (cod_usuario);
 
-
---
--- Name: ix_seguimientos_ticket_cod_usuario; Type: INDEX; Schema: crm; Owner: -
---
-
 CREATE INDEX ix_seguimientos_ticket_cod_usuario ON crm.seguimientos_ticket USING btree (cod_usuario);
-
-
---
--- Name: ix_tickets_canal_origen; Type: INDEX; Schema: crm; Owner: -
---
 
 CREATE INDEX ix_tickets_canal_origen ON crm.tickets USING btree (canal_origen);
 
-
---
--- Name: ix_tickets_cod_cliente; Type: INDEX; Schema: crm; Owner: -
---
-
 CREATE INDEX ix_tickets_cod_cliente ON crm.tickets USING btree (cod_cliente);
-
-
---
--- Name: ix_tickets_cod_pedido_cod_cliente; Type: INDEX; Schema: crm; Owner: -
---
 
 CREATE INDEX ix_tickets_cod_pedido_cod_cliente ON crm.tickets USING btree (cod_pedido, cod_cliente);
 
-
---
--- Name: ix_tickets_estado_prioridad; Type: INDEX; Schema: crm; Owner: -
---
-
 CREATE INDEX ix_tickets_estado_prioridad ON crm.tickets USING btree (estado, prioridad);
-
-
---
--- Name: ux_direccion_principal; Type: INDEX; Schema: crm; Owner: -
---
 
 CREATE UNIQUE INDEX ux_direccion_principal ON crm.direcciones_cliente USING btree (cod_cliente) WHERE es_principal;
 
-
---
--- Name: ix_abonos_reembolso_cod_reembolso; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_abonos_reembolso_cod_reembolso ON finanzas.abonos_reembolso USING btree (cod_reembolso);
-
-
---
--- Name: ix_comprobantes_cod_comprobante_ref_cod_pedido; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_comprobantes_cod_comprobante_ref_cod_pedido ON finanzas.comprobantes USING btree (cod_comprobante_ref, cod_pedido);
 
-
---
--- Name: ix_comprobantes_cod_pedido; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_comprobantes_cod_pedido ON finanzas.comprobantes USING btree (cod_pedido);
-
-
---
--- Name: ix_conciliaciones_cod_movimiento_bancario; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_conciliaciones_cod_movimiento_bancario ON finanzas.conciliaciones USING btree (cod_movimiento_bancario);
 
-
---
--- Name: ix_conciliaciones_cod_operacion; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_conciliaciones_cod_operacion ON finanzas.conciliaciones USING btree (cod_operacion);
-
-
---
--- Name: ix_detalle_comprobante_cod_producto; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_detalle_comprobante_cod_producto ON finanzas.detalle_comprobante USING btree (cod_producto);
 
-
---
--- Name: ix_detalle_factura_cod_factura_proveedor_cod_orden; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_detalle_factura_cod_factura_proveedor_cod_orden ON finanzas.detalle_factura USING btree (cod_factura_proveedor, cod_orden);
-
-
---
--- Name: ix_detalle_factura_cod_orden_num_linea_compra; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_detalle_factura_cod_orden_num_linea_compra ON finanzas.detalle_factura USING btree (cod_orden, num_linea_compra);
 
-
---
--- Name: ix_diferencias_conciliacion_cod_movimiento_bancario; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_diferencias_conciliacion_cod_movimiento_bancario ON finanzas.diferencias_conciliacion USING btree (cod_movimiento_bancario);
-
-
---
--- Name: ix_diferencias_conciliacion_cod_operacion; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_diferencias_conciliacion_cod_operacion ON finanzas.diferencias_conciliacion USING btree (cod_operacion);
 
-
---
--- Name: ix_facturas_proveedor_cod_orden_ruc; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_facturas_proveedor_cod_orden_ruc ON finanzas.facturas_proveedor USING btree (cod_orden, ruc);
-
-
---
--- Name: ix_facturas_proveedor_ruc; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_facturas_proveedor_ruc ON finanzas.facturas_proveedor USING btree (ruc);
 
-
---
--- Name: ix_importaciones_bancarias_cod_cuenta_bancaria; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_importaciones_bancarias_cod_cuenta_bancaria ON finanzas.importaciones_bancarias USING btree (cod_cuenta_bancaria);
-
-
---
--- Name: ix_movimientos_bancarios_cod_importacion; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_movimientos_bancarios_cod_importacion ON finanzas.movimientos_bancarios USING btree (cod_importacion);
 
-
---
--- Name: ix_movimientos_bancarios_estado_conciliacion_fecha; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_movimientos_bancarios_estado_conciliacion_fecha ON finanzas.movimientos_bancarios USING btree (estado_conciliacion, fecha);
-
-
---
--- Name: ix_operaciones_financieras_cod_cuenta_bancaria; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_operaciones_financieras_cod_cuenta_bancaria ON finanzas.operaciones_financieras USING btree (cod_cuenta_bancaria);
 
-
---
--- Name: ix_pagos_proveedor_cod_cuenta_pagar; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_pagos_proveedor_cod_cuenta_pagar ON finanzas.pagos_proveedor USING btree (cod_cuenta_pagar);
-
-
---
--- Name: ix_reembolsos_cod_devolucion_cod_pedido; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_reembolsos_cod_devolucion_cod_pedido ON finanzas.reembolsos USING btree (cod_devolucion, cod_pedido);
 
-
---
--- Name: ix_reembolsos_cod_pedido; Type: INDEX; Schema: finanzas; Owner: -
---
-
 CREATE INDEX ix_reembolsos_cod_pedido ON finanzas.reembolsos USING btree (cod_pedido);
-
-
---
--- Name: ix_transacciones_pago_cod_pedido; Type: INDEX; Schema: finanzas; Owner: -
---
 
 CREATE INDEX ix_transacciones_pago_cod_pedido ON finanzas.transacciones_pago USING btree (cod_pedido);
 
-
---
--- Name: ix_conteos_fisicos_cod_producto_cod_almacen; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE INDEX ix_conteos_fisicos_cod_producto_cod_almacen ON inventario.conteos_fisicos USING btree (cod_producto, cod_almacen);
-
-
---
--- Name: ix_existencias_cod_almacen; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE INDEX ix_existencias_cod_almacen ON inventario.existencias USING btree (cod_almacen);
 
-
---
--- Name: ix_movimientos_inventario_cod_conteo_cod_producto_cod_almacen; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE INDEX ix_movimientos_inventario_cod_conteo_cod_producto_cod_almacen ON inventario.movimientos_inventario USING btree (cod_conteo, cod_producto, cod_almacen);
-
-
---
--- Name: ix_movimientos_inventario_cod_despacho; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE INDEX ix_movimientos_inventario_cod_despacho ON inventario.movimientos_inventario USING btree (cod_despacho);
 
-
---
--- Name: ix_movimientos_inventario_cod_producto_cod_almacen_fecha; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE INDEX ix_movimientos_inventario_cod_producto_cod_almacen_fecha ON inventario.movimientos_inventario USING btree (cod_producto, cod_almacen, fecha);
-
-
---
--- Name: ix_movimientos_inventario_cod_transferencia; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE INDEX ix_movimientos_inventario_cod_transferencia ON inventario.movimientos_inventario USING btree (cod_transferencia);
 
-
---
--- Name: ix_productos_cod_categoria; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE INDEX ix_productos_cod_categoria ON inventario.productos USING btree (cod_categoria);
-
-
---
--- Name: ix_recepciones_devolucion_cod_almacen; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE INDEX ix_recepciones_devolucion_cod_almacen ON inventario.recepciones_devolucion USING btree (cod_almacen);
 
-
---
--- Name: ix_recepciones_devolucion_cod_devolucion_num_linea; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE INDEX ix_recepciones_devolucion_cod_devolucion_num_linea ON inventario.recepciones_devolucion USING btree (cod_devolucion, num_linea);
-
-
---
--- Name: ix_reservas_cod_pedido_num_linea_cod_producto; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE INDEX ix_reservas_cod_pedido_num_linea_cod_producto ON inventario.reservas USING btree (cod_pedido, num_linea, cod_producto);
 
-
---
--- Name: ix_reservas_cod_producto_cod_almacen; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE INDEX ix_reservas_cod_producto_cod_almacen ON inventario.reservas USING btree (cod_producto, cod_almacen);
-
-
---
--- Name: ix_sugerencias_transferencia_cod_producto_cod_almacen_destino; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE INDEX ix_sugerencias_transferencia_cod_producto_cod_almacen_destino ON inventario.sugerencias_transferencia USING btree (cod_producto, cod_almacen_destino);
 
-
---
--- Name: ix_sugerencias_transferencia_cod_producto_cod_almacen_origen; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE INDEX ix_sugerencias_transferencia_cod_producto_cod_almacen_origen ON inventario.sugerencias_transferencia USING btree (cod_producto, cod_almacen_origen);
-
-
---
--- Name: ix_transferencias_cod_producto_cod_almacen_destino; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE INDEX ix_transferencias_cod_producto_cod_almacen_destino ON inventario.transferencias USING btree (cod_producto, cod_almacen_destino);
 
-
---
--- Name: ix_transferencias_cod_producto_cod_almacen_origen; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE INDEX ix_transferencias_cod_producto_cod_almacen_origen ON inventario.transferencias USING btree (cod_producto, cod_almacen_origen);
-
-
---
--- Name: ix_transferencias_cod_sugerencia_cod_producto_cod_almacen_orige; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE INDEX ix_transferencias_cod_sugerencia_cod_producto_cod_almacen_orige ON inventario.transferencias USING btree (cod_sugerencia, cod_producto, cod_almacen_origen, cod_almacen_destino);
 
-
---
--- Name: ux_movimientos_despacho_producto; Type: INDEX; Schema: inventario; Owner: -
---
-
 CREATE UNIQUE INDEX ux_movimientos_despacho_producto ON inventario.movimientos_inventario USING btree (cod_despacho, cod_producto) WHERE (cod_despacho IS NOT NULL);
-
-
---
--- Name: ux_movimientos_transferencia_tipo; Type: INDEX; Schema: inventario; Owner: -
---
 
 CREATE UNIQUE INDEX ux_movimientos_transferencia_tipo ON inventario.movimientos_inventario USING btree (cod_transferencia, tipo) WHERE (cod_transferencia IS NOT NULL);
 
-
---
--- Name: ix_auditoria_cod_usuario; Type: INDEX; Schema: seguridad; Owner: -
---
-
 CREATE INDEX ix_auditoria_cod_usuario ON seguridad.auditoria USING btree (cod_usuario);
-
-
---
--- Name: ix_rol_permisos_cod_permiso; Type: INDEX; Schema: seguridad; Owner: -
---
 
 CREATE INDEX ix_rol_permisos_cod_permiso ON seguridad.rol_permisos USING btree (cod_permiso);
 
-
---
--- Name: ix_usuario_roles_cod_rol; Type: INDEX; Schema: seguridad; Owner: -
---
-
 CREATE INDEX ix_usuario_roles_cod_rol ON seguridad.usuario_roles USING btree (cod_rol);
-
-
---
--- Name: ix_cupon_categoria_cod_categoria; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_cupon_categoria_cod_categoria ON ventas.cupon_categoria USING btree (cod_categoria);
 
-
---
--- Name: ix_cupon_producto_cod_producto; Type: INDEX; Schema: ventas; Owner: -
---
-
 CREATE INDEX ix_cupon_producto_cod_producto ON ventas.cupon_producto USING btree (cod_producto);
-
-
---
--- Name: ix_detalle_devolucion_cod_devolucion_cod_pedido; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_detalle_devolucion_cod_devolucion_cod_pedido ON ventas.detalle_devolucion USING btree (cod_devolucion, cod_pedido);
 
-
---
--- Name: ix_detalle_devolucion_cod_pedido_num_linea_pedido; Type: INDEX; Schema: ventas; Owner: -
---
-
 CREATE INDEX ix_detalle_devolucion_cod_pedido_num_linea_pedido ON ventas.detalle_devolucion USING btree (cod_pedido, num_linea_pedido);
-
-
---
--- Name: ix_detalle_pedido_cod_producto; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_detalle_pedido_cod_producto ON ventas.detalle_pedido USING btree (cod_producto);
 
-
---
--- Name: ix_opciones_entrega_cod_almacen; Type: INDEX; Schema: ventas; Owner: -
---
-
 CREATE INDEX ix_opciones_entrega_cod_almacen ON ventas.opciones_entrega USING btree (cod_almacen);
-
-
---
--- Name: ix_pedido_cupon_codigo; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_pedido_cupon_codigo ON ventas.pedido_cupon USING btree (codigo);
 
-
---
--- Name: ix_pedido_promocion_cod_promocion; Type: INDEX; Schema: ventas; Owner: -
---
-
 CREATE INDEX ix_pedido_promocion_cod_promocion ON ventas.pedido_promocion USING btree (cod_promocion);
-
-
---
--- Name: ix_pedidos_cod_almacen; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_pedidos_cod_almacen ON ventas.pedidos USING btree (cod_almacen);
 
-
---
--- Name: ix_pedidos_cod_campania; Type: INDEX; Schema: ventas; Owner: -
---
-
 CREATE INDEX ix_pedidos_cod_campania ON ventas.pedidos USING btree (cod_campania);
-
-
---
--- Name: ix_pedidos_cod_cliente; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_pedidos_cod_cliente ON ventas.pedidos USING btree (cod_cliente);
 
-
---
--- Name: ix_pedidos_cod_cliente_num_direccion; Type: INDEX; Schema: ventas; Owner: -
---
-
 CREATE INDEX ix_pedidos_cod_cliente_num_direccion ON ventas.pedidos USING btree (cod_cliente, num_direccion);
-
-
---
--- Name: ix_pedidos_cod_opcion; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_pedidos_cod_opcion ON ventas.pedidos USING btree (cod_opcion);
 
-
---
--- Name: ix_pedidos_estado_pedido_fecha_creacion; Type: INDEX; Schema: ventas; Owner: -
---
-
 CREATE INDEX ix_pedidos_estado_pedido_fecha_creacion ON ventas.pedidos USING btree (estado_pedido, fecha_creacion);
-
-
---
--- Name: ix_promocion_categoria_cod_categoria; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_promocion_categoria_cod_categoria ON ventas.promocion_categoria USING btree (cod_categoria);
 
-
---
--- Name: ix_promocion_producto_cod_producto; Type: INDEX; Schema: ventas; Owner: -
---
-
 CREATE INDEX ix_promocion_producto_cod_producto ON ventas.promocion_producto USING btree (cod_producto);
-
-
---
--- Name: ix_solicitudes_devolucion_cod_pedido; Type: INDEX; Schema: ventas; Owner: -
---
 
 CREATE INDEX ix_solicitudes_devolucion_cod_pedido ON ventas.solicitudes_devolucion USING btree (cod_pedido);
 
-
---
--- Name: asignaciones_reposicion tg_asignaciones_reposicion_coherencia; Type: TRIGGER; Schema: compras; Owner: -
---
-
 CREATE TRIGGER tg_asignaciones_reposicion_coherencia BEFORE INSERT OR UPDATE ON compras.asignaciones_reposicion FOR EACH ROW EXECUTE FUNCTION compras.fn_validar_asignacion();
-
-
---
--- Name: asignaciones_reposicion tg_asignaciones_reposicion_propagar; Type: TRIGGER; Schema: compras; Owner: -
---
 
 CREATE TRIGGER tg_asignaciones_reposicion_propagar AFTER INSERT OR DELETE OR UPDATE ON compras.asignaciones_reposicion FOR EACH ROW EXECUTE FUNCTION compras.fn_asignaciones_propagar();
 
-
---
--- Name: decisiones_aprobacion tg_decisiones_aprobacion_aplicar; Type: TRIGGER; Schema: compras; Owner: -
---
-
 CREATE TRIGGER tg_decisiones_aprobacion_aplicar AFTER INSERT ON compras.decisiones_aprobacion FOR EACH ROW EXECUTE FUNCTION compras.fn_decisiones_aplicar();
-
-
---
--- Name: decisiones_aprobacion tg_decisiones_aprobacion_reglas; Type: TRIGGER; Schema: compras; Owner: -
---
 
 CREATE TRIGGER tg_decisiones_aprobacion_reglas BEFORE INSERT OR UPDATE ON compras.decisiones_aprobacion FOR EACH ROW EXECUTE FUNCTION compras.fn_decisiones_reglas();
 
-
---
--- Name: detalle_recepcion_compra tg_detalle_recepcion_compra_propagar; Type: TRIGGER; Schema: compras; Owner: -
---
-
 CREATE TRIGGER tg_detalle_recepcion_compra_propagar AFTER INSERT ON compras.detalle_recepcion_compra FOR EACH ROW EXECUTE FUNCTION compras.fn_detalle_recepcion_propagar();
-
-
---
--- Name: detalle_recepcion_compra tg_detalle_recepcion_compra_reglas; Type: TRIGGER; Schema: compras; Owner: -
---
 
 CREATE TRIGGER tg_detalle_recepcion_compra_reglas BEFORE INSERT OR DELETE OR UPDATE ON compras.detalle_recepcion_compra FOR EACH ROW EXECUTE FUNCTION compras.fn_detalle_recepcion_reglas();
 
-
---
--- Name: incidencias_recepcion tg_incidencias_recepcion_reglas; Type: TRIGGER; Schema: compras; Owner: -
---
-
 CREATE TRIGGER tg_incidencias_recepcion_reglas BEFORE INSERT OR UPDATE ON compras.incidencias_recepcion FOR EACH ROW EXECUTE FUNCTION compras.fn_incidencias_reglas();
-
-
---
--- Name: lineas_compra tg_lineas_compra_oferta; Type: TRIGGER; Schema: compras; Owner: -
---
 
 CREATE TRIGGER tg_lineas_compra_oferta BEFORE INSERT OR UPDATE OF cod_oferta, cod_orden, cod_producto ON compras.lineas_compra FOR EACH ROW EXECUTE FUNCTION compras.fn_validar_oferta_linea();
 
-
---
--- Name: lineas_compra tg_lineas_compra_propagar; Type: TRIGGER; Schema: compras; Owner: -
---
-
 CREATE TRIGGER tg_lineas_compra_propagar AFTER INSERT OR DELETE OR UPDATE ON compras.lineas_compra FOR EACH ROW EXECUTE FUNCTION compras.fn_lineas_propagar();
-
-
---
--- Name: lineas_compra tg_lineas_compra_reglas; Type: TRIGGER; Schema: compras; Owner: -
---
 
 CREATE TRIGGER tg_lineas_compra_reglas BEFORE INSERT OR DELETE OR UPDATE ON compras.lineas_compra FOR EACH ROW EXECUTE FUNCTION compras.fn_lineas_reglas();
 
-
---
--- Name: ofertas_proveedor tg_ofertas_proveedor_reglas; Type: TRIGGER; Schema: compras; Owner: -
---
-
 CREATE TRIGGER tg_ofertas_proveedor_reglas BEFORE UPDATE ON compras.ofertas_proveedor FOR EACH ROW EXECUTE FUNCTION compras.fn_ofertas_reglas();
-
-
---
--- Name: ordenes_compra tg_ordenes_compra_reglas; Type: TRIGGER; Schema: compras; Owner: -
---
 
 CREATE TRIGGER tg_ordenes_compra_reglas BEFORE INSERT OR UPDATE ON compras.ordenes_compra FOR EACH ROW EXECUTE FUNCTION compras.fn_ordenes_reglas();
 
-
---
--- Name: solicitudes_reposicion tg_solicitudes_reposicion_reglas; Type: TRIGGER; Schema: compras; Owner: -
---
-
 CREATE TRIGGER tg_solicitudes_reposicion_reglas BEFORE INSERT OR UPDATE ON compras.solicitudes_reposicion FOR EACH ROW EXECUTE FUNCTION compras.fn_solicitudes_reglas();
-
-
---
--- Name: clientes tg_clientes_reglas; Type: TRIGGER; Schema: crm; Owner: -
---
 
 CREATE TRIGGER tg_clientes_reglas BEFORE INSERT OR UPDATE ON crm.clientes FOR EACH ROW EXECUTE FUNCTION crm.fn_clientes_reglas();
 
-
---
--- Name: envios_campania tg_envios_campania_reglas; Type: TRIGGER; Schema: crm; Owner: -
---
-
 CREATE TRIGGER tg_envios_campania_reglas BEFORE INSERT OR UPDATE ON crm.envios_campania FOR EACH ROW EXECUTE FUNCTION crm.fn_envios_campania_reglas();
-
-
---
--- Name: preferencias_contacto tg_preferencias_contacto_reglas; Type: TRIGGER; Schema: crm; Owner: -
---
 
 CREATE TRIGGER tg_preferencias_contacto_reglas BEFORE INSERT OR UPDATE ON crm.preferencias_contacto FOR EACH ROW EXECUTE FUNCTION crm.fn_preferencias_reglas();
 
-
---
--- Name: seguimientos_ticket tg_seguimientos_ticket_propagar; Type: TRIGGER; Schema: crm; Owner: -
---
-
 CREATE TRIGGER tg_seguimientos_ticket_propagar AFTER INSERT ON crm.seguimientos_ticket FOR EACH ROW EXECUTE FUNCTION crm.fn_seguimientos_propagar();
-
-
---
--- Name: tickets tg_tickets_estado; Type: TRIGGER; Schema: crm; Owner: -
---
 
 CREATE TRIGGER tg_tickets_estado BEFORE INSERT OR UPDATE ON crm.tickets FOR EACH ROW EXECUTE FUNCTION crm.fn_tickets_estado();
 
-
---
--- Name: abonos_reembolso tg_abonos_reembolso_propagar; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_abonos_reembolso_propagar AFTER INSERT OR DELETE OR UPDATE ON finanzas.abonos_reembolso FOR EACH ROW EXECUTE FUNCTION finanzas.fn_abonos_reembolso_propagar();
-
-
---
--- Name: abonos_reembolso tg_abonos_reembolso_subtipo; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_abonos_reembolso_subtipo BEFORE INSERT OR UPDATE ON finanzas.abonos_reembolso FOR EACH ROW EXECUTE FUNCTION finanzas.fn_abonos_reembolso_subtipo();
 
-
---
--- Name: comprobantes tg_comprobantes_reglas; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_comprobantes_reglas BEFORE INSERT OR UPDATE ON finanzas.comprobantes FOR EACH ROW EXECUTE FUNCTION finanzas.fn_comprobantes_reglas();
-
-
---
--- Name: conciliaciones tg_conciliaciones_propagar; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_conciliaciones_propagar AFTER INSERT OR DELETE OR UPDATE ON finanzas.conciliaciones FOR EACH ROW EXECUTE FUNCTION finanzas.fn_conciliacion_propagar();
 
-
---
--- Name: conciliaciones tg_conciliaciones_reglas; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_conciliaciones_reglas BEFORE INSERT OR UPDATE ON finanzas.conciliaciones FOR EACH ROW EXECUTE FUNCTION finanzas.fn_conciliaciones_reglas();
-
-
---
--- Name: cuentas_por_pagar tg_cuentas_por_pagar_reglas; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_cuentas_por_pagar_reglas BEFORE INSERT OR UPDATE ON finanzas.cuentas_por_pagar FOR EACH ROW EXECUTE FUNCTION finanzas.fn_cuentas_por_pagar_reglas();
 
-
---
--- Name: detalle_comprobante tg_detalle_comprobante_reglas; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_detalle_comprobante_reglas BEFORE INSERT OR UPDATE ON finanzas.detalle_comprobante FOR EACH ROW EXECUTE FUNCTION finanzas.fn_detalle_comprobante_reglas();
-
-
---
--- Name: detalle_factura tg_detalle_factura_reglas; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_detalle_factura_reglas BEFORE INSERT OR UPDATE ON finanzas.detalle_factura FOR EACH ROW EXECUTE FUNCTION finanzas.fn_detalle_factura_reglas();
 
-
---
--- Name: diferencias_conciliacion tg_diferencias_conciliacion_propagar; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_diferencias_conciliacion_propagar AFTER INSERT OR DELETE OR UPDATE ON finanzas.diferencias_conciliacion FOR EACH ROW EXECUTE FUNCTION finanzas.fn_conciliacion_propagar();
-
-
---
--- Name: movimientos_bancarios tg_movimientos_bancarios_estado; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_movimientos_bancarios_estado BEFORE INSERT OR UPDATE ON finanzas.movimientos_bancarios FOR EACH ROW EXECUTE FUNCTION finanzas.fn_movimientos_bancarios_estado();
 
-
---
--- Name: operaciones_financieras tg_operaciones_financieras_reglas; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_operaciones_financieras_reglas BEFORE UPDATE ON finanzas.operaciones_financieras FOR EACH ROW EXECUTE FUNCTION finanzas.fn_operaciones_reglas();
-
-
---
--- Name: otros_movimientos_financieros tg_otros_movimientos_financieros_subtipo; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_otros_movimientos_financieros_subtipo BEFORE INSERT OR UPDATE ON finanzas.otros_movimientos_financieros FOR EACH ROW EXECUTE FUNCTION finanzas.fn_otros_movimientos_financieros_subtipo();
 
-
---
--- Name: pagos_proveedor tg_pagos_proveedor_propagar; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_pagos_proveedor_propagar AFTER INSERT OR DELETE OR UPDATE ON finanzas.pagos_proveedor FOR EACH ROW EXECUTE FUNCTION finanzas.fn_pagos_proveedor_propagar();
-
-
---
--- Name: pagos_proveedor tg_pagos_proveedor_subtipo; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_pagos_proveedor_subtipo BEFORE INSERT OR UPDATE ON finanzas.pagos_proveedor FOR EACH ROW EXECUTE FUNCTION finanzas.fn_pagos_proveedor_subtipo();
 
-
---
--- Name: reembolsos tg_reembolsos_reglas; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_reembolsos_reglas BEFORE INSERT OR UPDATE ON finanzas.reembolsos FOR EACH ROW EXECUTE FUNCTION finanzas.fn_reembolsos_reglas();
-
-
---
--- Name: transacciones_pago tg_transacciones_pago_propagar; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_transacciones_pago_propagar AFTER INSERT OR DELETE OR UPDATE ON finanzas.transacciones_pago FOR EACH ROW EXECUTE FUNCTION finanzas.fn_transacciones_pago_propagar();
 
-
---
--- Name: transacciones_pago tg_transacciones_pago_reglas; Type: TRIGGER; Schema: finanzas; Owner: -
---
-
 CREATE TRIGGER tg_transacciones_pago_reglas BEFORE INSERT OR UPDATE ON finanzas.transacciones_pago FOR EACH ROW EXECUTE FUNCTION finanzas.fn_transacciones_pago_reglas();
-
-
---
--- Name: transacciones_pago tg_transacciones_pago_subtipo; Type: TRIGGER; Schema: finanzas; Owner: -
---
 
 CREATE TRIGGER tg_transacciones_pago_subtipo BEFORE INSERT OR UPDATE ON finanzas.transacciones_pago FOR EACH ROW EXECUTE FUNCTION finanzas.fn_transacciones_pago_subtipo();
 
-
---
--- Name: conteos_fisicos tg_conteos_generar; Type: TRIGGER; Schema: inventario; Owner: -
---
-
 CREATE TRIGGER tg_conteos_generar AFTER INSERT OR UPDATE ON inventario.conteos_fisicos FOR EACH ROW EXECUTE FUNCTION inventario.fn_conteos_generar();
-
-
---
--- Name: conteos_fisicos tg_conteos_reglas; Type: TRIGGER; Schema: inventario; Owner: -
---
 
 CREATE TRIGGER tg_conteos_reglas BEFORE INSERT OR UPDATE ON inventario.conteos_fisicos FOR EACH ROW EXECUTE FUNCTION inventario.fn_conteos_reglas();
 
-
---
--- Name: despachos tg_despachos_generar; Type: TRIGGER; Schema: inventario; Owner: -
---
-
 CREATE TRIGGER tg_despachos_generar AFTER INSERT ON inventario.despachos FOR EACH ROW EXECUTE FUNCTION inventario.fn_despachos_generar();
-
-
---
--- Name: despachos tg_despachos_validar; Type: TRIGGER; Schema: inventario; Owner: -
---
 
 CREATE TRIGGER tg_despachos_validar BEFORE INSERT ON inventario.despachos FOR EACH ROW EXECUTE FUNCTION inventario.fn_despachos_validar();
 
-
---
--- Name: existencias tg_existencias_derivados; Type: TRIGGER; Schema: inventario; Owner: -
---
-
 CREATE TRIGGER tg_existencias_derivados BEFORE INSERT OR UPDATE ON inventario.existencias FOR EACH ROW EXECUTE FUNCTION inventario.fn_existencias_derivados();
-
-
---
--- Name: movimientos_inventario tg_movimientos_inventario_inmutables; Type: TRIGGER; Schema: inventario; Owner: -
---
 
 CREATE TRIGGER tg_movimientos_inventario_inmutables BEFORE DELETE OR UPDATE ON inventario.movimientos_inventario FOR EACH ROW EXECUTE FUNCTION inventario.fn_movimientos_inmutables();
 
-
---
--- Name: movimientos_inventario tg_movimientos_inventario_origen; Type: TRIGGER; Schema: inventario; Owner: -
---
-
 CREATE TRIGGER tg_movimientos_inventario_origen BEFORE INSERT ON inventario.movimientos_inventario FOR EACH ROW EXECUTE FUNCTION inventario.fn_validar_movimiento();
-
-
---
--- Name: recepciones_devolucion tg_recepciones_devolucion_generar; Type: TRIGGER; Schema: inventario; Owner: -
---
 
 CREATE TRIGGER tg_recepciones_devolucion_generar AFTER INSERT ON inventario.recepciones_devolucion FOR EACH ROW EXECUTE FUNCTION inventario.fn_recepciones_devolucion_generar();
 
-
---
--- Name: recepciones_devolucion tg_recepciones_devolucion_validar; Type: TRIGGER; Schema: inventario; Owner: -
---
-
 CREATE TRIGGER tg_recepciones_devolucion_validar BEFORE INSERT OR UPDATE ON inventario.recepciones_devolucion FOR EACH ROW EXECUTE FUNCTION inventario.fn_recepciones_devolucion_validar();
-
-
---
--- Name: reservas tg_reservas_existencias; Type: TRIGGER; Schema: inventario; Owner: -
---
 
 CREATE TRIGGER tg_reservas_existencias AFTER INSERT OR DELETE OR UPDATE ON inventario.reservas FOR EACH ROW EXECUTE FUNCTION inventario.fn_reservas_existencias();
 
-
---
--- Name: reservas tg_reservas_reglas; Type: TRIGGER; Schema: inventario; Owner: -
---
-
 CREATE TRIGGER tg_reservas_reglas BEFORE INSERT OR UPDATE ON inventario.reservas FOR EACH ROW EXECUTE FUNCTION inventario.fn_reservas_reglas();
-
-
---
--- Name: transferencias tg_transferencias_generar; Type: TRIGGER; Schema: inventario; Owner: -
---
 
 CREATE TRIGGER tg_transferencias_generar AFTER INSERT OR UPDATE ON inventario.transferencias FOR EACH ROW EXECUTE FUNCTION inventario.fn_transferencias_generar();
 
-
---
--- Name: transferencias tg_transferencias_reglas; Type: TRIGGER; Schema: inventario; Owner: -
---
-
 CREATE TRIGGER tg_transferencias_reglas BEFORE INSERT OR UPDATE ON inventario.transferencias FOR EACH ROW EXECUTE FUNCTION inventario.fn_transferencias_reglas();
-
-
---
--- Name: auditoria tg_auditoria_sin_truncate; Type: TRIGGER; Schema: seguridad; Owner: -
---
 
 CREATE TRIGGER tg_auditoria_sin_truncate BEFORE TRUNCATE ON seguridad.auditoria FOR EACH STATEMENT EXECUTE FUNCTION seguridad.fn_auditoria_solo_insercion();
 
-
---
--- Name: auditoria tg_auditoria_solo_insercion; Type: TRIGGER; Schema: seguridad; Owner: -
---
-
 CREATE TRIGGER tg_auditoria_solo_insercion BEFORE DELETE OR UPDATE ON seguridad.auditoria FOR EACH ROW EXECUTE FUNCTION seguridad.fn_auditoria_solo_insercion();
-
-
---
--- Name: cupones tg_cupones_derivados; Type: TRIGGER; Schema: ventas; Owner: -
---
 
 CREATE TRIGGER tg_cupones_derivados BEFORE INSERT OR UPDATE ON ventas.cupones FOR EACH ROW EXECUTE FUNCTION ventas.fn_cupones_derivados();
 
-
---
--- Name: detalle_devolucion tg_detalle_devolucion_estado; Type: TRIGGER; Schema: ventas; Owner: -
---
-
 CREATE TRIGGER tg_detalle_devolucion_estado AFTER INSERT OR DELETE OR UPDATE ON ventas.detalle_devolucion FOR EACH ROW EXECUTE FUNCTION ventas.fn_detalle_devolucion_estado();
-
-
---
--- Name: detalle_devolucion tg_detalle_devolucion_reglas; Type: TRIGGER; Schema: ventas; Owner: -
---
 
 CREATE TRIGGER tg_detalle_devolucion_reglas BEFORE INSERT OR UPDATE ON ventas.detalle_devolucion FOR EACH ROW EXECUTE FUNCTION ventas.fn_detalle_devolucion_reglas();
 
-
---
--- Name: pedido_cupon tg_pedido_cupon_contar; Type: TRIGGER; Schema: ventas; Owner: -
---
-
 CREATE TRIGGER tg_pedido_cupon_contar AFTER INSERT OR DELETE OR UPDATE ON ventas.pedido_cupon FOR EACH ROW EXECUTE FUNCTION ventas.fn_pedido_cupon_contar();
-
-
---
--- Name: pedido_cupon tg_pedido_cupon_validar; Type: TRIGGER; Schema: ventas; Owner: -
---
 
 CREATE TRIGGER tg_pedido_cupon_validar BEFORE INSERT OR UPDATE ON ventas.pedido_cupon FOR EACH ROW EXECUTE FUNCTION ventas.fn_pedido_cupon_validar();
 
-
---
--- Name: pedido_promocion tg_pedido_promocion_validar; Type: TRIGGER; Schema: ventas; Owner: -
---
-
 CREATE TRIGGER tg_pedido_promocion_validar BEFORE INSERT OR UPDATE ON ventas.pedido_promocion FOR EACH ROW EXECUTE FUNCTION ventas.fn_pedido_promocion_validar();
-
-
---
--- Name: pedidos tg_pedidos_reglas; Type: TRIGGER; Schema: ventas; Owner: -
---
 
 CREATE TRIGGER tg_pedidos_reglas BEFORE INSERT OR UPDATE ON ventas.pedidos FOR EACH ROW EXECUTE FUNCTION ventas.fn_pedidos_reglas();
 
-
---
--- Name: solicitudes_devolucion tg_solicitudes_devolucion_reglas; Type: TRIGGER; Schema: ventas; Owner: -
---
-
 CREATE TRIGGER tg_solicitudes_devolucion_reglas BEFORE INSERT OR UPDATE ON ventas.solicitudes_devolucion FOR EACH ROW EXECUTE FUNCTION ventas.fn_solicitudes_devolucion_reglas();
-
-
---
--- Name: asignaciones_reposicion fk_asignaciones_reposicion_lineas_compra_cod_orden_num_linea_co; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.asignaciones_reposicion
     ADD CONSTRAINT fk_asignaciones_reposicion_lineas_compra_cod_orden_num_linea_co FOREIGN KEY (cod_orden, num_linea_compra) REFERENCES compras.lineas_compra(cod_orden, num_linea);
 
-
---
--- Name: asignaciones_reposicion fk_asignaciones_reposicion_solicitudes_reposicion_cod_solicitud; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.asignaciones_reposicion
     ADD CONSTRAINT fk_asignaciones_reposicion_solicitudes_reposicion_cod_solicitud FOREIGN KEY (cod_solicitud) REFERENCES compras.solicitudes_reposicion(cod_solicitud);
-
-
---
--- Name: decisiones_aprobacion fk_decisiones_aprobacion_ordenes_compra_cod_orden; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.decisiones_aprobacion
     ADD CONSTRAINT fk_decisiones_aprobacion_ordenes_compra_cod_orden FOREIGN KEY (cod_orden) REFERENCES compras.ordenes_compra(cod_orden);
 
-
---
--- Name: decisiones_aprobacion fk_decisiones_aprobacion_usuarios_cod_usuario; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.decisiones_aprobacion
     ADD CONSTRAINT fk_decisiones_aprobacion_usuarios_cod_usuario FOREIGN KEY (cod_usuario) REFERENCES seguridad.usuarios(cod_usuario);
-
-
---
--- Name: detalle_recepcion_compra fk_detalle_recepcion_compra_lineas_compra_cod_orden_num_linea_c; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.detalle_recepcion_compra
     ADD CONSTRAINT fk_detalle_recepcion_compra_lineas_compra_cod_orden_num_linea_c FOREIGN KEY (cod_orden, num_linea_compra) REFERENCES compras.lineas_compra(cod_orden, num_linea);
 
-
---
--- Name: detalle_recepcion_compra fk_detalle_recepcion_compra_recepciones_compra_cod_recepcion_co; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.detalle_recepcion_compra
     ADD CONSTRAINT fk_detalle_recepcion_compra_recepciones_compra_cod_recepcion_co FOREIGN KEY (cod_recepcion, cod_orden) REFERENCES compras.recepciones_compra(cod_recepcion, cod_orden);
-
-
---
--- Name: incidencias_recepcion fk_incidencias_recepcion_detalle_recepcion_compra_cod_recepcion; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.incidencias_recepcion
     ADD CONSTRAINT fk_incidencias_recepcion_detalle_recepcion_compra_cod_recepcion FOREIGN KEY (cod_recepcion, num_linea_recepcion) REFERENCES compras.detalle_recepcion_compra(cod_recepcion, num_linea);
 
-
---
--- Name: lineas_compra fk_lineas_compra_ofertas_proveedor_cod_oferta_cod_producto; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.lineas_compra
     ADD CONSTRAINT fk_lineas_compra_ofertas_proveedor_cod_oferta_cod_producto FOREIGN KEY (cod_oferta, cod_producto) REFERENCES compras.ofertas_proveedor(cod_oferta, cod_producto);
-
-
---
--- Name: lineas_compra fk_lineas_compra_ordenes_compra_cod_orden; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.lineas_compra
     ADD CONSTRAINT fk_lineas_compra_ordenes_compra_cod_orden FOREIGN KEY (cod_orden) REFERENCES compras.ordenes_compra(cod_orden);
 
-
---
--- Name: lineas_compra fk_lineas_compra_productos_cod_producto; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.lineas_compra
     ADD CONSTRAINT fk_lineas_compra_productos_cod_producto FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
-
-
---
--- Name: ofertas_proveedor fk_ofertas_proveedor_productos_cod_producto; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.ofertas_proveedor
     ADD CONSTRAINT fk_ofertas_proveedor_productos_cod_producto FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
 
-
---
--- Name: ofertas_proveedor fk_ofertas_proveedor_proveedores_ruc; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.ofertas_proveedor
     ADD CONSTRAINT fk_ofertas_proveedor_proveedores_ruc FOREIGN KEY (ruc) REFERENCES compras.proveedores(ruc);
-
-
---
--- Name: ordenes_compra fk_ordenes_compra_almacenes_cod_almacen; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.ordenes_compra
     ADD CONSTRAINT fk_ordenes_compra_almacenes_cod_almacen FOREIGN KEY (cod_almacen) REFERENCES inventario.almacenes(cod_almacen);
 
-
---
--- Name: ordenes_compra fk_ordenes_compra_proveedores_ruc; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.ordenes_compra
     ADD CONSTRAINT fk_ordenes_compra_proveedores_ruc FOREIGN KEY (ruc) REFERENCES compras.proveedores(ruc);
-
-
---
--- Name: ordenes_compra fk_ordenes_compra_umbrales_aprobacion_cod_umbral; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.ordenes_compra
     ADD CONSTRAINT fk_ordenes_compra_umbrales_aprobacion_cod_umbral FOREIGN KEY (cod_umbral) REFERENCES compras.umbrales_aprobacion(cod_umbral);
 
-
---
--- Name: recepciones_compra fk_recepciones_compra_ordenes_compra_cod_orden; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
-
 ALTER TABLE ONLY compras.recepciones_compra
     ADD CONSTRAINT fk_recepciones_compra_ordenes_compra_cod_orden FOREIGN KEY (cod_orden) REFERENCES compras.ordenes_compra(cod_orden);
-
-
---
--- Name: solicitudes_reposicion fk_solicitudes_reposicion_existencias_cod_producto_cod_almacen; Type: FK CONSTRAINT; Schema: compras; Owner: -
---
 
 ALTER TABLE ONLY compras.solicitudes_reposicion
     ADD CONSTRAINT fk_solicitudes_reposicion_existencias_cod_producto_cod_almacen FOREIGN KEY (cod_producto, cod_almacen) REFERENCES inventario.existencias(cod_producto, cod_almacen);
 
-
---
--- Name: asignaciones_ticket fk_asignaciones_ticket_tickets_cod_ticket; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.asignaciones_ticket
     ADD CONSTRAINT fk_asignaciones_ticket_tickets_cod_ticket FOREIGN KEY (cod_ticket) REFERENCES crm.tickets(cod_ticket);
-
-
---
--- Name: asignaciones_ticket fk_asignaciones_ticket_usuarios_cod_usuario; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.asignaciones_ticket
     ADD CONSTRAINT fk_asignaciones_ticket_usuarios_cod_usuario FOREIGN KEY (cod_usuario) REFERENCES seguridad.usuarios(cod_usuario);
 
-
---
--- Name: campania_producto fk_campania_producto_campanias_cod_campania; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.campania_producto
     ADD CONSTRAINT fk_campania_producto_campanias_cod_campania FOREIGN KEY (cod_campania) REFERENCES crm.campanias(cod_campania);
-
-
---
--- Name: campania_producto fk_campania_producto_productos_cod_producto; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.campania_producto
     ADD CONSTRAINT fk_campania_producto_productos_cod_producto FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
 
-
---
--- Name: campanias fk_campanias_canales_comunicacion_cod_canal; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.campanias
     ADD CONSTRAINT fk_campanias_canales_comunicacion_cod_canal FOREIGN KEY (cod_canal) REFERENCES crm.canales_comunicacion(cod_canal);
-
-
---
--- Name: campanias fk_campanias_cupones_codigo_cupon; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.campanias
     ADD CONSTRAINT fk_campanias_cupones_codigo_cupon FOREIGN KEY (codigo_cupon) REFERENCES ventas.cupones(codigo);
 
-
---
--- Name: campanias fk_campanias_promociones_cod_promocion; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.campanias
     ADD CONSTRAINT fk_campanias_promociones_cod_promocion FOREIGN KEY (cod_promocion) REFERENCES ventas.promociones(cod_promocion);
-
-
---
--- Name: clientes fk_clientes_canales_comunicacion_cod_canal_preferido; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.clientes
     ADD CONSTRAINT fk_clientes_canales_comunicacion_cod_canal_preferido FOREIGN KEY (cod_canal_preferido) REFERENCES crm.canales_comunicacion(cod_canal);
 
-
---
--- Name: direcciones_cliente fk_direcciones_cliente_clientes_cod_cliente; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.direcciones_cliente
     ADD CONSTRAINT fk_direcciones_cliente_clientes_cod_cliente FOREIGN KEY (cod_cliente) REFERENCES crm.clientes(cod_cliente);
-
-
---
--- Name: envios_campania fk_envios_campania_campanias_cod_campania; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.envios_campania
     ADD CONSTRAINT fk_envios_campania_campanias_cod_campania FOREIGN KEY (cod_campania) REFERENCES crm.campanias(cod_campania);
 
-
---
--- Name: envios_campania fk_envios_campania_clientes_cod_cliente; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.envios_campania
     ADD CONSTRAINT fk_envios_campania_clientes_cod_cliente FOREIGN KEY (cod_cliente) REFERENCES crm.clientes(cod_cliente);
-
-
---
--- Name: preferencias_contacto fk_preferencias_contacto_canales_comunicacion_cod_canal; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.preferencias_contacto
     ADD CONSTRAINT fk_preferencias_contacto_canales_comunicacion_cod_canal FOREIGN KEY (cod_canal) REFERENCES crm.canales_comunicacion(cod_canal);
 
-
---
--- Name: preferencias_contacto fk_preferencias_contacto_clientes_cod_cliente; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.preferencias_contacto
     ADD CONSTRAINT fk_preferencias_contacto_clientes_cod_cliente FOREIGN KEY (cod_cliente) REFERENCES crm.clientes(cod_cliente);
-
-
---
--- Name: resoluciones_ticket fk_resoluciones_ticket_tickets_cod_ticket; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.resoluciones_ticket
     ADD CONSTRAINT fk_resoluciones_ticket_tickets_cod_ticket FOREIGN KEY (cod_ticket) REFERENCES crm.tickets(cod_ticket);
 
-
---
--- Name: resoluciones_ticket fk_resoluciones_ticket_usuarios_cod_usuario; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.resoluciones_ticket
     ADD CONSTRAINT fk_resoluciones_ticket_usuarios_cod_usuario FOREIGN KEY (cod_usuario) REFERENCES seguridad.usuarios(cod_usuario);
-
-
---
--- Name: seguimientos_ticket fk_seguimientos_ticket_tickets_cod_ticket; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.seguimientos_ticket
     ADD CONSTRAINT fk_seguimientos_ticket_tickets_cod_ticket FOREIGN KEY (cod_ticket) REFERENCES crm.tickets(cod_ticket);
 
-
---
--- Name: seguimientos_ticket fk_seguimientos_ticket_usuarios_cod_usuario; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.seguimientos_ticket
     ADD CONSTRAINT fk_seguimientos_ticket_usuarios_cod_usuario FOREIGN KEY (cod_usuario) REFERENCES seguridad.usuarios(cod_usuario);
-
-
---
--- Name: tickets fk_tickets_canales_comunicacion_canal_origen; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.tickets
     ADD CONSTRAINT fk_tickets_canales_comunicacion_canal_origen FOREIGN KEY (canal_origen) REFERENCES crm.canales_comunicacion(nombre);
 
-
---
--- Name: tickets fk_tickets_clientes_cod_cliente; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
-
 ALTER TABLE ONLY crm.tickets
     ADD CONSTRAINT fk_tickets_clientes_cod_cliente FOREIGN KEY (cod_cliente) REFERENCES crm.clientes(cod_cliente);
-
-
---
--- Name: tickets fk_tickets_pedidos_cod_pedido_cod_cliente; Type: FK CONSTRAINT; Schema: crm; Owner: -
---
 
 ALTER TABLE ONLY crm.tickets
     ADD CONSTRAINT fk_tickets_pedidos_cod_pedido_cod_cliente FOREIGN KEY (cod_pedido, cod_cliente) REFERENCES ventas.pedidos(cod_pedido, cod_cliente);
 
-
---
--- Name: abonos_reembolso fk_abonos_reembolso_operaciones_financieras_cod_operacion; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.abonos_reembolso
     ADD CONSTRAINT fk_abonos_reembolso_operaciones_financieras_cod_operacion FOREIGN KEY (cod_operacion) REFERENCES finanzas.operaciones_financieras(cod_operacion);
-
-
---
--- Name: abonos_reembolso fk_abonos_reembolso_reembolsos_cod_reembolso; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.abonos_reembolso
     ADD CONSTRAINT fk_abonos_reembolso_reembolsos_cod_reembolso FOREIGN KEY (cod_reembolso) REFERENCES finanzas.reembolsos(cod_reembolso);
 
-
---
--- Name: comprobantes fk_comprobantes_comprobantes_cod_comprobante_ref_cod_pedido; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.comprobantes
     ADD CONSTRAINT fk_comprobantes_comprobantes_cod_comprobante_ref_cod_pedido FOREIGN KEY (cod_comprobante_ref, cod_pedido) REFERENCES finanzas.comprobantes(cod_comprobante, cod_pedido);
-
-
---
--- Name: comprobantes fk_comprobantes_pedidos_cod_pedido; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.comprobantes
     ADD CONSTRAINT fk_comprobantes_pedidos_cod_pedido FOREIGN KEY (cod_pedido) REFERENCES ventas.pedidos(cod_pedido);
 
-
---
--- Name: conciliaciones fk_conciliaciones_movimientos_bancarios_cod_movimiento_bancario; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.conciliaciones
     ADD CONSTRAINT fk_conciliaciones_movimientos_bancarios_cod_movimiento_bancario FOREIGN KEY (cod_movimiento_bancario) REFERENCES finanzas.movimientos_bancarios(cod_movimiento_bancario);
-
-
---
--- Name: conciliaciones fk_conciliaciones_operaciones_financieras_cod_operacion; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.conciliaciones
     ADD CONSTRAINT fk_conciliaciones_operaciones_financieras_cod_operacion FOREIGN KEY (cod_operacion) REFERENCES finanzas.operaciones_financieras(cod_operacion);
 
-
---
--- Name: cuentas_por_pagar fk_cuentas_por_pagar_facturas_proveedor_cod_factura_proveedor; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.cuentas_por_pagar
     ADD CONSTRAINT fk_cuentas_por_pagar_facturas_proveedor_cod_factura_proveedor FOREIGN KEY (cod_factura_proveedor) REFERENCES finanzas.facturas_proveedor(cod_factura_proveedor);
-
-
---
--- Name: detalle_comprobante fk_detalle_comprobante_comprobantes_cod_comprobante; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.detalle_comprobante
     ADD CONSTRAINT fk_detalle_comprobante_comprobantes_cod_comprobante FOREIGN KEY (cod_comprobante) REFERENCES finanzas.comprobantes(cod_comprobante);
 
-
---
--- Name: detalle_comprobante fk_detalle_comprobante_productos_cod_producto; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.detalle_comprobante
     ADD CONSTRAINT fk_detalle_comprobante_productos_cod_producto FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
-
-
---
--- Name: detalle_factura fk_detalle_factura_facturas_proveedor_cod_factura_proveedor_cod; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.detalle_factura
     ADD CONSTRAINT fk_detalle_factura_facturas_proveedor_cod_factura_proveedor_cod FOREIGN KEY (cod_factura_proveedor, cod_orden) REFERENCES finanzas.facturas_proveedor(cod_factura_proveedor, cod_orden);
 
-
---
--- Name: detalle_factura fk_detalle_factura_lineas_compra_cod_orden_num_linea_compra; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.detalle_factura
     ADD CONSTRAINT fk_detalle_factura_lineas_compra_cod_orden_num_linea_compra FOREIGN KEY (cod_orden, num_linea_compra) REFERENCES compras.lineas_compra(cod_orden, num_linea);
-
-
---
--- Name: diferencias_conciliacion fk_diferencias_conciliacion_movimientos_bancarios_cod_movimient; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.diferencias_conciliacion
     ADD CONSTRAINT fk_diferencias_conciliacion_movimientos_bancarios_cod_movimient FOREIGN KEY (cod_movimiento_bancario) REFERENCES finanzas.movimientos_bancarios(cod_movimiento_bancario);
 
-
---
--- Name: diferencias_conciliacion fk_diferencias_conciliacion_operaciones_financieras_cod_operaci; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.diferencias_conciliacion
     ADD CONSTRAINT fk_diferencias_conciliacion_operaciones_financieras_cod_operaci FOREIGN KEY (cod_operacion) REFERENCES finanzas.operaciones_financieras(cod_operacion);
-
-
---
--- Name: facturas_proveedor fk_facturas_proveedor_ordenes_compra_cod_orden_ruc; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.facturas_proveedor
     ADD CONSTRAINT fk_facturas_proveedor_ordenes_compra_cod_orden_ruc FOREIGN KEY (cod_orden, ruc) REFERENCES compras.ordenes_compra(cod_orden, ruc);
 
-
---
--- Name: facturas_proveedor fk_facturas_proveedor_proveedores_ruc; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.facturas_proveedor
     ADD CONSTRAINT fk_facturas_proveedor_proveedores_ruc FOREIGN KEY (ruc) REFERENCES compras.proveedores(ruc);
-
-
---
--- Name: importaciones_bancarias fk_importaciones_bancarias_cuentas_bancarias_cod_cuenta_bancari; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.importaciones_bancarias
     ADD CONSTRAINT fk_importaciones_bancarias_cuentas_bancarias_cod_cuenta_bancari FOREIGN KEY (cod_cuenta_bancaria) REFERENCES finanzas.cuentas_bancarias(cod_cuenta_bancaria);
 
-
---
--- Name: movimientos_bancarios fk_movimientos_bancarios_importaciones_bancarias_cod_importacio; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.movimientos_bancarios
     ADD CONSTRAINT fk_movimientos_bancarios_importaciones_bancarias_cod_importacio FOREIGN KEY (cod_importacion) REFERENCES finanzas.importaciones_bancarias(cod_importacion);
-
-
---
--- Name: operaciones_financieras fk_operaciones_financieras_cuentas_bancarias_cod_cuenta_bancari; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.operaciones_financieras
     ADD CONSTRAINT fk_operaciones_financieras_cuentas_bancarias_cod_cuenta_bancari FOREIGN KEY (cod_cuenta_bancaria) REFERENCES finanzas.cuentas_bancarias(cod_cuenta_bancaria);
 
-
---
--- Name: otros_movimientos_financieros fk_otros_movimientos_financieros_operaciones_financieras_cod_op; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.otros_movimientos_financieros
     ADD CONSTRAINT fk_otros_movimientos_financieros_operaciones_financieras_cod_op FOREIGN KEY (cod_operacion) REFERENCES finanzas.operaciones_financieras(cod_operacion);
-
-
---
--- Name: pagos_proveedor fk_pagos_proveedor_cuentas_por_pagar_cod_cuenta_pagar; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.pagos_proveedor
     ADD CONSTRAINT fk_pagos_proveedor_cuentas_por_pagar_cod_cuenta_pagar FOREIGN KEY (cod_cuenta_pagar) REFERENCES finanzas.cuentas_por_pagar(cod_cuenta_pagar);
 
-
---
--- Name: pagos_proveedor fk_pagos_proveedor_operaciones_financieras_cod_operacion; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.pagos_proveedor
     ADD CONSTRAINT fk_pagos_proveedor_operaciones_financieras_cod_operacion FOREIGN KEY (cod_operacion) REFERENCES finanzas.operaciones_financieras(cod_operacion);
-
-
---
--- Name: reembolsos fk_reembolsos_pedidos_cod_pedido; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.reembolsos
     ADD CONSTRAINT fk_reembolsos_pedidos_cod_pedido FOREIGN KEY (cod_pedido) REFERENCES ventas.pedidos(cod_pedido);
 
-
---
--- Name: reembolsos fk_reembolsos_solicitudes_devolucion_cod_devolucion_cod_pedido; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.reembolsos
     ADD CONSTRAINT fk_reembolsos_solicitudes_devolucion_cod_devolucion_cod_pedido FOREIGN KEY (cod_devolucion, cod_pedido) REFERENCES ventas.solicitudes_devolucion(cod_devolucion, cod_pedido);
-
-
---
--- Name: transacciones_pago fk_transacciones_pago_operaciones_financieras_cod_operacion; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
 
 ALTER TABLE ONLY finanzas.transacciones_pago
     ADD CONSTRAINT fk_transacciones_pago_operaciones_financieras_cod_operacion FOREIGN KEY (cod_operacion) REFERENCES finanzas.operaciones_financieras(cod_operacion);
 
-
---
--- Name: transacciones_pago fk_transacciones_pago_pedidos_cod_pedido; Type: FK CONSTRAINT; Schema: finanzas; Owner: -
---
-
 ALTER TABLE ONLY finanzas.transacciones_pago
     ADD CONSTRAINT fk_transacciones_pago_pedidos_cod_pedido FOREIGN KEY (cod_pedido) REFERENCES ventas.pedidos(cod_pedido);
-
-
---
--- Name: resultados resultados_cod_usuario_fkey; Type: FK CONSTRAINT; Schema: ia; Owner: -
---
 
 ALTER TABLE ONLY ia.resultados
     ADD CONSTRAINT resultados_cod_usuario_fkey FOREIGN KEY (cod_usuario) REFERENCES seguridad.usuarios(cod_usuario);
 
-
---
--- Name: resultados resultados_revisado_por_fkey; Type: FK CONSTRAINT; Schema: ia; Owner: -
---
-
 ALTER TABLE ONLY ia.resultados
     ADD CONSTRAINT resultados_revisado_por_fkey FOREIGN KEY (revisado_por) REFERENCES seguridad.usuarios(cod_usuario);
-
-
---
--- Name: ventas_historicas ventas_historicas_cod_producto_fkey; Type: FK CONSTRAINT; Schema: ia; Owner: -
---
 
 ALTER TABLE ONLY ia.ventas_historicas
     ADD CONSTRAINT ventas_historicas_cod_producto_fkey FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
 
-
---
--- Name: conteos_fisicos fk_conteos_fisicos_existencias_cod_producto_cod_almacen; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.conteos_fisicos
     ADD CONSTRAINT fk_conteos_fisicos_existencias_cod_producto_cod_almacen FOREIGN KEY (cod_producto, cod_almacen) REFERENCES inventario.existencias(cod_producto, cod_almacen);
-
-
---
--- Name: despachos fk_despachos_pedidos_cod_pedido; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.despachos
     ADD CONSTRAINT fk_despachos_pedidos_cod_pedido FOREIGN KEY (cod_pedido) REFERENCES ventas.pedidos(cod_pedido);
 
-
---
--- Name: existencias fk_existencias_almacenes_cod_almacen; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.existencias
     ADD CONSTRAINT fk_existencias_almacenes_cod_almacen FOREIGN KEY (cod_almacen) REFERENCES inventario.almacenes(cod_almacen);
-
-
---
--- Name: existencias fk_existencias_productos_cod_producto; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.existencias
     ADD CONSTRAINT fk_existencias_productos_cod_producto FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
 
-
---
--- Name: movimientos_inventario fk_movimientos_inventario_conteos_fisicos_cod_conteo_cod_produc; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT fk_movimientos_inventario_conteos_fisicos_cod_conteo_cod_produc FOREIGN KEY (cod_conteo, cod_producto, cod_almacen) REFERENCES inventario.conteos_fisicos(cod_conteo, cod_producto, cod_almacen);
-
-
---
--- Name: movimientos_inventario fk_movimientos_inventario_despachos_cod_despacho; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT fk_movimientos_inventario_despachos_cod_despacho FOREIGN KEY (cod_despacho) REFERENCES inventario.despachos(cod_despacho);
 
-
---
--- Name: movimientos_inventario fk_movimientos_inventario_detalle_recepcion_compra_cod_recepcio; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT fk_movimientos_inventario_detalle_recepcion_compra_cod_recepcio FOREIGN KEY (cod_recepcion_compra, num_linea_recepcion) REFERENCES compras.detalle_recepcion_compra(cod_recepcion, num_linea);
-
-
---
--- Name: movimientos_inventario fk_movimientos_inventario_existencias_cod_producto_cod_almacen; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT fk_movimientos_inventario_existencias_cod_producto_cod_almacen FOREIGN KEY (cod_producto, cod_almacen) REFERENCES inventario.existencias(cod_producto, cod_almacen);
 
-
---
--- Name: movimientos_inventario fk_movimientos_inventario_recepciones_devolucion_cod_recepcion_; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT fk_movimientos_inventario_recepciones_devolucion_cod_recepcion_ FOREIGN KEY (cod_recepcion_dev) REFERENCES inventario.recepciones_devolucion(cod_recepcion_dev);
-
-
---
--- Name: movimientos_inventario fk_movimientos_inventario_transferencias_cod_transferencia; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.movimientos_inventario
     ADD CONSTRAINT fk_movimientos_inventario_transferencias_cod_transferencia FOREIGN KEY (cod_transferencia) REFERENCES inventario.transferencias(cod_transferencia);
 
-
---
--- Name: productos fk_productos_categorias_cod_categoria; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.productos
     ADD CONSTRAINT fk_productos_categorias_cod_categoria FOREIGN KEY (cod_categoria) REFERENCES inventario.categorias(cod_categoria);
-
-
---
--- Name: recepciones_devolucion fk_recepciones_devolucion_almacenes_cod_almacen; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.recepciones_devolucion
     ADD CONSTRAINT fk_recepciones_devolucion_almacenes_cod_almacen FOREIGN KEY (cod_almacen) REFERENCES inventario.almacenes(cod_almacen);
 
-
---
--- Name: recepciones_devolucion fk_recepciones_devolucion_detalle_devolucion_cod_devolucion_num; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.recepciones_devolucion
     ADD CONSTRAINT fk_recepciones_devolucion_detalle_devolucion_cod_devolucion_num FOREIGN KEY (cod_devolucion, num_linea) REFERENCES ventas.detalle_devolucion(cod_devolucion, num_linea);
-
-
---
--- Name: reservas fk_reservas_detalle_pedido_cod_pedido_num_linea_cod_producto; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.reservas
     ADD CONSTRAINT fk_reservas_detalle_pedido_cod_pedido_num_linea_cod_producto FOREIGN KEY (cod_pedido, num_linea, cod_producto) REFERENCES ventas.detalle_pedido(cod_pedido, num_linea, cod_producto);
 
-
---
--- Name: reservas fk_reservas_existencias_cod_producto_cod_almacen; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.reservas
     ADD CONSTRAINT fk_reservas_existencias_cod_producto_cod_almacen FOREIGN KEY (cod_producto, cod_almacen) REFERENCES inventario.existencias(cod_producto, cod_almacen);
-
-
---
--- Name: sugerencias_transferencia fk_sugerencias_transferencia_cod_producto_cod_almacen_destino; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.sugerencias_transferencia
     ADD CONSTRAINT fk_sugerencias_transferencia_cod_producto_cod_almacen_destino FOREIGN KEY (cod_producto, cod_almacen_destino) REFERENCES inventario.existencias(cod_producto, cod_almacen);
 
-
---
--- Name: sugerencias_transferencia fk_sugerencias_transferencia_cod_producto_cod_almacen_origen; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.sugerencias_transferencia
     ADD CONSTRAINT fk_sugerencias_transferencia_cod_producto_cod_almacen_origen FOREIGN KEY (cod_producto, cod_almacen_origen) REFERENCES inventario.existencias(cod_producto, cod_almacen);
-
-
---
--- Name: transferencias fk_transferencias_existencias_cod_producto_cod_almacen_destino; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.transferencias
     ADD CONSTRAINT fk_transferencias_existencias_cod_producto_cod_almacen_destino FOREIGN KEY (cod_producto, cod_almacen_destino) REFERENCES inventario.existencias(cod_producto, cod_almacen);
 
-
---
--- Name: transferencias fk_transferencias_existencias_cod_producto_cod_almacen_origen; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
-
 ALTER TABLE ONLY inventario.transferencias
     ADD CONSTRAINT fk_transferencias_existencias_cod_producto_cod_almacen_origen FOREIGN KEY (cod_producto, cod_almacen_origen) REFERENCES inventario.existencias(cod_producto, cod_almacen);
-
-
---
--- Name: transferencias fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_; Type: FK CONSTRAINT; Schema: inventario; Owner: -
---
 
 ALTER TABLE ONLY inventario.transferencias
     ADD CONSTRAINT fk_transferencias_sugerencias_transferencia_cod_sugerencia_cod_ FOREIGN KEY (cod_sugerencia, cod_producto, cod_almacen_origen, cod_almacen_destino) REFERENCES inventario.sugerencias_transferencia(cod_sugerencia, cod_producto, cod_almacen_origen, cod_almacen_destino);
 
-
---
--- Name: credenciales credenciales_cod_usuario_fkey; Type: FK CONSTRAINT; Schema: seguridad; Owner: -
---
-
 ALTER TABLE ONLY seguridad.credenciales
     ADD CONSTRAINT credenciales_cod_usuario_fkey FOREIGN KEY (cod_usuario) REFERENCES seguridad.usuarios(cod_usuario);
-
-
---
--- Name: auditoria fk_auditoria_usuarios_cod_usuario; Type: FK CONSTRAINT; Schema: seguridad; Owner: -
---
 
 ALTER TABLE ONLY seguridad.auditoria
     ADD CONSTRAINT fk_auditoria_usuarios_cod_usuario FOREIGN KEY (cod_usuario) REFERENCES seguridad.usuarios(cod_usuario);
 
-
---
--- Name: rol_permisos fk_rol_permisos_permisos_cod_permiso; Type: FK CONSTRAINT; Schema: seguridad; Owner: -
---
-
 ALTER TABLE ONLY seguridad.rol_permisos
     ADD CONSTRAINT fk_rol_permisos_permisos_cod_permiso FOREIGN KEY (cod_permiso) REFERENCES seguridad.permisos(cod_permiso);
-
-
---
--- Name: rol_permisos fk_rol_permisos_roles_cod_rol; Type: FK CONSTRAINT; Schema: seguridad; Owner: -
---
 
 ALTER TABLE ONLY seguridad.rol_permisos
     ADD CONSTRAINT fk_rol_permisos_roles_cod_rol FOREIGN KEY (cod_rol) REFERENCES seguridad.roles(cod_rol);
 
-
---
--- Name: usuario_roles fk_usuario_roles_roles_cod_rol; Type: FK CONSTRAINT; Schema: seguridad; Owner: -
---
-
 ALTER TABLE ONLY seguridad.usuario_roles
     ADD CONSTRAINT fk_usuario_roles_roles_cod_rol FOREIGN KEY (cod_rol) REFERENCES seguridad.roles(cod_rol);
-
-
---
--- Name: usuario_roles fk_usuario_roles_usuarios_cod_usuario; Type: FK CONSTRAINT; Schema: seguridad; Owner: -
---
 
 ALTER TABLE ONLY seguridad.usuario_roles
     ADD CONSTRAINT fk_usuario_roles_usuarios_cod_usuario FOREIGN KEY (cod_usuario) REFERENCES seguridad.usuarios(cod_usuario);
 
-
---
--- Name: cupon_categoria fk_cupon_categoria_categorias_cod_categoria; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.cupon_categoria
     ADD CONSTRAINT fk_cupon_categoria_categorias_cod_categoria FOREIGN KEY (cod_categoria) REFERENCES inventario.categorias(cod_categoria);
-
-
---
--- Name: cupon_categoria fk_cupon_categoria_cupones_codigo; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.cupon_categoria
     ADD CONSTRAINT fk_cupon_categoria_cupones_codigo FOREIGN KEY (codigo) REFERENCES ventas.cupones(codigo);
 
-
---
--- Name: cupon_producto fk_cupon_producto_cupones_codigo; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.cupon_producto
     ADD CONSTRAINT fk_cupon_producto_cupones_codigo FOREIGN KEY (codigo) REFERENCES ventas.cupones(codigo);
-
-
---
--- Name: cupon_producto fk_cupon_producto_productos_cod_producto; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.cupon_producto
     ADD CONSTRAINT fk_cupon_producto_productos_cod_producto FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
 
-
---
--- Name: detalle_devolucion fk_detalle_devolucion_detalle_pedido_cod_pedido_num_linea_pedid; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.detalle_devolucion
     ADD CONSTRAINT fk_detalle_devolucion_detalle_pedido_cod_pedido_num_linea_pedid FOREIGN KEY (cod_pedido, num_linea_pedido) REFERENCES ventas.detalle_pedido(cod_pedido, num_linea);
-
-
---
--- Name: detalle_devolucion fk_detalle_devolucion_solicitudes_devolucion_cod_devolucion_cod; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.detalle_devolucion
     ADD CONSTRAINT fk_detalle_devolucion_solicitudes_devolucion_cod_devolucion_cod FOREIGN KEY (cod_devolucion, cod_pedido) REFERENCES ventas.solicitudes_devolucion(cod_devolucion, cod_pedido);
 
-
---
--- Name: detalle_pedido fk_detalle_pedido_pedidos_cod_pedido; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.detalle_pedido
     ADD CONSTRAINT fk_detalle_pedido_pedidos_cod_pedido FOREIGN KEY (cod_pedido) REFERENCES ventas.pedidos(cod_pedido);
-
-
---
--- Name: detalle_pedido fk_detalle_pedido_productos_cod_producto; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.detalle_pedido
     ADD CONSTRAINT fk_detalle_pedido_productos_cod_producto FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
 
-
---
--- Name: opciones_entrega fk_opciones_entrega_almacenes_cod_almacen; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.opciones_entrega
     ADD CONSTRAINT fk_opciones_entrega_almacenes_cod_almacen FOREIGN KEY (cod_almacen) REFERENCES inventario.almacenes(cod_almacen);
-
-
---
--- Name: pedido_cupon fk_pedido_cupon_cupones_codigo; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.pedido_cupon
     ADD CONSTRAINT fk_pedido_cupon_cupones_codigo FOREIGN KEY (codigo) REFERENCES ventas.cupones(codigo);
 
-
---
--- Name: pedido_cupon fk_pedido_cupon_pedidos_cod_pedido; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.pedido_cupon
     ADD CONSTRAINT fk_pedido_cupon_pedidos_cod_pedido FOREIGN KEY (cod_pedido) REFERENCES ventas.pedidos(cod_pedido);
-
-
---
--- Name: pedido_promocion fk_pedido_promocion_pedidos_cod_pedido; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.pedido_promocion
     ADD CONSTRAINT fk_pedido_promocion_pedidos_cod_pedido FOREIGN KEY (cod_pedido) REFERENCES ventas.pedidos(cod_pedido);
 
-
---
--- Name: pedido_promocion fk_pedido_promocion_promociones_cod_promocion; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.pedido_promocion
     ADD CONSTRAINT fk_pedido_promocion_promociones_cod_promocion FOREIGN KEY (cod_promocion) REFERENCES ventas.promociones(cod_promocion);
-
-
---
--- Name: pedidos fk_pedidos_almacenes_cod_almacen; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.pedidos
     ADD CONSTRAINT fk_pedidos_almacenes_cod_almacen FOREIGN KEY (cod_almacen) REFERENCES inventario.almacenes(cod_almacen);
 
-
---
--- Name: pedidos fk_pedidos_campanias_cod_campania; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.pedidos
     ADD CONSTRAINT fk_pedidos_campanias_cod_campania FOREIGN KEY (cod_campania) REFERENCES crm.campanias(cod_campania);
-
-
---
--- Name: pedidos fk_pedidos_clientes_cod_cliente; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.pedidos
     ADD CONSTRAINT fk_pedidos_clientes_cod_cliente FOREIGN KEY (cod_cliente) REFERENCES crm.clientes(cod_cliente);
 
-
---
--- Name: pedidos fk_pedidos_direcciones_cliente_cod_cliente_num_direccion; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.pedidos
     ADD CONSTRAINT fk_pedidos_direcciones_cliente_cod_cliente_num_direccion FOREIGN KEY (cod_cliente, num_direccion) REFERENCES crm.direcciones_cliente(cod_cliente, num_direccion);
-
-
---
--- Name: pedidos fk_pedidos_opciones_entrega_cod_opcion; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.pedidos
     ADD CONSTRAINT fk_pedidos_opciones_entrega_cod_opcion FOREIGN KEY (cod_opcion) REFERENCES ventas.opciones_entrega(cod_opcion);
 
-
---
--- Name: promocion_categoria fk_promocion_categoria_categorias_cod_categoria; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.promocion_categoria
     ADD CONSTRAINT fk_promocion_categoria_categorias_cod_categoria FOREIGN KEY (cod_categoria) REFERENCES inventario.categorias(cod_categoria);
-
-
---
--- Name: promocion_categoria fk_promocion_categoria_promociones_cod_promocion; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.promocion_categoria
     ADD CONSTRAINT fk_promocion_categoria_promociones_cod_promocion FOREIGN KEY (cod_promocion) REFERENCES ventas.promociones(cod_promocion);
 
-
---
--- Name: promocion_producto fk_promocion_producto_productos_cod_producto; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.promocion_producto
     ADD CONSTRAINT fk_promocion_producto_productos_cod_producto FOREIGN KEY (cod_producto) REFERENCES inventario.productos(cod_producto);
-
-
---
--- Name: promocion_producto fk_promocion_producto_promociones_cod_promocion; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
 
 ALTER TABLE ONLY ventas.promocion_producto
     ADD CONSTRAINT fk_promocion_producto_promociones_cod_promocion FOREIGN KEY (cod_promocion) REFERENCES ventas.promociones(cod_promocion);
 
-
---
--- Name: solicitudes_devolucion fk_solicitudes_devolucion_pedidos_cod_pedido; Type: FK CONSTRAINT; Schema: ventas; Owner: -
---
-
 ALTER TABLE ONLY ventas.solicitudes_devolucion
     ADD CONSTRAINT fk_solicitudes_devolucion_pedidos_cod_pedido FOREIGN KEY (cod_pedido) REFERENCES ventas.pedidos(cod_pedido);
 
-
---
--- Name: credenciales api_credenciales; Type: POLICY; Schema: seguridad; Owner: -
---
-
 CREATE POLICY api_credenciales ON seguridad.credenciales TO erp_api USING (true) WITH CHECK (true);
 
-
---
--- Name: credenciales; Type: ROW SECURITY; Schema: seguridad; Owner: -
---
-
 ALTER TABLE seguridad.credenciales ENABLE ROW LEVEL SECURITY;
-
---
--- PostgreSQL database dump complete
---
-
-
-

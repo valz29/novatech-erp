@@ -1,22 +1,17 @@
--- =====================================================================
 -- ERP Novatech · Procedimiento de población de la base de datos
 -- Sistemas de Información Integrados · UPAO 2026-20
---
 -- Crea el procedimiento poblacion.sp_poblar_novatech(p_clientes, p_pedidos),
 -- que genera clientes y pedidos recorriendo el flujo real del negocio:
 --   borrador → pendiente de pago → cobro → confirmación (reserva de stock)
 --   → despacho (salida en el kárdex) → entrega.
 -- Cada paso es un INSERT/UPDATE normal, de modo que lo validan los
 -- triggers y restricciones del modelo (no se desactiva ninguna regla).
---
 -- Uso:
 --   CALL poblacion.sp_poblar_novatech(10, 30);  -- 10 clientes y 30 pedidos
---
 -- Requisitos: el esquema del ERP (01_esquema_novatech.sql), con al menos un
 -- almacén ALM-TRU, productos activos y la cuenta bancaria CTA-BCP-01
 -- (02_poblacion_datos.sql los incluye). Es reejecutable: cada llamada agrega
 -- registros nuevos con códigos correlativos.
--- =====================================================================
 
 CREATE SCHEMA IF NOT EXISTS poblacion;
 COMMENT ON SCHEMA poblacion IS 'Procedimientos para poblar la base de datos del ERP con datos de prueba coherentes.';

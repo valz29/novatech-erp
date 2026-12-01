@@ -1,12 +1,9 @@
--- =====================================================================
 -- ERP Novatech · Verificación posterior al despliegue
 -- Sistemas de Información Integrados · UPAO 2026-20
---
 -- Ejecutar al terminar la instalación (01, 02, 03, 04) o después de restaurar un respaldo:
 --     psql -d novatech -f 05_verificacion.sql
 -- Solo hace lecturas. Cada fila indica OK o FALLA; si hay alguna FALLA, no se pone en producción.
 -- Los conteos de estructura son exactos; los de datos son mínimos (la base crece con el uso).
--- =====================================================================
 
 WITH esq(nombre) AS (VALUES ('seguridad'),('ventas'),('inventario'),('compras'),('finanzas'),('crm'),('ia')),
 tablas AS (

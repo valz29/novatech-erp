@@ -1,22 +1,16 @@
--- =====================================================================
 -- ERP Novatech · Script de seguridad: rol de la API y privilegios
 -- Sistemas de Información Integrados · UPAO 2026-20
---
 -- Ejecutar DESPUÉS de 01_esquema_novatech.sql (y de 02/03 si se pobla).
 -- Es reejecutable: usar el mismo script para instalar o para reparar permisos.
---
 -- La API del ERP (Netlify Function) se conecta con el rol `erp_api`, de mínimo
 -- privilegio: solo puede leer, insertar y actualizar. No puede crear ni borrar
 -- tablas, y solo puede ELIMINAR filas en las 10 tablas de relación cuyo contenido
 -- se reemplaza al editar (líneas de pedido, roles de usuario, etc.).
 -- Las reglas de negocio las aplican los triggers de la base, no la API.
---
 -- La CONTRASEÑA no se guarda en este archivo. Se asigna aparte:
 --     ALTER ROLE erp_api PASSWORD '<contraseña-larga-aleatoria>';
---
 -- Los roles por módulo del documento (rol_m1_ventas ... rol_m5_crm) y sus GRANT
 -- entre esquemas están en referencia/esquema_documento.sql.
--- =====================================================================
 
 -- 1. Rol de la API --------------------------------------------------
 DO $$ BEGIN
@@ -48,10 +42,7 @@ GRANT DELETE ON
   crm.campania_producto,        crm.envios_campania
 TO erp_api;
 
--- 5. Procedimiento de población (solo se invoca desde un administrador) ------
--- erp_api puede ver el esquema `poblacion` pero no necesita ejecutarlo.
-
--- 6. Seguridad a nivel de fila en las credenciales ----------------------
+-- 5. Seguridad a nivel de fila en las credenciales ----------------------
 -- La política `api_credenciales` y ENABLE ROW LEVEL SECURITY están en 01_esquema_novatech.sql.
 -- Se reafirma aquí por si se restauró sin ellas.
 ALTER TABLE seguridad.credenciales ENABLE ROW LEVEL SECURITY;
