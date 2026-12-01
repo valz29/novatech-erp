@@ -1,23 +1,12 @@
--- =====================================================================
 -- ERP Novatech · Script de población de la base de datos (datos)
 -- Sistemas de Información Integrados · UPAO 2026-20 · generado el 2026-12-01
 -- INSERT de todos los registros de la base desplegada, en orden de dependencias.
---
 -- Los triggers del modelo validan cada fila y calculan valores derivados; para
 -- cargar una copia exacta se desactivan durante la carga (requiere superusuario):
 SET session_replication_role = replica;
 -- Para poblar respetando todas las reglas, usar en su lugar
 -- 03_procedimiento_poblacion.sql (CALL poblacion.sp_poblar_novatech).
 -- Las contraseñas de los usuarios de demostración están guardadas como hash bcrypt.
--- =====================================================================
---
--- PostgreSQL database dump
---
-
-
-
--- Dumped from database version 17.11
--- Dumped by pg_dump version 18.4
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -31,28 +20,14 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = on;
 
---
--- Data for Name: proveedores; Type: TABLE DATA; Schema: compras; Owner: -
---
-
 INSERT INTO compras.proveedores (ruc, razon_social, estado, nombre_contacto, correo, telefono, calle, numero, distrito, ciudad, cond_pago, cond_entrega) VALUES ('20512345678', 'Distribuidora TecnoSur S.A.C.', 'ACTIVO', 'Jorge Paredes', 'ventas@tecnosur.pe', '014567890', 'Av. Argentina', '2100', 'Lima', 'Lima', 'Crédito 30 días', 'Entrega en almacén');
 INSERT INTO compras.proveedores (ruc, razon_social, estado, nombre_contacto, correo, telefono, calle, numero, distrito, ciudad, cond_pago, cond_entrega) VALUES ('20598765432', 'Importaciones Andinas E.I.R.L.', 'ACTIVO', 'Lucía Torres', 'compras@andinas.pe', '044223344', 'Av. España', '1450', 'Trujillo', 'Trujillo', 'Contado', 'Recojo en local');
-
-
---
--- Data for Name: categorias; Type: TABLE DATA; Schema: inventario; Owner: -
---
 
 INSERT INTO inventario.categorias (cod_categoria, nombre, descripcion, estado) VALUES ('CAT-AUD', 'Audio', NULL, 'ACTIVO');
 INSERT INTO inventario.categorias (cod_categoria, nombre, descripcion, estado) VALUES ('CAT-ACC', 'Accesorios', NULL, 'ACTIVO');
 INSERT INTO inventario.categorias (cod_categoria, nombre, descripcion, estado) VALUES ('CAT-PER', 'Periféricos', NULL, 'ACTIVO');
 INSERT INTO inventario.categorias (cod_categoria, nombre, descripcion, estado) VALUES ('CAT-MON', 'Monitores', NULL, 'ACTIVO');
 INSERT INTO inventario.categorias (cod_categoria, nombre, descripcion, estado) VALUES ('CAT-0001', 'Almacenamiento', 'Discos y memorias', 'ACTIVO');
-
-
---
--- Data for Name: productos; Type: TABLE DATA; Schema: inventario; Owner: -
---
 
 INSERT INTO inventario.productos (cod_producto, sku, nombre, descripcion, unidad_medida, precio_venta, estado, cod_categoria) VALUES ('PRD-001', 'AUD-BT-500', 'Audífonos Bluetooth 500', NULL, 'UND', 189.90, 'ACTIVO', 'CAT-AUD');
 INSERT INTO inventario.productos (cod_producto, sku, nombre, descripcion, unidad_medida, precio_venta, estado, cod_categoria) VALUES ('PRD-002', 'ACC-CBL-USBC', 'Cable USB-C 1 m', NULL, 'UND', 29.90, 'ACTIVO', 'CAT-ACC');
@@ -62,35 +37,15 @@ INSERT INTO inventario.productos (cod_producto, sku, nombre, descripcion, unidad
 INSERT INTO inventario.productos (cod_producto, sku, nombre, descripcion, unidad_medida, precio_venta, estado, cod_categoria) VALUES ('PRD-006', 'ALM-SSD-1TB', 'SSD NVMe 1 TB', NULL, 'UND', 349.00, 'ACTIVO', 'CAT-0001');
 INSERT INTO inventario.productos (cod_producto, sku, nombre, descripcion, unidad_medida, precio_venta, estado, cod_categoria) VALUES ('PRD-007', 'PER-CAM-FHD', 'Webcam Full HD', 'Cámara 1080p con micrófono', 'UND', 159.90, 'ACTIVO', 'CAT-PER');
 
-
---
--- Data for Name: ofertas_proveedor; Type: TABLE DATA; Schema: compras; Owner: -
---
-
 INSERT INTO compras.ofertas_proveedor (cod_oferta, precio_unitario, cantidad_minima, plazo_entrega_dias, cond_pago, estado, fecha_inicio, fecha_fin, ruc, cod_producto) VALUES ('OFE-001', 110.00, 10, 5, 'Crédito 30 días', 'ACTIVO', '2026-10-01', '2026-12-31', '20512345678', 'PRD-001');
 INSERT INTO compras.ofertas_proveedor (cod_oferta, precio_unitario, cantidad_minima, plazo_entrega_dias, cond_pago, estado, fecha_inicio, fecha_fin, ruc, cod_producto) VALUES ('OFE-002', 108.50, 5, 7, 'Contado', 'ACTIVO', '2026-10-01', '2026-12-31', '20598765432', 'PRD-001');
 INSERT INTO compras.ofertas_proveedor (cod_oferta, precio_unitario, cantidad_minima, plazo_entrega_dias, cond_pago, estado, fecha_inicio, fecha_fin, ruc, cod_producto) VALUES ('OFE-003', 135.00, 5, 10, 'Crédito 30 días', 'ACTIVO', '2026-10-01', '2026-12-31', '20512345678', 'PRD-003');
 INSERT INTO compras.ofertas_proveedor (cod_oferta, precio_unitario, cantidad_minima, plazo_entrega_dias, cond_pago, estado, fecha_inicio, fecha_fin, ruc, cod_producto) VALUES ('OFE-004', 51.00, 5, 5, 'Crédito 30 días', 'ACTIVO', '2026-10-01', '2026-12-31', '20512345678', 'PRD-004');
 
-
---
--- Data for Name: umbrales_aprobacion; Type: TABLE DATA; Schema: compras; Owner: -
---
-
 INSERT INTO compras.umbrales_aprobacion (cod_umbral, importe, fecha_vigencia) VALUES ('UMB-001', 2000.00, '2026-10-01');
-
-
---
--- Data for Name: almacenes; Type: TABLE DATA; Schema: inventario; Owner: -
---
 
 INSERT INTO inventario.almacenes (cod_almacen, nombre, estado, es_punto_retiro, calle, numero, distrito, ciudad, referencia, horario_retiro, instrucciones_retiro) VALUES ('ALM-TRU', 'Almacén Central Trujillo', 'ACTIVO', true, 'Av. España', '1450', 'Trujillo', 'Trujillo', NULL, 'Lun-Sáb 9:00-18:00', NULL);
 INSERT INTO inventario.almacenes (cod_almacen, nombre, estado, es_punto_retiro, calle, numero, distrito, ciudad, referencia, horario_retiro, instrucciones_retiro) VALUES ('ALM-LIM', 'Almacén Lima Norte', 'ACTIVO', false, 'Av. Naranjal', '320', 'Los Olivos', 'Lima', NULL, NULL, NULL);
-
-
---
--- Data for Name: ordenes_compra; Type: TABLE DATA; Schema: compras; Owner: -
---
 
 INSERT INTO compras.ordenes_compra (cod_orden, fecha, entrega_prevista, cond_pago, importe_total, estado, fecha_envio, referencia_envio, fecha_cancelacion, motivo_cancelacion, ruc, cod_almacen, cod_umbral) VALUES ('OC-0002', '2026-11-01 09:30:00', '2026-11-20', 'Contado', 542.50, 'BORRADOR', NULL, NULL, NULL, NULL, '20598765432', 'ALM-LIM', NULL);
 INSERT INTO compras.ordenes_compra (cod_orden, fecha, entrega_prevista, cond_pago, importe_total, estado, fecha_envio, referencia_envio, fecha_cancelacion, motivo_cancelacion, ruc, cod_almacen, cod_umbral) VALUES ('OC-0001', '2026-11-01 09:00:00', '2026-11-10', 'Crédito 30 días', 2200.00, 'PARCIALMENTE_RECIBIDA', '2026-11-01 12:00:00', 'Correo OC-0001 a TecnoSur', NULL, NULL, '20512345678', 'ALM-LIM', 'UMB-001');
@@ -99,22 +54,12 @@ INSERT INTO compras.ordenes_compra (cod_orden, fecha, entrega_prevista, cond_pag
 INSERT INTO compras.ordenes_compra (cod_orden, fecha, entrega_prevista, cond_pago, importe_total, estado, fecha_envio, referencia_envio, fecha_cancelacion, motivo_cancelacion, ruc, cod_almacen, cod_umbral) VALUES ('OC-0005', '2026-11-30 19:53:02.460388', '2026-12-12', 'Contado', 868.00, 'LISTA_ENVIO', NULL, NULL, NULL, NULL, '20598765432', 'ALM-LIM', 'UMB-001');
 INSERT INTO compras.ordenes_compra (cod_orden, fecha, entrega_prevista, cond_pago, importe_total, estado, fecha_envio, referencia_envio, fecha_cancelacion, motivo_cancelacion, ruc, cod_almacen, cod_umbral) VALUES ('OC-0006', '2026-11-30 21:03:17.126448', '2026-12-07', 'Crédito 30 días', 1100.00, 'BORRADOR', NULL, NULL, NULL, NULL, '20512345678', 'ALM-TRU', NULL);
 
-
---
--- Data for Name: lineas_compra; Type: TABLE DATA; Schema: compras; Owner: -
---
-
 INSERT INTO compras.lineas_compra (cod_orden, num_linea, cantidad, precio_unitario, cantidad_recibida_conforme, cod_producto, cod_oferta) VALUES ('OC-0002', 1, 5, 108.50, 0, 'PRD-001', 'OFE-002');
 INSERT INTO compras.lineas_compra (cod_orden, num_linea, cantidad, precio_unitario, cantidad_recibida_conforme, cod_producto, cod_oferta) VALUES ('OC-0001', 1, 20, 110.00, 19, 'PRD-001', 'OFE-001');
 INSERT INTO compras.lineas_compra (cod_orden, num_linea, cantidad, precio_unitario, cantidad_recibida_conforme, cod_producto, cod_oferta) VALUES ('OC-0004', 1, 15, 51.00, 12, 'PRD-004', 'OFE-004');
 INSERT INTO compras.lineas_compra (cod_orden, num_linea, cantidad, precio_unitario, cantidad_recibida_conforme, cod_producto, cod_oferta) VALUES ('OC-0003', 1, 30, 110.00, 28, 'PRD-001', 'OFE-001');
 INSERT INTO compras.lineas_compra (cod_orden, num_linea, cantidad, precio_unitario, cantidad_recibida_conforme, cod_producto, cod_oferta) VALUES ('OC-0005', 1, 8, 108.50, 0, 'PRD-001', 'OFE-002');
 INSERT INTO compras.lineas_compra (cod_orden, num_linea, cantidad, precio_unitario, cantidad_recibida_conforme, cod_producto, cod_oferta) VALUES ('OC-0006', 1, 10, 110.00, 0, 'PRD-001', 'OFE-001');
-
-
---
--- Data for Name: existencias; Type: TABLE DATA; Schema: inventario; Owner: -
---
 
 INSERT INTO inventario.existencias (cod_producto, cod_almacen, stock_fisico, stock_reserva_temporal, stock_reserva_confirmada) VALUES ('PRD-002', 'ALM-LIM', 20, 0, 0);
 INSERT INTO inventario.existencias (cod_producto, cod_almacen, stock_fisico, stock_reserva_temporal, stock_reserva_confirmada) VALUES ('PRD-001', 'ALM-LIM', 34, 0, 0);
@@ -129,11 +74,6 @@ INSERT INTO inventario.existencias (cod_producto, cod_almacen, stock_fisico, sto
 INSERT INTO inventario.existencias (cod_producto, cod_almacen, stock_fisico, stock_reserva_temporal, stock_reserva_confirmada) VALUES ('PRD-003', 'ALM-TRU', 4, 0, 4);
 INSERT INTO inventario.existencias (cod_producto, cod_almacen, stock_fisico, stock_reserva_temporal, stock_reserva_confirmada) VALUES ('PRD-007', 'ALM-TRU', 28, 0, 8);
 
-
---
--- Data for Name: solicitudes_reposicion; Type: TABLE DATA; Schema: compras; Owner: -
---
-
 INSERT INTO compras.solicitudes_reposicion (cod_solicitud, fecha, motivo, estado, motivo_descarte, cantidad_solicitada, cantidad_comprometida, cantidad_recibida, cod_producto, cod_almacen) VALUES ('SOL-0001', '2026-11-01 08:00:00', 'Stock bajo el punto de reorden', 'PARCIALMENTE_ATENDIDA', NULL, 20, 20, 19, 'PRD-001', 'ALM-LIM');
 INSERT INTO compras.solicitudes_reposicion (cod_solicitud, fecha, motivo, estado, motivo_descarte, cantidad_solicitada, cantidad_comprometida, cantidad_recibida, cod_producto, cod_almacen) VALUES ('SOL-0002', '2026-11-30 18:36:11.490227', 'Recomendación de IA: demanda prevista 52 u. en 14 días; stock 39; plazo del proveedor 5 días (modelo PRO-v1.3)', 'PENDIENTE', NULL, 30, 0, 0, 'PRD-001', 'ALM-TRU');
 INSERT INTO compras.solicitudes_reposicion (cod_solicitud, fecha, motivo, estado, motivo_descarte, cantidad_solicitada, cantidad_comprometida, cantidad_recibida, cod_producto, cod_almacen) VALUES ('SOL-0003', '2026-11-30 18:36:11.490227', 'Recomendación de IA: stock bajo el mínimo y demanda prevista 22 u. en 14 días (modelo PRO-v1.3)', 'PENDIENTE', NULL, 20, 0, 0, 'PRD-003', 'ALM-TRU');
@@ -145,18 +85,8 @@ INSERT INTO compras.solicitudes_reposicion (cod_solicitud, fecha, motivo, estado
 INSERT INTO compras.solicitudes_reposicion (cod_solicitud, fecha, motivo, estado, motivo_descarte, cantidad_solicitada, cantidad_comprometida, cantidad_recibida, cod_producto, cod_almacen) VALUES ('SOL-0009', '2026-11-30 19:53:39.700264', 'Recomendación de IA: Demanda prevista 0.4 u. en 4 semanas + mínimo 10 − disponible 0 − en compra 0 − ya solicitado 0 = 11 u. (modelo RSK-v1.2 sobre PRO-v1.4)', 'DESCARTADA', 'Generada por un error del modelo en pruebas: producto sin historial de ventas', 11, 0, 0, 'PRD-006', 'ALM-TRU');
 INSERT INTO compras.solicitudes_reposicion (cod_solicitud, fecha, motivo, estado, motivo_descarte, cantidad_solicitada, cantidad_comprometida, cantidad_recibida, cod_producto, cod_almacen) VALUES ('SOL-0010', '2026-11-30 19:53:39.700264', 'Recomendación de IA: Demanda prevista 0.4 u. en 4 semanas + mínimo 10 − disponible 0 − en compra 0 − ya solicitado 0 = 11 u. (modelo RSK-v1.2 sobre PRO-v1.4)', 'DESCARTADA', 'Generada por un error del modelo en pruebas: producto sin historial de ventas', 11, 0, 0, 'PRD-007', 'ALM-TRU');
 
-
---
--- Data for Name: asignaciones_reposicion; Type: TABLE DATA; Schema: compras; Owner: -
---
-
 INSERT INTO compras.asignaciones_reposicion (cod_orden, num_linea_compra, cod_solicitud, cantidad_comprometida) VALUES ('OC-0001', 1, 'SOL-0001', 20);
 INSERT INTO compras.asignaciones_reposicion (cod_orden, num_linea_compra, cod_solicitud, cantidad_comprometida) VALUES ('OC-0004', 1, 'SOL-0005', 15);
-
-
---
--- Data for Name: usuarios; Type: TABLE DATA; Schema: seguridad; Owner: -
---
 
 INSERT INTO seguridad.usuarios (cod_usuario, nombres, apellidos, correo, estado, fecha_creacion) VALUES ('USR-001', 'Ana', 'Quispe Torres', 'ana.quispe@novatech.pe', 'ACTIVO', '2026-11-02 04:37:15.975734');
 INSERT INTO seguridad.usuarios (cod_usuario, nombres, apellidos, correo, estado, fecha_creacion) VALUES ('USR-002', 'Luis', 'Mendoza Ríos', 'luis.mendoza@novatech.pe', 'ACTIVO', '2026-11-02 04:37:15.975734');
@@ -167,78 +97,33 @@ INSERT INTO seguridad.usuarios (cod_usuario, nombres, apellidos, correo, estado,
 INSERT INTO seguridad.usuarios (cod_usuario, nombres, apellidos, correo, estado, fecha_creacion) VALUES ('USR-007', 'Renato', 'Cruz Díaz', 'renato.cruz@novatech.pe', 'ACTIVO', '2026-11-30 18:36:11.490227');
 INSERT INTO seguridad.usuarios (cod_usuario, nombres, apellidos, correo, estado, fecha_creacion) VALUES ('USR-008', 'Lucía', 'Torres Vela', 'lucia.torres@novatech.pe', 'ACTIVO', '2026-11-30 19:17:00.186847');
 
-
---
--- Data for Name: decisiones_aprobacion; Type: TABLE DATA; Schema: compras; Owner: -
---
-
 INSERT INTO compras.decisiones_aprobacion (cod_decision, fecha, resultado, motivo, cod_orden, cod_usuario) VALUES ('DEC-0001', '2026-11-01 11:00:00', 'APROBADA', NULL, 'OC-0001', 'USR-002');
 INSERT INTO compras.decisiones_aprobacion (cod_decision, fecha, resultado, motivo, cod_orden, cod_usuario) VALUES ('DEC-0002', '2026-11-30 18:49:23.62965', 'APROBADA', 'Stock crítico para campaña', 'OC-0003', 'USR-006');
-
-
---
--- Data for Name: recepciones_compra; Type: TABLE DATA; Schema: compras; Owner: -
---
 
 INSERT INTO compras.recepciones_compra (cod_recepcion, fecha, cod_orden) VALUES ('REC-0001', '2026-11-06 10:00:00', 'OC-0001');
 INSERT INTO compras.recepciones_compra (cod_recepcion, fecha, cod_orden) VALUES ('REC-0002', '2026-11-30 19:32:05.174525', 'OC-0004');
 INSERT INTO compras.recepciones_compra (cod_recepcion, fecha, cod_orden) VALUES ('REC-0003', '2026-11-30 19:37:06.896414', 'OC-0003');
 
-
---
--- Data for Name: detalle_recepcion_compra; Type: TABLE DATA; Schema: compras; Owner: -
---
-
 INSERT INTO compras.detalle_recepcion_compra (cod_recepcion, num_linea, cantidad_recibida, cantidad_conforme, cantidad_defectuosa, cod_orden, num_linea_compra) VALUES ('REC-0001', 1, 20, 19, 1, 'OC-0001', 1);
 INSERT INTO compras.detalle_recepcion_compra (cod_recepcion, num_linea, cantidad_recibida, cantidad_conforme, cantidad_defectuosa, cod_orden, num_linea_compra) VALUES ('REC-0002', 1, 15, 12, 3, 'OC-0004', 1);
 INSERT INTO compras.detalle_recepcion_compra (cod_recepcion, num_linea, cantidad_recibida, cantidad_conforme, cantidad_defectuosa, cod_orden, num_linea_compra) VALUES ('REC-0003', 1, 30, 28, 2, 'OC-0003', 1);
-
-
---
--- Data for Name: incidencias_recepcion; Type: TABLE DATA; Schema: compras; Owner: -
---
 
 INSERT INTO compras.incidencias_recepcion (cod_incidencia, descripcion, fecha, cod_recepcion, num_linea_recepcion) VALUES ('INC-0001', 'Una unidad con la caja dañada.', '2026-11-02 04:37:15.975734', 'REC-0001', 1);
 INSERT INTO compras.incidencias_recepcion (cod_incidencia, descripcion, fecha, cod_recepcion, num_linea_recepcion) VALUES ('INC-0002', '3 unidades con la caja abierta y el cable dañado', '2026-11-30 19:32:05.174525', 'REC-0002', 1);
 INSERT INTO compras.incidencias_recepcion (cod_incidencia, descripcion, fecha, cod_recepcion, num_linea_recepcion) VALUES ('INC-0003', 'Dos audífonos con el estuche roto', '2026-11-30 19:37:06.896414', 'REC-0003', 1);
 
-
---
--- Data for Name: canales_comunicacion; Type: TABLE DATA; Schema: crm; Owner: -
---
-
 INSERT INTO crm.canales_comunicacion (cod_canal, nombre, estado) VALUES ('CAN-MAIL', 'Correo', 'ACTIVO');
 INSERT INTO crm.canales_comunicacion (cod_canal, nombre, estado) VALUES ('CAN-WSP', 'WhatsApp', 'ACTIVO');
 INSERT INTO crm.canales_comunicacion (cod_canal, nombre, estado) VALUES ('CAN-SMS', 'SMS', 'ACTIVO');
 
-
---
--- Data for Name: cupones; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
 INSERT INTO ventas.cupones (codigo, acumulable, estado, tipo_beneficio, valor_beneficio, fecha_hora_inicio, fecha_hora_fin, limite_total, limite_por_cliente, usos_contabilizados, monto_minimo) VALUES ('BIENVENIDA15', true, 'ACTIVO', 'IMPORTE_FIJO', 15.00, '2026-11-01 00:00:00', '2026-12-31 23:59:00', 500, 1, 2, NULL);
 INSERT INTO ventas.cupones (codigo, acumulable, estado, tipo_beneficio, valor_beneficio, fecha_hora_inicio, fecha_hora_fin, limite_total, limite_por_cliente, usos_contabilizados, monto_minimo) VALUES ('NAVIDAD25', false, 'ACTIVO', 'PORCENTUAL', 10.00, '2026-12-01 00:00:00', '2026-12-26 23:59:00', 200, 1, 0, NULL);
-
-
---
--- Data for Name: promociones; Type: TABLE DATA; Schema: ventas; Owner: -
---
 
 INSERT INTO ventas.promociones (cod_promocion, nombre, descripcion, prioridad, acumulable, estado, tipo_beneficio, valor_beneficio, fecha_hora_inicio, fecha_hora_fin, monto_minimo, cantidad_minima) VALUES ('PRM-001', 'Semana del audio', NULL, 1, true, 'ACTIVA', 'PORCENTUAL', 10.00, '2026-11-01 00:00:00', '2026-11-08 23:59:00', NULL, NULL);
 INSERT INTO ventas.promociones (cod_promocion, nombre, descripcion, prioridad, acumulable, estado, tipo_beneficio, valor_beneficio, fecha_hora_inicio, fecha_hora_fin, monto_minimo, cantidad_minima) VALUES ('PRO-0001', 'Semana del periférico', NULL, 1, true, 'ACTIVA', 'PORCENTUAL', 10.00, '2026-11-30 00:00:00', '2026-12-20 23:59:00', NULL, NULL);
 
-
---
--- Data for Name: campanias; Type: TABLE DATA; Schema: crm; Owner: -
---
-
 INSERT INTO crm.campanias (cod_campania, nombre, objetivo, contenido, estado, fecha_inicio, fecha_fin, fecha_cancelacion, motivo_cancelacion, cod_canal, cod_promocion, codigo_cupon) VALUES ('CMP-001', 'Lanzamiento audio noviembre', 'Impulsar la categoría Audio', NULL, 'EN_EJECUCION', '2026-11-01 00:00:00', '2026-11-08 00:00:00', NULL, NULL, 'CAN-WSP', 'PRM-001', NULL);
 INSERT INTO crm.campanias (cod_campania, nombre, objetivo, contenido, estado, fecha_inicio, fecha_fin, fecha_cancelacion, motivo_cancelacion, cod_canal, cod_promocion, codigo_cupon) VALUES ('CAM-0001', 'Navidad periféricos', 'Impulsar teclados y mouse en diciembre', '10 % en periféricos con NAVIDAD25', 'FINALIZADA', '2026-11-30 00:00:00', '2026-12-25 00:00:00', NULL, NULL, 'CAN-MAIL', NULL, 'NAVIDAD25');
-
-
---
--- Data for Name: clientes; Type: TABLE DATA; Schema: crm; Owner: -
---
 
 INSERT INTO crm.clientes (cod_cliente, tipo_cliente, tipo_documento, numero_documento, nombre_razon_social, correo, telefono, estado, fecha_bloqueo, motivo_bloqueo, cod_canal_preferido) VALUES ('CLI-001', 'PERSONA_NATURAL', 'DNI', '45871236', 'María Fernández Ruiz', 'maria.fernandez@mail.com', '949112233', 'ACTIVO', NULL, NULL, 'CAN-WSP');
 INSERT INTO crm.clientes (cod_cliente, tipo_cliente, tipo_documento, numero_documento, nombre_razon_social, correo, telefono, estado, fecha_bloqueo, motivo_bloqueo, cod_canal_preferido) VALUES ('CLI-002', 'EMPRESA', 'RUC', '20481234567', 'Comercial Andina S.A.C.', 'compras@andina.pe', '044223344', 'ACTIVO', NULL, NULL, 'CAN-MAIL');
@@ -277,11 +162,6 @@ INSERT INTO crm.clientes (cod_cliente, tipo_cliente, tipo_documento, numero_docu
 INSERT INTO crm.clientes (cod_cliente, tipo_cliente, tipo_documento, numero_documento, nombre_razon_social, correo, telefono, estado, fecha_bloqueo, motivo_bloqueo, cod_canal_preferido) VALUES ('CLI-035', 'PERSONA_NATURAL', 'DNI', '63266245', 'Mónica Castillo León', 'monica.castillo6245@mail.com', '998672599', 'ACTIVO', NULL, NULL, 'CAN-MAIL');
 INSERT INTO crm.clientes (cod_cliente, tipo_cliente, tipo_documento, numero_documento, nombre_razon_social, correo, telefono, estado, fecha_bloqueo, motivo_bloqueo, cod_canal_preferido) VALUES ('CLI-036', 'PERSONA_NATURAL', 'DNI', '67091971', 'Teresa Espinoza Quispe', 'teresa.espinoza1971@mail.com', '927783247', 'ACTIVO', NULL, NULL, 'CAN-MAIL');
 
-
---
--- Data for Name: direcciones_cliente; Type: TABLE DATA; Schema: crm; Owner: -
---
-
 INSERT INTO crm.direcciones_cliente (cod_cliente, num_direccion, calle, numero, distrito, ciudad, referencia, es_principal, estado) VALUES ('CLI-001', 1, 'Jr. Pizarro', '512', 'Trujillo', 'Trujillo', NULL, true, 'ACTIVA');
 INSERT INTO crm.direcciones_cliente (cod_cliente, num_direccion, calle, numero, distrito, ciudad, referencia, es_principal, estado) VALUES ('CLI-004', 1, 'Av. España', '1450', 'Trujillo', 'Trujillo', NULL, true, 'ACTIVA');
 INSERT INTO crm.direcciones_cliente (cod_cliente, num_direccion, calle, numero, distrito, ciudad, referencia, es_principal, estado) VALUES ('CLI-006', 1, 'Av. Larco 1200, Trujillo', 's/n', 'Trujillo', 'Trujillo', NULL, false, 'ACTIVA');
@@ -315,18 +195,8 @@ INSERT INTO crm.direcciones_cliente (cod_cliente, num_direccion, calle, numero, 
 INSERT INTO crm.direcciones_cliente (cod_cliente, num_direccion, calle, numero, distrito, ciudad, referencia, es_principal, estado) VALUES ('CLI-035', 1, 'Av. Mansiche', '803', 'El Porvenir', 'Trujillo', NULL, true, 'ACTIVA');
 INSERT INTO crm.direcciones_cliente (cod_cliente, num_direccion, calle, numero, distrito, ciudad, referencia, es_principal, estado) VALUES ('CLI-036', 1, 'Av. Mansiche', '1862', 'Trujillo', 'Trujillo', NULL, true, 'ACTIVA');
 
-
---
--- Data for Name: opciones_entrega; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
 INSERT INTO ventas.opciones_entrega (cod_opcion, nombre, modalidad, zona_cobertura, importe, monto_min_gratuidad, estado, cod_almacen) VALUES ('OPC-DOM-TRU', 'Delivery Trujillo', 'DOMICILIO', 'Trujillo urbano', 10.00, 200.00, 'ACTIVO', NULL);
 INSERT INTO ventas.opciones_entrega (cod_opcion, nombre, modalidad, zona_cobertura, importe, monto_min_gratuidad, estado, cod_almacen) VALUES ('OPC-RET-TRU', 'Retiro en almacén Trujillo', 'RETIRO', 'Trujillo', 0.00, NULL, 'ACTIVO', 'ALM-TRU');
-
-
---
--- Data for Name: pedidos; Type: TABLE DATA; Schema: ventas; Owner: -
---
 
 INSERT INTO ventas.pedidos (cod_pedido, fecha_creacion, modalidad_entrega, estado_pedido, estado_pago, observaciones, fecha_embalaje, fecha_entrega, referencia_entrega, canal_origen, id_externo, subtotal, descuento_total, costo_entrega, impuestos, total, fecha_cancelacion, motivo_cancelacion, cod_cliente, num_direccion, cod_opcion, cod_almacen, cod_campania) VALUES ('PED-0034', '2026-10-18 22:42:37.566961', 'DOMICILIO', 'BORRADOR', 'PENDIENTE', NULL, NULL, NULL, NULL, 'TIENDA_WEB', 'WEB-P0034', 1727.00, 0.00, 0.00, 0.00, 1727.00, NULL, NULL, 'CLI-023', 1, NULL, 'ALM-TRU', NULL);
 INSERT INTO ventas.pedidos (cod_pedido, fecha_creacion, modalidad_entrega, estado_pedido, estado_pago, observaciones, fecha_embalaje, fecha_entrega, referencia_entrega, canal_origen, id_externo, subtotal, descuento_total, costo_entrega, impuestos, total, fecha_cancelacion, motivo_cancelacion, cod_cliente, num_direccion, cod_opcion, cod_almacen, cod_campania) VALUES ('PED-0035', '2026-11-11 20:42:37.566961', 'DOMICILIO', 'PENDIENTE_PAGO', 'PENDIENTE', NULL, NULL, NULL, NULL, 'INTERNO', NULL, 788.40, 0.00, 0.00, 0.00, 788.40, NULL, NULL, 'CLI-015', 1, NULL, 'ALM-TRU', NULL);
@@ -422,43 +292,18 @@ INSERT INTO ventas.pedidos (cod_pedido, fecha_creacion, modalidad_entrega, estad
 INSERT INTO ventas.pedidos (cod_pedido, fecha_creacion, modalidad_entrega, estado_pedido, estado_pago, observaciones, fecha_embalaje, fecha_entrega, referencia_entrega, canal_origen, id_externo, subtotal, descuento_total, costo_entrega, impuestos, total, fecha_cancelacion, motivo_cancelacion, cod_cliente, num_direccion, cod_opcion, cod_almacen, cod_campania) VALUES ('PED-0092', '2026-11-29 19:42:37.566961', 'RETIRO', 'BORRADOR', 'PENDIENTE', NULL, NULL, NULL, NULL, 'TIENDA_WEB', 'WEB-P0092', 1295.90, 0.00, 0.00, 0.00, 1295.90, NULL, NULL, 'CLI-005', NULL, NULL, 'ALM-TRU', NULL);
 INSERT INTO ventas.pedidos (cod_pedido, fecha_creacion, modalidad_entrega, estado_pedido, estado_pago, observaciones, fecha_embalaje, fecha_entrega, referencia_entrega, canal_origen, id_externo, subtotal, descuento_total, costo_entrega, impuestos, total, fecha_cancelacion, motivo_cancelacion, cod_cliente, num_direccion, cod_opcion, cod_almacen, cod_campania) VALUES ('PED-0093', '2026-09-26 21:42:37.566961', 'RETIRO', 'PENDIENTE_PAGO', 'PENDIENTE', NULL, NULL, NULL, NULL, 'TIENDA_WEB', 'WEB-P0093', 2256.90, 0.00, 0.00, 0.00, 2256.90, NULL, NULL, 'CLI-026', NULL, NULL, 'ALM-TRU', NULL);
 
-
---
--- Data for Name: tickets; Type: TABLE DATA; Schema: crm; Owner: -
---
-
 INSERT INTO crm.tickets (cod_ticket, tipo, canal_origen, prioridad, estado, fecha_creacion, fecha_ultima_actualizacion, fecha_cierre, asunto, descripcion, cod_cliente, cod_pedido) VALUES ('TCK-0001', 'CONSULTA', 'WhatsApp', 'MEDIA', 'EN_ESPERA', '2026-11-02 11:00:00', '2026-11-02 11:30:00', NULL, 'Fecha de entrega', 'La clienta consulta cuándo llega su pedido.', 'CLI-001', 'PED-0001');
 INSERT INTO crm.tickets (cod_ticket, tipo, canal_origen, prioridad, estado, fecha_creacion, fecha_ultima_actualizacion, fecha_cierre, asunto, descripcion, cod_cliente, cod_pedido) VALUES ('TCK-0002', 'CONSULTA', 'WhatsApp', 'MEDIA', 'RESUELTO', '2026-11-30 18:49:58.424272', '2026-11-30 19:53:15.937156', NULL, 'Consulta por entrega', 'La clienta pregunta cuándo llega su pedido.', 'CLI-004', 'PED-0004');
 
-
---
--- Data for Name: asignaciones_ticket; Type: TABLE DATA; Schema: crm; Owner: -
---
-
 INSERT INTO crm.asignaciones_ticket (cod_ticket, num_asignacion, fecha_asignacion, cod_usuario) VALUES ('TCK-0001', 1, '2026-11-02 04:37:15.975734', 'USR-003');
 INSERT INTO crm.asignaciones_ticket (cod_ticket, num_asignacion, fecha_asignacion, cod_usuario) VALUES ('TCK-0002', 1, '2026-11-30 19:53:13.907331', 'USR-007');
-
-
---
--- Data for Name: campania_producto; Type: TABLE DATA; Schema: crm; Owner: -
---
 
 INSERT INTO crm.campania_producto (cod_campania, cod_producto) VALUES ('CMP-001', 'PRD-001');
 INSERT INTO crm.campania_producto (cod_campania, cod_producto) VALUES ('CAM-0001', 'PRD-003');
 INSERT INTO crm.campania_producto (cod_campania, cod_producto) VALUES ('CAM-0001', 'PRD-004');
 
-
---
--- Data for Name: envios_campania; Type: TABLE DATA; Schema: crm; Owner: -
---
-
 INSERT INTO crm.envios_campania (cod_campania, cod_cliente, fecha_hora, estado_envio, respuesta_canal) VALUES ('CMP-001', 'CLI-001', '2026-11-01 10:00:00', 'ENVIADO', NULL);
 INSERT INTO crm.envios_campania (cod_campania, cod_cliente, fecha_hora, estado_envio, respuesta_canal) VALUES ('CAM-0001', 'CLI-002', '2026-11-30 19:53:12.77994', 'ENVIADO', 'Entregado (envío simulado en el prototipo)');
-
-
---
--- Data for Name: preferencias_contacto; Type: TABLE DATA; Schema: crm; Owner: -
---
 
 INSERT INTO crm.preferencias_contacto (cod_cliente, cod_canal, acepta, origen, fecha_hora) VALUES ('CLI-001', 'CAN-WSP', true, 'Formulario web', '2026-11-02 04:37:15.975734');
 INSERT INTO crm.preferencias_contacto (cod_cliente, cod_canal, acepta, origen, fecha_hora) VALUES ('CLI-001', 'CAN-MAIL', false, 'Formulario web', '2026-11-02 04:37:15.975734');
@@ -521,34 +366,14 @@ INSERT INTO crm.preferencias_contacto (cod_cliente, cod_canal, acepta, origen, f
 INSERT INTO crm.preferencias_contacto (cod_cliente, cod_canal, acepta, origen, fecha_hora) VALUES ('CLI-036', 'CAN-MAIL', true, 'Procedimiento de población', '2026-12-01 22:42:37.566961');
 INSERT INTO crm.preferencias_contacto (cod_cliente, cod_canal, acepta, origen, fecha_hora) VALUES ('CLI-036', 'CAN-WSP', true, 'Procedimiento de población', '2026-12-01 22:42:37.566961');
 
-
---
--- Data for Name: resoluciones_ticket; Type: TABLE DATA; Schema: crm; Owner: -
---
-
 INSERT INTO crm.resoluciones_ticket (cod_ticket, num_resolucion, fecha, descripcion_solucion, operaciones_relacionadas, cod_usuario) VALUES ('TCK-0002', 1, '2026-11-30 19:53:15.937156', 'Se explicó la garantía de 12 meses y se envió el certificado', NULL, 'USR-004');
-
-
---
--- Data for Name: seguimientos_ticket; Type: TABLE DATA; Schema: crm; Owner: -
---
 
 INSERT INTO crm.seguimientos_ticket (cod_ticket, num_seguimiento, fecha, comentario, accion, estado_nuevo, cod_usuario) VALUES ('TCK-0001', 1, '2026-11-02 11:30:00', 'Se informó la fecha estimada de entrega.', 'Respuesta al cliente', 'EN_ESPERA', 'USR-003');
 INSERT INTO crm.seguimientos_ticket (cod_ticket, num_seguimiento, fecha, comentario, accion, estado_nuevo, cod_usuario) VALUES ('TCK-0002', 1, '2026-11-30 18:49:59.331704', 'Su pedido salió con Olva, guía OLV-55821.', 'RESPUESTA', 'RESUELTO', 'USR-007');
 INSERT INTO crm.seguimientos_ticket (cod_ticket, num_seguimiento, fecha, comentario, accion, estado_nuevo, cod_usuario) VALUES ('TCK-0002', 2, '2026-11-30 19:53:14.809394', 'El cliente indica que aún tiene dudas sobre la garantía', 'REAPERTURA', 'ABIERTO', 'USR-004');
 INSERT INTO crm.seguimientos_ticket (cod_ticket, num_seguimiento, fecha, comentario, accion, estado_nuevo, cod_usuario) VALUES ('TCK-0002', 3, '2026-11-30 19:53:15.937156', 'Se explicó la garantía de 12 meses y se envió el certificado', 'RESOLUCION', 'RESUELTO', 'USR-004');
 
-
---
--- Data for Name: cuentas_bancarias; Type: TABLE DATA; Schema: finanzas; Owner: -
---
-
 INSERT INTO finanzas.cuentas_bancarias (cod_cuenta_bancaria, banco, numero, tipo, nombre_identificador, estado) VALUES ('CTA-BCP-01', 'BCP', '570-2233445-0-12', 'CORRIENTE', 'Cuenta recaudadora', 'ACTIVA');
-
-
---
--- Data for Name: operaciones_financieras; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.operaciones_financieras (cod_operacion, fecha, importe, sentido, metodo, referencia, tipo_operacion, cod_cuenta_bancaria) VALUES ('OPF-0001', '2026-11-01 12:05:00', 165.91, 'INGRESO', 'TARJETA', 'IZI-77812', 'TRANSACCION_PAGO', 'CTA-BCP-01');
 INSERT INTO finanzas.operaciones_financieras (cod_operacion, fecha, importe, sentido, metodo, referencia, tipo_operacion, cod_cuenta_bancaria) VALUES ('OPF-0002', '2026-11-07 09:00:00', 2090.00, 'EGRESO', 'TRANSFERENCIA', 'TRF-90011', 'PAGO_PROVEEDOR', 'CTA-BCP-01');
@@ -619,50 +444,20 @@ INSERT INTO finanzas.operaciones_financieras (cod_operacion, fecha, importe, sen
 INSERT INTO finanzas.operaciones_financieras (cod_operacion, fecha, importe, sentido, metodo, referencia, tipo_operacion, cod_cuenta_bancaria) VALUES ('OPF-0067', '2026-10-12 21:02:37.566961', 1706.40, 'INGRESO', 'BILLETERA', 'POB-0088', 'TRANSACCION_PAGO', 'CTA-BCP-01');
 INSERT INTO finanzas.operaciones_financieras (cod_operacion, fecha, importe, sentido, metodo, referencia, tipo_operacion, cod_cuenta_bancaria) VALUES ('OPF-0068', '2026-11-01 17:02:37.566961', 816.90, 'INGRESO', 'BILLETERA', 'POB-0089', 'TRANSACCION_PAGO', 'CTA-BCP-01');
 
-
---
--- Data for Name: solicitudes_devolucion; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
 INSERT INTO ventas.solicitudes_devolucion (cod_devolucion, fecha, motivo, descripcion, estado, cod_pedido) VALUES ('DEV-0001', '2026-11-04 10:00:00', 'Producto con falla de fábrica', NULL, 'SOLICITADA', 'PED-0001');
 INSERT INTO ventas.solicitudes_devolucion (cod_devolucion, fecha, motivo, descripcion, estado, cod_pedido) VALUES ('DEV-0002', '2026-11-30 19:52:50.239594', 'Producto defectuoso', 'El teclado tiene teclas que no responden', 'PROCESADA', 'PED-0004');
 
-
---
--- Data for Name: reembolsos; Type: TABLE DATA; Schema: finanzas; Owner: -
---
-
 INSERT INTO finanzas.reembolsos (cod_reembolso, origen, importe_original, importe_reembolsado, estado, cod_pedido, cod_devolucion) VALUES ('RMB-0001', 'DEVOLUCION', 210.97, 210.97, 'REEMBOLSADO', 'PED-0004', 'DEV-0002');
-
-
---
--- Data for Name: abonos_reembolso; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.abonos_reembolso (cod_operacion, cod_reembolso) VALUES ('OPF-0009', 'RMB-0001');
 
-
---
--- Data for Name: comprobantes; Type: TABLE DATA; Schema: finanzas; Owner: -
---
-
 INSERT INTO finanzas.comprobantes (cod_comprobante, tipo, serie, numero, fecha, subtotal, descuentos, impuestos, total, cod_pedido, cod_comprobante_ref) VALUES ('CMPV-0001', 'BOLETA', 'B001', '00000125', '2026-11-01 12:10:00', 140.60, 33.99, 25.31, 165.91, 'PED-0001', NULL);
 INSERT INTO finanzas.comprobantes (cod_comprobante, tipo, serie, numero, fecha, subtotal, descuentos, impuestos, total, cod_pedido, cod_comprobante_ref) VALUES ('CPE-0001', 'BOLETA', 'B001', '000002', '2026-11-30 18:49:00.116789', 333.81, 15.00, 60.09, 393.90, 'PED-0004', NULL);
-
-
---
--- Data for Name: importaciones_bancarias; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.importaciones_bancarias (cod_importacion, fecha_desde, fecha_hasta, fecha_carga, resultado_validacion, cod_cuenta_bancaria) VALUES ('IMP-0001', '2026-11-01', '2026-11-07', '2026-11-02 04:37:15.975734', 'Válida', 'CTA-BCP-01');
 INSERT INTO finanzas.importaciones_bancarias (cod_importacion, fecha_desde, fecha_hasta, fecha_carga, resultado_validacion, cod_cuenta_bancaria) VALUES ('IMP-0002', '2026-11-15', '2026-11-30', '2026-11-30 18:36:11.490227', 'Válida', 'CTA-BCP-01');
 INSERT INTO finanzas.importaciones_bancarias (cod_importacion, fecha_desde, fecha_hasta, fecha_carga, resultado_validacion, cod_cuenta_bancaria) VALUES ('IMP-0003', '2026-11-30', '2026-11-30', '2026-11-30 19:53:28.693382', 'Válida: 2 movimientos · extracto_dic.csv', 'CTA-BCP-01');
 INSERT INTO finanzas.importaciones_bancarias (cod_importacion, fecha_desde, fecha_hasta, fecha_carga, resultado_validacion, cod_cuenta_bancaria) VALUES ('IMP-0004', '2026-11-30', '2026-11-30', '2026-11-30 21:02:22.303931', 'Válida: 2 movimientos · extracto_prueba.csv', 'CTA-BCP-01');
-
-
---
--- Data for Name: movimientos_bancarios; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.movimientos_bancarios (cod_movimiento_bancario, fecha, concepto, importe, sentido, referencia, estado_conciliacion, cod_importacion) VALUES ('MBK-0001', '2026-11-02 00:00:00', 'Abono pasarela IZI', 165.91, 'INGRESO', 'IZI-77812', 'CONCILIADO', 'IMP-0001');
 INSERT INTO finanzas.movimientos_bancarios (cod_movimiento_bancario, fecha, concepto, importe, sentido, referencia, estado_conciliacion, cod_importacion) VALUES ('MBK-0002', '2026-11-07 00:00:00', 'Pago a proveedor TecnoSur', 2090.00, 'EGRESO', 'TRF-90011', 'CONCILIADO', 'IMP-0001');
@@ -673,20 +468,10 @@ INSERT INTO finanzas.movimientos_bancarios (cod_movimiento_bancario, fecha, conc
 INSERT INTO finanzas.movimientos_bancarios (cod_movimiento_bancario, fecha, concepto, importe, sentido, referencia, estado_conciliacion, cod_importacion) VALUES ('MBK-0007', '2026-11-30 00:00:00', 'Abono transferencia D. SALAS', 219.00, 'INGRESO', 'TRF-77001', 'PENDIENTE', 'IMP-0004');
 INSERT INTO finanzas.movimientos_bancarios (cod_movimiento_bancario, fecha, concepto, importe, sentido, referencia, estado_conciliacion, cod_importacion) VALUES ('MBK-0008', '2026-11-30 00:00:00', 'Comisión mantenimiento diciembre', 15.00, 'EGRESO', NULL, 'PENDIENTE', 'IMP-0004');
 
-
---
--- Data for Name: conciliaciones; Type: TABLE DATA; Schema: finanzas; Owner: -
---
-
 INSERT INTO finanzas.conciliaciones (cod_conciliacion, importe_conciliado, fecha, estado, motivo_reversion, cod_movimiento_bancario, cod_operacion) VALUES ('CON-0001', 165.91, '2026-11-02 04:37:15.975734', 'VIGENTE', NULL, 'MBK-0001', 'OPF-0001');
 INSERT INTO finanzas.conciliaciones (cod_conciliacion, importe_conciliado, fecha, estado, motivo_reversion, cod_movimiento_bancario, cod_operacion) VALUES ('CON-0002', 2090.00, '2026-11-02 04:37:15.975734', 'VIGENTE', NULL, 'MBK-0002', 'OPF-0002');
 INSERT INTO finanzas.conciliaciones (cod_conciliacion, importe_conciliado, fecha, estado, motivo_reversion, cod_movimiento_bancario, cod_operacion) VALUES ('CON-0003', 18.00, '2026-11-30 18:49:26.935555', 'VIGENTE', NULL, 'MBK-0004', 'OPF-0004');
 INSERT INTO finanzas.conciliaciones (cod_conciliacion, importe_conciliado, fecha, estado, motivo_reversion, cod_movimiento_bancario, cod_operacion) VALUES ('CON-0004', 7.50, '2026-11-30 19:54:17.550377', 'VIGENTE', NULL, 'MBK-0006', 'OPF-0010');
-
-
---
--- Data for Name: facturas_proveedor; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.facturas_proveedor (cod_factura_proveedor, archivo, numero, fecha_emision, fecha_vencimiento, subtotal, impuestos, total, estado, diferencias, motivo_rechazo, ruc, cod_orden) VALUES ('FAC-0001', NULL, 'F001-00004521', '2026-11-06', '2026-12-06', 2090.00, 376.20, 2466.20, 'VALIDADA', NULL, NULL, '20512345678', 'OC-0001');
 INSERT INTO finanzas.facturas_proveedor (cod_factura_proveedor, archivo, numero, fecha_emision, fecha_vencimiento, subtotal, impuestos, total, estado, diferencias, motivo_rechazo, ruc, cod_orden) VALUES ('FAC-0002', NULL, 'F001-7146755', '2026-11-30', '2026-12-30', 660.00, 118.80, 778.80, 'RECHAZADA', 'Línea 1 (PRD-004): precio facturado S/ 55.00 y en la orden S/ 51.00', 'Precio distinto al pactado en la orden', '20512345678', 'OC-0004');
@@ -694,60 +479,25 @@ INSERT INTO finanzas.facturas_proveedor (cod_factura_proveedor, archivo, numero,
 INSERT INTO finanzas.facturas_proveedor (cod_factura_proveedor, archivo, numero, fecha_emision, fecha_vencimiento, subtotal, impuestos, total, estado, diferencias, motivo_rechazo, ruc, cod_orden) VALUES ('FAC-0004', NULL, 'F001-7173554', '2026-11-30', '2026-12-30', 612.00, 110.16, 722.16, 'VALIDADA', NULL, NULL, '20512345678', 'OC-0004');
 INSERT INTO finanzas.facturas_proveedor (cod_factura_proveedor, archivo, numero, fecha_emision, fecha_vencimiento, subtotal, impuestos, total, estado, diferencias, motivo_rechazo, ruc, cod_orden) VALUES ('FAC-0005', NULL, 'F002-00000981', '2026-11-30', '2026-12-30', 3080.00, 554.40, 3634.40, 'VALIDADA', NULL, NULL, '20512345678', 'OC-0003');
 
-
---
--- Data for Name: cuentas_por_pagar; Type: TABLE DATA; Schema: finanzas; Owner: -
---
-
 INSERT INTO finanzas.cuentas_por_pagar (cod_cuenta_pagar, importe, vencimiento, saldo_pendiente, estado, cod_factura_proveedor) VALUES ('CXP-0001', 2466.20, '2026-12-06', 376.20, 'PARCIALMENTE_PAGADA', 'FAC-0001');
 INSERT INTO finanzas.cuentas_por_pagar (cod_cuenta_pagar, importe, vencimiento, saldo_pendiente, estado, cod_factura_proveedor) VALUES ('CXP-0002', 722.16, '2026-12-30', 0.00, 'PAGADA', 'FAC-0004');
 INSERT INTO finanzas.cuentas_por_pagar (cod_cuenta_pagar, importe, vencimiento, saldo_pendiente, estado, cod_factura_proveedor) VALUES ('CXP-0003', 3634.40, '2026-12-30', 2134.40, 'PARCIALMENTE_PAGADA', 'FAC-0005');
 
-
---
--- Data for Name: detalle_comprobante; Type: TABLE DATA; Schema: finanzas; Owner: -
---
-
 INSERT INTO finanzas.detalle_comprobante (cod_comprobante, num_linea, cantidad, precio, descuento, cod_producto) VALUES ('CMPV-0001', 1, 1.00, 189.90, 33.99, 'PRD-001');
-
-
---
--- Data for Name: detalle_factura; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.detalle_factura (cod_factura_proveedor, num_linea, cantidad, precio, cod_orden, num_linea_compra) VALUES ('FAC-0001', 1, 19.00, 110.00, 'OC-0001', 1);
 INSERT INTO finanzas.detalle_factura (cod_factura_proveedor, num_linea, cantidad, precio, cod_orden, num_linea_compra) VALUES ('FAC-0004', 1, 12.00, 51.00, 'OC-0004', 1);
 INSERT INTO finanzas.detalle_factura (cod_factura_proveedor, num_linea, cantidad, precio, cod_orden, num_linea_compra) VALUES ('FAC-0005', 1, 28.00, 110.00, 'OC-0003', 1);
 
-
---
--- Data for Name: diferencias_conciliacion; Type: TABLE DATA; Schema: finanzas; Owner: -
---
-
 INSERT INTO finanzas.diferencias_conciliacion (cod_diferencia, tipo, saldo_diferencia, estado, forma_resolucion, motivo_resolucion, fecha_resolucion, cod_movimiento_bancario, cod_operacion) VALUES ('DIF-0001', 'SOLO_BANCO', 7.50, 'RESUELTA', 'REGISTRAR_OPERACION', 'Cargo de ITF del banco no registrado en el ERP', '2026-11-30 19:54:17.550377', 'MBK-0006', 'OPF-0010');
-
-
---
--- Data for Name: otros_movimientos_financieros; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.otros_movimientos_financieros (cod_operacion, categoria, concepto, observacion) VALUES ('OPF-0007', 'Servicios', 'Hosting y dominio', NULL);
 INSERT INTO finanzas.otros_movimientos_financieros (cod_operacion, categoria, concepto, observacion) VALUES ('OPF-0010', 'Gastos bancarios', 'ITF y portes', 'Cargo de ITF del banco no registrado en el ERP');
-
-
---
--- Data for Name: pagos_proveedor; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.pagos_proveedor (cod_operacion, cod_cuenta_pagar) VALUES ('OPF-0002', 'CXP-0001');
 INSERT INTO finanzas.pagos_proveedor (cod_operacion, cod_cuenta_pagar) VALUES ('OPF-0005', 'CXP-0002');
 INSERT INTO finanzas.pagos_proveedor (cod_operacion, cod_cuenta_pagar) VALUES ('OPF-0006', 'CXP-0002');
 INSERT INTO finanzas.pagos_proveedor (cod_operacion, cod_cuenta_pagar) VALUES ('OPF-0008', 'CXP-0003');
-
-
---
--- Data for Name: transacciones_pago; Type: TABLE DATA; Schema: finanzas; Owner: -
---
 
 INSERT INTO finanzas.transacciones_pago (cod_operacion, canal, id_externo, estado, cod_pedido) VALUES ('OPF-0001', 'Pasarela web', 'IZI-77812', 'PAGADO', 'PED-0001');
 INSERT INTO finanzas.transacciones_pago (cod_operacion, canal, id_externo, estado, cod_pedido) VALUES ('OPF-0003', 'ERP · registro manual', 'IZI-90001', 'PAGADO', 'PED-0004');
@@ -810,11 +560,6 @@ INSERT INTO finanzas.transacciones_pago (cod_operacion, canal, id_externo, estad
 INSERT INTO finanzas.transacciones_pago (cod_operacion, canal, id_externo, estado, cod_pedido) VALUES ('OPF-0067', 'Pasarela web', 'POB-0088', 'PAGADO', 'PED-0088');
 INSERT INTO finanzas.transacciones_pago (cod_operacion, canal, id_externo, estado, cod_pedido) VALUES ('OPF-0068', 'Pasarela web', 'POB-0089', 'PAGADO', 'PED-0089');
 
-
---
--- Data for Name: flujo_historico; Type: TABLE DATA; Schema: ia; Owner: -
---
-
 INSERT INTO ia.flujo_historico (semana, ingresos, egresos) VALUES ('2026-11-23', 13241.80, 10409.32);
 INSERT INTO ia.flujo_historico (semana, ingresos, egresos) VALUES ('2026-11-16', 13474.40, 9528.51);
 INSERT INTO ia.flujo_historico (semana, ingresos, egresos) VALUES ('2026-11-09', 12858.15, 15332.51);
@@ -831,11 +576,6 @@ INSERT INTO ia.flujo_historico (semana, ingresos, egresos) VALUES ('2026-08-31',
 INSERT INTO ia.flujo_historico (semana, ingresos, egresos) VALUES ('2026-08-24', 8754.15, 6904.71);
 INSERT INTO ia.flujo_historico (semana, ingresos, egresos) VALUES ('2026-08-17', 9211.30, 6144.83);
 INSERT INTO ia.flujo_historico (semana, ingresos, egresos) VALUES ('2026-08-10', 10124.11, 5926.03);
-
-
---
--- Data for Name: resultados; Type: TABLE DATA; Schema: ia; Owner: -
---
 
 INSERT INTO ia.resultados (cod_resultado, fecha, funcion, modelo, version, entrada, salida, cod_usuario, revision, comentario_revision, revisado_por) OVERRIDING SYSTEM VALUE VALUES (1, '2026-11-30 19:53:09.399524', 'Audiencia recomendada CAM-0001', 'RFM por reglas', 'SEG-v1.0', '{"campania": "CAM-0001"}', '[{"cod": "CLI-002", "puntaje": 0.44}]', 'USR-004', 'INFORMATIVA', NULL, NULL);
 INSERT INTO ia.resultados (cod_resultado, fecha, funcion, modelo, version, entrada, salida, cod_usuario, revision, comentario_revision, revisado_por) OVERRIDING SYSTEM VALUE VALUES (2, '2026-11-30 19:53:39.700264', 'Recomendación de compras', 'Reglas de cobertura de stock', 'RSK-v1.2', '{"productos": 5}', '{"detalle": [{"cod": "PRD-002", "nombre": "Cable USB-C 1 m", "almacen": "ALM-TRU", "cantidad": 269, "explicacion": "Demanda prevista 313.6 u. en 4 semanas + mínimo 50 − disponible 95 − en compra 0 − ya solicitado 0 = 269 u."}, {"cod": "PRD-003", "nombre": "Teclado mecánico", "almacen": "ALM-TRU", "cantidad": 62, "explicacion": "Demanda prevista 83.6 u. en 4 semanas + mínimo 15 − disponible 17 − en compra 0 − ya solicitado 20 = 62 u."}, {"cod": "PRD-004", "nombre": "Mouse ergonómico", "almacen": "ALM-TRU", "cantidad": 34, "explicacion": "Demanda prevista 50.4 u. en 4 semanas + mínimo 10 − disponible 12 − en compra 0 − ya solicitado 15 = 34 u."}, {"cod": "PRD-006", "nombre": "SSD NVMe 1 TB", "almacen": "ALM-TRU", "cantidad": 11, "explicacion": "Demanda prevista 0.4 u. en 4 semanas + mínimo 10 − disponible 0 − en compra 0 − ya solicitado 0 = 11 u."}, {"cod": "PRD-007", "nombre": "Webcam Full HD", "almacen": "ALM-TRU", "cantidad": 11, "explicacion": "Demanda prevista 0.4 u. en 4 semanas + mínimo 10 − disponible 0 − en compra 0 − ya solicitado 0 = 11 u."}], "solicitudes": ["SOL-0006", "SOL-0007", "SOL-0008", "SOL-0009", "SOL-0010"]}', 'USR-004', 'PENDIENTE', NULL, NULL);
@@ -855,11 +595,6 @@ INSERT INTO ia.resultados (cod_resultado, fecha, funcion, modelo, version, entra
 INSERT INTO ia.resultados (cod_resultado, fecha, funcion, modelo, version, entrada, salida, cod_usuario, revision, comentario_revision, revisado_por) OVERRIDING SYSTEM VALUE VALUES (16, '2026-11-30 20:03:50.687058', 'Asistente del ERP', 'Intenciones + consultas al ERP', 'AST-v1.0', '{"pregunta": "¿Cuánto stock hay de mouse ergonómico?"}', '{"fuentes": ["M2 Existencias"], "respuesta": "Mouse ergonómico: 12 unidades disponibles (Almacén Central Trujillo: 12)."}', 'USR-004', 'INFORMATIVA', NULL, NULL);
 INSERT INTO ia.resultados (cod_resultado, fecha, funcion, modelo, version, entrada, salida, cod_usuario, revision, comentario_revision, revisado_por) OVERRIDING SYSTEM VALUE VALUES (17, '2026-11-30 20:03:54.834639', 'Asistente del ERP', 'Intenciones + consultas al ERP', 'AST-v1.0', '{"pregunta": "¿cómo va el PED-0005?"}', '{"fuentes": ["M1 Pedidos y Ventas", "M4 Cobros"], "respuesta": "El pedido PED-0005 de Comercial Andina S.A.C. está «Borrador», con pago pendiente y un total de S/ 421.11."}', 'USR-004', 'INFORMATIVA', NULL, NULL);
 INSERT INTO ia.resultados (cod_resultado, fecha, funcion, modelo, version, entrada, salida, cod_usuario, revision, comentario_revision, revisado_por) OVERRIDING SYSTEM VALUE VALUES (18, '2026-11-30 21:01:31.911229', 'Asistente del ERP', 'Intenciones + consultas al ERP', 'AST-v1.0', '{"pregunta": "¿cuánto stock hay de monitor?"}', '{"fuentes": ["M2 Existencias"], "respuesta": "Monitor 24 pulgadas: 11 unidades disponibles (Almacén Central Trujillo: 11)."}', 'USR-004', 'INFORMATIVA', NULL, NULL);
-
-
---
--- Data for Name: ventas_historicas; Type: TABLE DATA; Schema: ia; Owner: -
---
 
 INSERT INTO ia.ventas_historicas (semana, cod_producto, cantidad) VALUES ('2026-11-23', 'PRD-001', 39);
 INSERT INTO ia.ventas_historicas (semana, cod_producto, cantidad) VALUES ('2026-11-23', 'PRD-002', 72);
@@ -942,17 +677,7 @@ INSERT INTO ia.ventas_historicas (semana, cod_producto, cantidad) VALUES ('2026-
 INSERT INTO ia.ventas_historicas (semana, cod_producto, cantidad) VALUES ('2026-08-10', 'PRD-004', 9);
 INSERT INTO ia.ventas_historicas (semana, cod_producto, cantidad) VALUES ('2026-08-10', 'PRD-005', 3);
 
-
---
--- Data for Name: conteos_fisicos; Type: TABLE DATA; Schema: inventario; Owner: -
---
-
 INSERT INTO inventario.conteos_fisicos (cod_conteo, fecha, cantidad_contada, stock_registrado, observacion, estado, cod_producto, cod_almacen) VALUES ('CNT-0001', '2026-11-30 19:52:59.072675', 95, 100, 'Conteo cíclico de fin de mes', 'CONFIRMADO', 'PRD-002', 'ALM-TRU');
-
-
---
--- Data for Name: despachos; Type: TABLE DATA; Schema: inventario; Owner: -
---
 
 INSERT INTO inventario.despachos (cod_despacho, fecha, transportista, referencia_seguimiento, cod_pedido) VALUES ('DSP-0001', '2026-11-02 09:00:00', 'Olva Courier', 'OLV-552310', 'PED-0001');
 INSERT INTO inventario.despachos (cod_despacho, fecha, transportista, referencia_seguimiento, cod_pedido) VALUES ('DES-0001', '2026-11-30 18:49:05.353049', 'Olva Courier', 'OLV-55821', 'PED-0004');
@@ -1005,11 +730,6 @@ INSERT INTO inventario.despachos (cod_despacho, fecha, transportista, referencia
 INSERT INTO inventario.despachos (cod_despacho, fecha, transportista, referencia_seguimiento, cod_pedido) VALUES ('DES-0048', '2026-11-22 23:42:37.566961', 'Olva Courier', 'GUIA-0087', 'PED-0087');
 INSERT INTO inventario.despachos (cod_despacho, fecha, transportista, referencia_seguimiento, cod_pedido) VALUES ('DES-0049', '2026-10-14 00:42:37.566961', 'Serpost', 'GUIA-0088', 'PED-0088');
 INSERT INTO inventario.despachos (cod_despacho, fecha, transportista, referencia_seguimiento, cod_pedido) VALUES ('DES-0050', '2026-11-02 20:42:37.566961', 'Serpost', 'GUIA-0089', 'PED-0089');
-
-
---
--- Data for Name: detalle_pedido; Type: TABLE DATA; Schema: ventas; Owner: -
---
 
 INSERT INTO ventas.detalle_pedido (cod_pedido, num_linea, cantidad_solicitada, precio_unitario, cantidad_preparada, cod_producto) VALUES ('PED-0001', 1, 1, 189.90, 0, 'PRD-001');
 INSERT INTO ventas.detalle_pedido (cod_pedido, num_linea, cantidad_solicitada, precio_unitario, cantidad_preparada, cod_producto) VALUES ('PED-0002', 1, 2, 29.90, 0, 'PRD-002');
@@ -1206,41 +926,16 @@ INSERT INTO ventas.detalle_pedido (cod_pedido, num_linea, cantidad_solicitada, p
 INSERT INTO ventas.detalle_pedido (cod_pedido, num_linea, cantidad_solicitada, precio_unitario, cantidad_preparada, cod_producto) VALUES ('PED-0093', 1, 3, 689.00, 0, 'PRD-005');
 INSERT INTO ventas.detalle_pedido (cod_pedido, num_linea, cantidad_solicitada, precio_unitario, cantidad_preparada, cod_producto) VALUES ('PED-0093', 2, 1, 189.90, 0, 'PRD-001');
 
-
---
--- Data for Name: detalle_devolucion; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
 INSERT INTO ventas.detalle_devolucion (cod_devolucion, num_linea, cantidad_solicitada, cantidad_recibida, cod_pedido, num_linea_pedido) VALUES ('DEV-0001', 1, 1, 0, 'PED-0001', 1);
 INSERT INTO ventas.detalle_devolucion (cod_devolucion, num_linea, cantidad_solicitada, cantidad_recibida, cod_pedido, num_linea_pedido) VALUES ('DEV-0002', 1, 1, 1, 'PED-0004', 2);
 
-
---
--- Data for Name: recepciones_devolucion; Type: TABLE DATA; Schema: inventario; Owner: -
---
-
 INSERT INTO inventario.recepciones_devolucion (cod_recepcion_dev, fecha, cantidad_recibida, condicion, cod_devolucion, num_linea, cod_almacen) VALUES ('RDV-0001', '2026-11-30 19:52:52.27254', 1, 'REINTEGRABLE', 'DEV-0002', 1, 'ALM-TRU');
-
-
---
--- Data for Name: sugerencias_transferencia; Type: TABLE DATA; Schema: inventario; Owner: -
---
 
 INSERT INTO inventario.sugerencias_transferencia (cod_sugerencia, cantidad_sugerida, motivo, estado, cod_producto, cod_almacen_origen, cod_almacen_destino) VALUES ('SUG-0001', 20, 'Lima Norte sin stock de cables', 'ACEPTADA', 'PRD-002', 'ALM-TRU', 'ALM-LIM');
 INSERT INTO inventario.sugerencias_transferencia (cod_sugerencia, cantidad_sugerida, motivo, estado, cod_producto, cod_almacen_origen, cod_almacen_destino) VALUES ('SUG-0002', 12, 'Almacén Lima Norte tiene 20 u. disponibles y el Almacén Central solo cubre 0.8 semanas; mover 12 u. evita una compra urgente.', 'PENDIENTE', 'PRD-003', 'ALM-LIM', 'ALM-TRU');
 
-
---
--- Data for Name: transferencias; Type: TABLE DATA; Schema: inventario; Owner: -
---
-
 INSERT INTO inventario.transferencias (cod_transferencia, cantidad, fecha, referencia, motivo, estado, cod_producto, cod_almacen_origen, cod_almacen_destino, cod_sugerencia) VALUES ('TRF-0001', 20, '2026-11-02 04:37:15.975734', NULL, 'Reposición de cables en Lima', 'CONFIRMADA', 'PRD-002', 'ALM-TRU', 'ALM-LIM', 'SUG-0001');
 INSERT INTO inventario.transferencias (cod_transferencia, cantidad, fecha, referencia, motivo, estado, cod_producto, cod_almacen_origen, cod_almacen_destino, cod_sugerencia) VALUES ('TRF-0002', 5, '2026-11-30 19:53:01.101443', NULL, 'Reforzar stock de Trujillo', 'CONFIRMADA', 'PRD-003', 'ALM-LIM', 'ALM-TRU', NULL);
-
-
---
--- Data for Name: movimientos_inventario; Type: TABLE DATA; Schema: inventario; Owner: -
---
 
 INSERT INTO inventario.movimientos_inventario (cod_movimiento, tipo, cantidad, fecha, motivo, referencia, observacion, saldo_resultante, origen, cod_producto, cod_almacen, cod_transferencia, cod_conteo, cod_despacho, cod_recepcion_dev, cod_recepcion_compra, num_linea_recepcion) VALUES ('MOV-0001', 'ENTRADA', 40, '2026-11-02 04:37:15.975734', 'Inventario inicial', NULL, NULL, 40, 'MANUAL', 'PRD-001', 'ALM-TRU', NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO inventario.movimientos_inventario (cod_movimiento, tipo, cantidad, fecha, motivo, referencia, observacion, saldo_resultante, origen, cod_producto, cod_almacen, cod_transferencia, cod_conteo, cod_despacho, cod_recepcion_dev, cod_recepcion_compra, num_linea_recepcion) VALUES ('MOV-0002', 'ENTRADA', 120, '2026-11-02 04:37:15.975734', 'Inventario inicial', NULL, NULL, 120, 'MANUAL', 'PRD-002', 'ALM-TRU', NULL, NULL, NULL, NULL, NULL, NULL);
@@ -1374,11 +1069,6 @@ INSERT INTO inventario.movimientos_inventario (cod_movimiento, tipo, cantidad, f
 INSERT INTO inventario.movimientos_inventario (cod_movimiento, tipo, cantidad, fecha, motivo, referencia, observacion, saldo_resultante, origen, cod_producto, cod_almacen, cod_transferencia, cod_conteo, cod_despacho, cod_recepcion_dev, cod_recepcion_compra, num_linea_recepcion) VALUES ('MOV-A00000142', 'SALIDA', 3, '2026-12-01 22:42:37.566961', 'Despacho del pedido PED-0089', NULL, NULL, 4, 'DESPACHO', 'PRD-003', 'ALM-TRU', NULL, NULL, 'DES-0050', NULL, NULL, NULL);
 INSERT INTO inventario.movimientos_inventario (cod_movimiento, tipo, cantidad, fecha, motivo, referencia, observacion, saldo_resultante, origen, cod_producto, cod_almacen, cod_transferencia, cod_conteo, cod_despacho, cod_recepcion_dev, cod_recepcion_compra, num_linea_recepcion) VALUES ('MOV-A00000143', 'SALIDA', 1, '2026-12-01 22:42:37.566961', 'Despacho del pedido PED-0089', NULL, NULL, 28, 'DESPACHO', 'PRD-007', 'ALM-TRU', NULL, NULL, 'DES-0050', NULL, NULL, NULL);
 
-
---
--- Data for Name: reservas; Type: TABLE DATA; Schema: inventario; Owner: -
---
-
 INSERT INTO inventario.reservas (cod_reserva, tipo, cantidad, fecha_creacion, fecha_vencimiento, estado, cod_producto, cod_almacen, cod_pedido, num_linea) VALUES ('RES-PED-0014-3', 'CONFIRMADA', 3, '2026-11-30 21:11:44.52928', NULL, 'CONSUMIDA', 'PRD-007', 'ALM-TRU', 'PED-0014', 3);
 INSERT INTO inventario.reservas (cod_reserva, tipo, cantidad, fecha_creacion, fecha_vencimiento, estado, cod_producto, cod_almacen, cod_pedido, num_linea) VALUES ('RES-0001', 'CONFIRMADA', 1, '2026-11-02 04:37:15.975734', NULL, 'CONSUMIDA', 'PRD-001', 'ALM-TRU', 'PED-0001', 1);
 INSERT INTO inventario.reservas (cod_reserva, tipo, cantidad, fecha_creacion, fecha_vencimiento, estado, cod_producto, cod_almacen, cod_pedido, num_linea) VALUES ('RES-PED-0004-1', 'CONFIRMADA', 1, '2026-11-30 18:49:02.272751', NULL, 'CONSUMIDA', 'PRD-001', 'ALM-TRU', 'PED-0004', 1);
@@ -1508,11 +1198,6 @@ INSERT INTO inventario.reservas (cod_reserva, tipo, cantidad, fecha_creacion, fe
 INSERT INTO inventario.reservas (cod_reserva, tipo, cantidad, fecha_creacion, fecha_vencimiento, estado, cod_producto, cod_almacen, cod_pedido, num_linea) VALUES ('RES-PED-0088-2', 'CONFIRMADA', 3, '2026-12-01 22:42:37.566961', NULL, 'CONSUMIDA', 'PRD-007', 'ALM-TRU', 'PED-0088', 2);
 INSERT INTO inventario.reservas (cod_reserva, tipo, cantidad, fecha_creacion, fecha_vencimiento, estado, cod_producto, cod_almacen, cod_pedido, num_linea) VALUES ('RES-PED-0089-2', 'CONFIRMADA', 3, '2026-12-01 22:42:37.566961', NULL, 'CONSUMIDA', 'PRD-003', 'ALM-TRU', 'PED-0089', 2);
 INSERT INTO inventario.reservas (cod_reserva, tipo, cantidad, fecha_creacion, fecha_vencimiento, estado, cod_producto, cod_almacen, cod_pedido, num_linea) VALUES ('RES-PED-0089-1', 'CONFIRMADA', 1, '2026-12-01 22:42:37.566961', NULL, 'CONSUMIDA', 'PRD-007', 'ALM-TRU', 'PED-0089', 1);
-
-
---
--- Data for Name: auditoria; Type: TABLE DATA; Schema: seguridad; Owner: -
---
 
 INSERT INTO seguridad.auditoria (cod_auditoria, fecha_hora, cod_usuario, modulo, accion, entidad, id_registro, detalle) OVERRIDING SYSTEM VALUE VALUES (2, '2026-11-02 04:37:15.975734', 'USR-001', 'Ventas', 'Registrar pedido', 'pedidos', 'PED-0001', NULL);
 INSERT INTO seguridad.auditoria (cod_auditoria, fecha_hora, cod_usuario, modulo, accion, entidad, id_registro, detalle) OVERRIDING SYSTEM VALUE VALUES (3, '2026-11-30 18:41:43.621364', 'USR-004', 'seguridad', 'Inicio de sesión', 'usuarios', 'USR-004', NULL);
@@ -1668,11 +1353,6 @@ INSERT INTO seguridad.auditoria (cod_auditoria, fecha_hora, cod_usuario, modulo,
 INSERT INTO seguridad.auditoria (cod_auditoria, fecha_hora, cod_usuario, modulo, accion, entidad, id_registro, detalle) OVERRIDING SYSTEM VALUE VALUES (153, '2026-11-30 21:11:44.52928', NULL, 'poblacion', 'Ejecutó procedimiento de población', 'sp_poblar_novatech', NULL, '{"pedidos": 25, "clientes": 8, "entregados": 14}');
 INSERT INTO seguridad.auditoria (cod_auditoria, fecha_hora, cod_usuario, modulo, accion, entidad, id_registro, detalle) OVERRIDING SYSTEM VALUE VALUES (154, '2026-12-01 22:42:37.566961', NULL, 'poblacion', 'Ejecutó procedimiento de población', 'sp_poblar_novatech', NULL, '{"pedidos": 60, "clientes": 20, "entregados": 30}');
 
-
---
--- Data for Name: credenciales; Type: TABLE DATA; Schema: seguridad; Owner: -
---
-
 INSERT INTO seguridad.credenciales (cod_usuario, hash_clave, intentos_fallidos, bloqueado_hasta, actualizado) VALUES ('USR-003', '$2b$10$7EKJeT7DDGh1S0DmICB89Oud4WOSHHhqzMOsKoOHuqfbCgARvklgS', 0, NULL, '2026-11-30 18:36:11.490227+00');
 INSERT INTO seguridad.credenciales (cod_usuario, hash_clave, intentos_fallidos, bloqueado_hasta, actualizado) VALUES ('USR-004', '$2b$10$JGgcJRI2b68B7afXLl8DpOKVhiFK8nsvGzWwYGISBClE17FP4WQEy', 0, NULL, '2026-11-30 21:03:38.884578+00');
 INSERT INTO seguridad.credenciales (cod_usuario, hash_clave, intentos_fallidos, bloqueado_hasta, actualizado) VALUES ('USR-007', '$2b$10$7EKJeT7DDGh1S0DmICB89Oud4WOSHHhqzMOsKoOHuqfbCgARvklgS', 0, NULL, '2026-11-30 18:36:11.490227+00');
@@ -1681,11 +1361,6 @@ INSERT INTO seguridad.credenciales (cod_usuario, hash_clave, intentos_fallidos, 
 INSERT INTO seguridad.credenciales (cod_usuario, hash_clave, intentos_fallidos, bloqueado_hasta, actualizado) VALUES ('USR-006', '$2b$10$7EKJeT7DDGh1S0DmICB89Oud4WOSHHhqzMOsKoOHuqfbCgARvklgS', 0, NULL, '2026-11-30 18:36:11.490227+00');
 INSERT INTO seguridad.credenciales (cod_usuario, hash_clave, intentos_fallidos, bloqueado_hasta, actualizado) VALUES ('USR-008', '$2b$10$S8DhXxxm95Y./ke6iezeJ.njHQTBPFOk6gSds5liZ74u38.yMNQIa', 0, NULL, '2026-11-30 19:53:22.313558+00');
 INSERT INTO seguridad.credenciales (cod_usuario, hash_clave, intentos_fallidos, bloqueado_hasta, actualizado) VALUES ('USR-001', '$2b$10$7EKJeT7DDGh1S0DmICB89Oud4WOSHHhqzMOsKoOHuqfbCgARvklgS', 0, NULL, '2026-11-30 18:36:11.490227+00');
-
-
---
--- Data for Name: permisos; Type: TABLE DATA; Schema: seguridad; Owner: -
---
 
 INSERT INTO seguridad.permisos (cod_permiso, modulo, accion, descripcion) VALUES ('PER-001', 'Ventas', 'Registrar pedido', NULL);
 INSERT INTO seguridad.permisos (cod_permiso, modulo, accion, descripcion) VALUES ('PER-002', 'Compras', 'Aprobar orden de compra', NULL);
@@ -1698,11 +1373,6 @@ INSERT INTO seguridad.permisos (cod_permiso, modulo, accion, descripcion) VALUES
 INSERT INTO seguridad.permisos (cod_permiso, modulo, accion, descripcion) VALUES ('PER-PRIV', 'priv', 'Acceder al módulo', 'Privacidad y auditoría');
 INSERT INTO seguridad.permisos (cod_permiso, modulo, accion, descripcion) VALUES ('PER-IA', 'ia', 'Acceder al módulo', 'Inteligencia artificial');
 
-
---
--- Data for Name: roles; Type: TABLE DATA; Schema: seguridad; Owner: -
---
-
 INSERT INTO seguridad.roles (cod_rol, nombre, descripcion, estado) VALUES ('ROL-VEN', 'Personal de Ventas', 'Registra y confirma pedidos', 'ACTIVO');
 INSERT INTO seguridad.roles (cod_rol, nombre, descripcion, estado) VALUES ('ROL-GER', 'Gerente', 'Aprueba compras y consulta reportes', 'ACTIVO');
 INSERT INTO seguridad.roles (cod_rol, nombre, descripcion, estado) VALUES ('ROL-ADM', 'Administrador', 'Gestiona usuarios, permisos y supervisa el sistema', 'ACTIVO');
@@ -1710,11 +1380,6 @@ INSERT INTO seguridad.roles (cod_rol, nombre, descripcion, estado) VALUES ('ROL-
 INSERT INTO seguridad.roles (cod_rol, nombre, descripcion, estado) VALUES ('ROL-COM', 'Personal de compras', 'Gestiona proveedores y órdenes de compra', 'ACTIVO');
 INSERT INTO seguridad.roles (cod_rol, nombre, descripcion, estado) VALUES ('ROL-FIN', 'Personal financiero', 'Gestiona cobros, comprobantes y conciliación', 'ACTIVO');
 INSERT INTO seguridad.roles (cod_rol, nombre, descripcion, estado) VALUES ('ROL-CRM', 'Atención al cliente', 'Gestiona clientes, consentimientos y tickets', 'ACTIVO');
-
-
---
--- Data for Name: rol_permisos; Type: TABLE DATA; Schema: seguridad; Owner: -
---
 
 INSERT INTO seguridad.rol_permisos (cod_rol, cod_permiso) VALUES ('ROL-VEN', 'PER-001');
 INSERT INTO seguridad.rol_permisos (cod_rol, cod_permiso) VALUES ('ROL-GER', 'PER-002');
@@ -1749,11 +1414,6 @@ INSERT INTO seguridad.rol_permisos (cod_rol, cod_permiso) VALUES ('ROL-VEN', 'PE
 INSERT INTO seguridad.rol_permisos (cod_rol, cod_permiso) VALUES ('ROL-VEN', 'PER-M1');
 INSERT INTO seguridad.rol_permisos (cod_rol, cod_permiso) VALUES ('ROL-VEN', 'PER-M5');
 
-
---
--- Data for Name: usuario_roles; Type: TABLE DATA; Schema: seguridad; Owner: -
---
-
 INSERT INTO seguridad.usuario_roles (cod_usuario, cod_rol, fecha_asignacion) VALUES ('USR-001', 'ROL-VEN', '2026-11-02 04:37:15.975734');
 INSERT INTO seguridad.usuario_roles (cod_usuario, cod_rol, fecha_asignacion) VALUES ('USR-002', 'ROL-GER', '2026-11-02 04:37:15.975734');
 INSERT INTO seguridad.usuario_roles (cod_usuario, cod_rol, fecha_asignacion) VALUES ('USR-003', 'ROL-FIN', '2026-11-30 18:36:11.490227');
@@ -1763,75 +1423,20 @@ INSERT INTO seguridad.usuario_roles (cod_usuario, cod_rol, fecha_asignacion) VAL
 INSERT INTO seguridad.usuario_roles (cod_usuario, cod_rol, fecha_asignacion) VALUES ('USR-007', 'ROL-CRM', '2026-11-30 18:36:11.490227');
 INSERT INTO seguridad.usuario_roles (cod_usuario, cod_rol, fecha_asignacion) VALUES ('USR-008', 'ROL-VEN', '2026-11-30 19:17:00.186847');
 
-
---
--- Data for Name: cupon_categoria; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
 INSERT INTO ventas.cupon_categoria (codigo, cod_categoria) VALUES ('BIENVENIDA15', 'CAT-AUD');
-
-
---
--- Data for Name: cupon_producto; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
-
-
---
--- Data for Name: pedido_cupon; Type: TABLE DATA; Schema: ventas; Owner: -
---
 
 INSERT INTO ventas.pedido_cupon (cod_pedido, codigo, monto_descuento, estado_uso) VALUES ('PED-0001', 'BIENVENIDA15', 15.00, 'CONSUMIDO');
 INSERT INTO ventas.pedido_cupon (cod_pedido, codigo, monto_descuento, estado_uso) VALUES ('PED-0004', 'BIENVENIDA15', 15.00, 'APLICADO');
 
-
---
--- Data for Name: pedido_promocion; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
 INSERT INTO ventas.pedido_promocion (cod_pedido, cod_promocion, monto_descuento) VALUES ('PED-0001', 'PRM-001', 18.99);
 INSERT INTO ventas.pedido_promocion (cod_pedido, cod_promocion, monto_descuento) VALUES ('PED-0005', 'PRO-0001', 46.79);
 
-
---
--- Data for Name: promocion_categoria; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
-
-
---
--- Data for Name: promocion_producto; Type: TABLE DATA; Schema: ventas; Owner: -
---
-
 INSERT INTO ventas.promocion_producto (cod_promocion, cod_producto) VALUES ('PRM-001', 'PRD-001');
-
-
---
--- Name: resultados_cod_resultado_seq; Type: SEQUENCE SET; Schema: ia; Owner: -
---
 
 SELECT pg_catalog.setval('ia.resultados_cod_resultado_seq', 18, true);
 
-
---
--- Name: seq_movimientos; Type: SEQUENCE SET; Schema: inventario; Owner: -
---
-
 SELECT pg_catalog.setval('inventario.seq_movimientos', 143, true);
 
-
---
--- Name: auditoria_cod_auditoria_seq; Type: SEQUENCE SET; Schema: seguridad; Owner: -
---
-
 SELECT pg_catalog.setval('seguridad.auditoria_cod_auditoria_seq', 154, true);
-
-
---
--- PostgreSQL database dump complete
---
-
-
-
 
 SET session_replication_role = DEFAULT;

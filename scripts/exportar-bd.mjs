@@ -2,6 +2,7 @@
 // Requiere PostgreSQL 17+ instalado (pg_dump) y las variables de .env. La contraseña no se muestra.
 import { spawnSync } from "child_process";
 import fs from "fs";
+import { limpiar } from "./limpiar-sql.mjs"; // quita los comentarios de relleno de pg_dump
 
 const env = Object.fromEntries(fs.readFileSync(".env", "utf8").split(/\r?\n/).filter((l) => l.includes("=")).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]));
 const pgDump = process.env.PG_DUMP || (process.platform === "win32" ? "C:/Program Files/PostgreSQL/18/bin/pg_dump.exe" : "pg_dump");
@@ -49,6 +50,7 @@ SET session_replication_role = replica;
 ${datos}
 SET session_replication_role = DEFAULT;
 `);
+for (const f of ["db/01_esquema_novatech.sql", "db/02_poblacion_datos.sql"]) fs.writeFileSync(f, limpiar(fs.readFileSync(f, "utf8")));
 const n = (t, re) => (t.match(re) || []).length;
 console.log(`01_esquema_novatech.sql: ${n(estructura, /^CREATE TABLE/gm)} tablas, ${n(estructura, /^CREATE FUNCTION|^CREATE PROCEDURE/gm)} funciones/procedimientos, ${n(estructura, /^CREATE TRIGGER/gm)} triggers`);
 console.log(`02_poblacion_datos.sql: ${n(datos, /^INSERT INTO/gm)} INSERT`);
