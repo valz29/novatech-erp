@@ -26,7 +26,9 @@ DO $$ BEGIN
     ALTER ROLE erp_api LOGIN;
   END IF;
 END $$;
-ALTER ROLE erp_api NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+-- No se indica NOSUPERUSER: un rol nuevo ya nace sin ese atributo y, en Supabase
+-- (el rol postgres no es superusuario), nombrarlo da "permission denied to alter role".
+ALTER ROLE erp_api NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
 
 -- 2. Acceso a los esquemas (sin CREATE) --------------------------------
 GRANT USAGE ON SCHEMA seguridad, ventas, inventario, compras, finanzas, crm, ia, poblacion TO erp_api;
